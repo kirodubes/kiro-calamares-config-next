@@ -10,8 +10,9 @@ cards stay on nouveau), plus PRIME offload packages on laptops with an iGPU.
 Honours the boot-menu `driver=` kernel cmdline (three modes):
   - driver=free        -> skip chwd; kiro_remove_nvidia removed the baked NVIDIA
                           packages, system runs on mesa / the open stack.
-  - driver=nonfree     -> skip chwd; keep the baked NVIDIA driver untouched
-                          (the proven express lane for modern Turing+ GPUs).
+  - driver=nonfree     -> keep the baked NVIDIA driver (the proven express lane for modern
+                          Turing+ GPUs); only `kiro-hwd drm-wait` runs, offline, so the login
+                          screen waits for the driver.
   - driver=nonfreechwd -> run chwd; once kiro-hwd is in the target this module
                           keeps the baked NVIDIA driver when kiro-hwd picks those
                           same packages, else removes it and the leftover
@@ -281,6 +282,25 @@ def _drop_baked_libxnvctrl(root_mount_point):
     return True
 
 
+def _drm_wait_for_baked_driver():
+    """driver=nonfree keeps the ISO's NVIDIA driver; make the login screen wait for it.
+
+    The driver loads ~12 s into boot, and SDDM's X server could start first and crash ("Failed to read display
+    number from pipe", black screen; riker 2026-11-30). `kiro-hwd drm-wait` is offline: when an NVIDIA driver is
+    installed and the GPU needs it, display-manager.service waits for nvidia_drm (60 s at most) and, on a desktop,
+    the kms hook leaves the initramfs. The initcpio job right after this one builds the image. A failure never
+    stops the install.
+    """
+    root_mount_point = libcalamares.globalstorage.value("rootMountPoint")
+    if not root_mount_point or not os.path.exists(os.path.join(root_mount_point, "usr/bin/kiro-hwd")):
+        libcalamares.utils.debug("chwd: driver=nonfree, no kiro-hwd in the target; the login screen does not wait")
+        return
+    libcalamares.utils.debug("chwd: driver=nonfree, keep the baked NVIDIA driver (kiro-hwd drm-wait)")
+    result = run_in_host(["arch-chroot", root_mount_point, "kiro-hwd", "drm-wait", "--no-initramfs"], line_cb)
+    if result:
+        libcalamares.utils.warning(f"chwd: kiro-hwd drm-wait failed ({result[1]}); the login screen does not wait")
+
+
 def run():
     libcalamares.utils.debug("##############################################")
     libcalamares.utils.debug("Start chwd")
@@ -289,11 +309,13 @@ def run():
     selection = kernel_cmdline("driver", default="free")
     libcalamares.utils.debug(f"Kernel parameter 'driver' = {selection}")
 
+    if selection == "nonfree":
+        _drm_wait_for_baked_driver()
+        return None
     if selection != "nonfreechwd":
         libcalamares.utils.debug(
             f"Skipping chwd because 'driver={selection}' — chwd runs only on "
-            "'driver=nonfreechwd'. (free → kiro_remove_nvidia cleaned up; "
-            "nonfree → keep the baked NVIDIA driver.)"
+            "'driver=nonfreechwd'. (free → kiro_remove_nvidia cleaned up.)"
         )
         return None
 
