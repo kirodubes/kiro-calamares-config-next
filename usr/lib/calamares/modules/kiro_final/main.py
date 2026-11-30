@@ -480,6 +480,11 @@ def run():
             # un-regenerable by `mkinitcpio -P` until the next linux package upgrade.
             "etc/ssh/sshd_config.d/10-archiso.conf",
             "etc/udev/rules.d/99-kiro-free-nouveau.rules",  # Live-only: loads nouveau on the driver=free boot entry; installs have no driver= on the cmdline
+            # Live-only: SDDM waits for nvidia_drm on the NVIDIA boot entries (kiro-iso-next airootfs). Installs get
+            # kiro-hwd's own files from `kiro-hwd drm-wait` (chwd module), under other names.
+            "etc/udev/rules.d/71-kiro-live-nvidia-drm.rules",
+            "etc/systemd/system/kiro-live-nvidia-drm.target",
+            "etc/systemd/system/display-manager.service.d/10-kiro-live-nvidia.conf",
             # Live-only: the KiroDark theme that styles the Calamares installer (run as root). Only the theme folder:
             # the skel copy above already replaced kvantum.kvconfig with the user default (ArcDark), which root keeps.
             "root/.config/Kvantum/KiroDark",

@@ -22,8 +22,12 @@
 - Needs kiro-hwd-nemesis with `drm-wait` on the ISO (kiro-iso-next ships it). `free` and `nonfreechwd` are unchanged
   (`kiro-hwd install` writes the same files on `nonfreechwd`).
 
+- **kiro_final removes the live ISO's NVIDIA wait** (`71-kiro-live-nvidia-drm.rules`,
+  `kiro-live-nvidia-drm.target`, `display-manager.service.d/10-kiro-live-nvidia.conf`, new in kiro-iso-next's
+  airootfs). They only belong to the live session; installs get kiro-hwd's own files under other names.
+
 ### Files Modified
-- `usr/lib/calamares/modules/chwd/main.py`, `CHANGELOG.md`
+- `usr/lib/calamares/modules/chwd/main.py`, `usr/lib/calamares/modules/kiro_final/main.py`, `CHANGELOG.md`
 
 ## 2026.11.28
 
