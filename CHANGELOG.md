@@ -4,6 +4,24 @@
 
 ---
 
+## 2026.12.08
+
+### What Changed
+- **Installed systems default to "Kiro Xfce"** when kiro-xfce ships its own session (promoted from
+  kiro-xfce-nemesis the same day), instead of the plain Xfce entry that package now hides.
+
+### Technical Details
+- `kiro_displaymanager`: `kiro-xfce` (`/usr/bin/kiro-xfce-session`) sits just before `xfce` in the priority list.
+  `is_installed` needs both the session file and the executable, so an older kiro-xfce without them still gives
+  `xfce`.
+
+- Two docstring typos fixed; `.codespellrc` ignores `chello` (an e-mail domain in the
+  copyright header), so the pre-commit spell check passes.
+
+### Files Modified
+- `usr/lib/calamares/modules/kiro_displaymanager/main.py`
+- `.codespellrc`
+
 ## 2026.11.30
 
 ### What Changed
