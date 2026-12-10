@@ -4,6 +4,24 @@
 
 ---
 
+## 2026.12.10
+
+### What Changed
+- **The installer slideshow says up front that every desktop is one ATT click away.** A reviewer took the Xfce +
+  Ohmychadwm ISO to mean "you cannot install the desktop of your choice". The Desktop slide moves from slide 14
+  (about 2 min 10 s into the install) to slide 2, and its second line now reads "Want Plasma, GNOME, Cinnamon or a
+  tiling WM? Pick any of 29 desktops in ATT after install."
+
+### Technical Details
+- `show.qml`: the Desktop `KiroSlide` block now follows the title slide; the other slides keep their order.
+- The new string is translated in all 13 `lang/*.ts` (same wording as the website's download card) and the
+  `.qm` files are rebuilt with `lrelease`. The `<location>` line numbers in the `.ts` files are left as they were;
+  Calamares matches translations by source text.
+
+### Files Modified
+- `etc/calamares/branding/kiro/show.qml`
+- `etc/calamares/branding/kiro/lang/calamares-kiro_*.ts` and `.qm` (13 languages)
+
 ## 2026.12.08
 
 ### What Changed

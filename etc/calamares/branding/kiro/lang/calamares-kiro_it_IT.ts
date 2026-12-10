@@ -9,249 +9,249 @@
         <translation>Una distribuzione Linux basata su Arch — senza configurazione.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="159"/>
+        <location filename="../show.qml" line="168"/>
         <source>Open &amp; teachable</source>
         <translation>Aperto e didattico</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="160"/>
+        <location filename="../show.qml" line="169"/>
         <source>Arch Linux, with a teacher in the box</source>
         <translation>Arch Linux, con un insegnante incluso</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="162"/>
+        <location filename="../show.qml" line="171"/>
         <source>The distro you can watch being made — every step, on YouTube.</source>
         <translation>La distro che puoi vedere nascere — ogni passaggio, su YouTube.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="163"/>
+        <location filename="../show.qml" line="172"/>
         <source>Fork it, rebuild it, ship your own ISO.</source>
         <translation>Fai un fork, ricompila, distribuisci la tua ISO.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="164"/>
+        <location filename="../show.qml" line="173"/>
         <source>Kiro: free and open, always. KiroTux: made possible by donations. No telemetry, no agenda.</source>
         <translation>Kiro: libero e aperto, sempre. KiroTux: reso possibile dalle donazioni. Niente telemetria, nessun secondo fine.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="169"/>
+        <location filename="../show.qml" line="178"/>
         <source>Learn &amp; grow</source>
         <translation>Impara e cresci</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="170"/>
+        <location filename="../show.qml" line="179"/>
         <source>Use Kiro today, master Linux for life.</source>
         <translation>Usa Kiro oggi, padroneggia Linux per la vita.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="172"/>
+        <location filename="../show.qml" line="181"/>
         <source>Real Arch underneath — what you learn here, you keep.</source>
         <translation>Vero Arch sotto il cofano — ciò che impari qui, resta tuo.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="173"/>
+        <location filename="../show.qml" line="182"/>
         <source>Hundreds of video tutorials to level up at your own pace.</source>
         <translation>Centinaia di video tutorial per migliorarti coi tuoi tempi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="174"/>
+        <location filename="../show.qml" line="183"/>
         <source>From your first install to building your own ISO.</source>
         <translation>Dalla prima installazione fino a creare la tua ISO.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="179"/>
+        <location filename="../show.qml" line="188"/>
         <source>Pure Arch</source>
         <translation>Arch puro</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="180"/>
+        <location filename="../show.qml" line="189"/>
         <source>Arch underneath, curated above</source>
         <translation>Arch alla base, con un ambiente curato</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="182"/>
+        <location filename="../show.qml" line="191"/>
         <source>Full pacman, rolling release, complete AUR access.</source>
         <translation>pacman completo, rolling release, accesso totale all&apos;AUR.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="183"/>
+        <location filename="../show.qml" line="192"/>
         <source>No fork, no surprises — just Arch, made approachable.</source>
         <translation>Nessun fork, nessuna sorpresa — solo Arch, reso accessibile.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="188"/>
+        <location filename="../show.qml" line="197"/>
         <source>Software</source>
         <translation>Software</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="189"/>
+        <location filename="../show.qml" line="198"/>
         <source>Everything ready to install</source>
         <translation>Tutto pronto da installare</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="191"/>
+        <location filename="../show.qml" line="200"/>
         <source>Chaotic-aur enabled by default — thousands of AUR packages as pre-built binaries.</source>
         <translation>Chaotic-aur attivo di default — migliaia di pacchetti AUR già compilati.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="192"/>
+        <location filename="../show.qml" line="201"/>
         <source>Yay, paru and the pamac-aur GUI built in.</source>
         <translation>Yay, paru e la GUI pamac-aur già integrati.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="193"/>
+        <location filename="../show.qml" line="202"/>
         <source>Erik&apos;s nemesis_repo enabled out of the box.</source>
         <translation>Il nemesis_repo di Erik attivo fin da subito.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="199"/>
+        <location filename="../show.qml" line="208"/>
         <source>Your Arch, one click at a time.</source>
         <translation>Il tuo Arch, un clic alla volta.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="201"/>
+        <location filename="../show.qml" line="210"/>
         <source>The GUI for the tweaks you&apos;d otherwise hunt down in the wiki.</source>
         <translation>La GUI per le modifiche che altrimenti cercheresti nella wiki.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="202"/>
+        <location filename="../show.qml" line="211"/>
         <source>Kernels, services, fixes and settings — point and click.</source>
         <translation>Kernel, servizi, correzioni e impostazioni — punta e clicca.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="203"/>
+        <location filename="../show.qml" line="212"/>
         <source>Swap between 29 desktops on demand.</source>
         <translation>Passa da uno all&apos;altro dei 29 desktop quando vuoi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="209"/>
+        <location filename="../show.qml" line="218"/>
         <source>Point, click, done. Your terminal, dialed in.</source>
         <translation>Punta, clicca, fatto. Il tuo terminale, a puntino.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="211"/>
+        <location filename="../show.qml" line="220"/>
         <source>Fonts, colours, opacity and themes — set in a window, not a TOML file.</source>
         <translation>Font, colori, opacità e temi — da una finestra, non da un file TOML.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="212"/>
+        <location filename="../show.qml" line="221"/>
         <source>Every Alacritty setting in one place, no config hunting.</source>
         <translation>Tutte le impostazioni di Alacritty in un posto solo, senza cercare file.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="218"/>
+        <location filename="../show.qml" line="227"/>
         <source>A smarter shell, set up for you.</source>
         <translation>Una shell più intelligente, già pronta per te.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="220"/>
+        <location filename="../show.qml" line="229"/>
         <source>Install a modern prompt: Tide, Starship, Hydro or Pure.</source>
         <translation>Installa un prompt moderno: Tide, Starship, Hydro o Pure.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="221"/>
+        <location filename="../show.qml" line="230"/>
         <source>Toggle plugins, pick a colour theme, manage your abbreviations.</source>
         <translation>Attiva i plugin, scegli un tema di colori, gestisci le tue abbreviazioni.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="227"/>
+        <location filename="../show.qml" line="236"/>
         <source>Your system info, your way.</source>
         <translation>Le info di sistema, a modo tuo.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="229"/>
+        <location filename="../show.qml" line="238"/>
         <source>Pick modules, reorder them, choose from 500+ logos.</source>
         <translation>Scegli i moduli, riordinali, scegli tra oltre 500 loghi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="230"/>
+        <location filename="../show.qml" line="239"/>
         <source>See the result live as you tweak.</source>
         <translation>Guarda il risultato in tempo reale mentre apporti modifiche.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="236"/>
+        <location filename="../show.qml" line="245"/>
         <source>Go out in style.</source>
         <translation>Esci con stile.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="238"/>
+        <location filename="../show.qml" line="247"/>
         <source>Log out, lock, reboot, suspend or shut down — one clean screen.</source>
         <translation>Esci, blocca, riavvia, sospendi o spegni — in una schermata pulita.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="239"/>
+        <location filename="../show.qml" line="248"/>
         <source>Every way to leave, a keystroke away.</source>
         <translation>Ogni modo di uscire, a un tasto di distanza.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="244"/>
+        <location filename="../show.qml" line="253"/>
         <source>Hardware</source>
         <translation>Hardware</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="245"/>
+        <location filename="../show.qml" line="254"/>
         <source>Detects your hardware. Sorts the rest.</source>
         <translation>Rileva il tuo hardware. Al resto pensa lui.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="247"/>
+        <location filename="../show.qml" line="256"/>
         <source>The right CPU microcode, installed automatically.</source>
         <translation>Il microcodice giusto per la CPU, installato in automatico.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="248"/>
+        <location filename="../show.qml" line="257"/>
         <source>NVIDIA drivers if you need them.</source>
         <translation>Driver NVIDIA, se ti servono.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="249"/>
+        <location filename="../show.qml" line="258"/>
         <source>Running in a VM? The guest tools sort themselves out.</source>
         <translation>In una VM? Gli strumenti guest si sistemano da soli.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="254"/>
+        <location filename="../show.qml" line="263"/>
         <source>Performance</source>
         <translation>Prestazioni</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="255"/>
+        <location filename="../show.qml" line="264"/>
         <source>Tuned for speed</source>
         <translation>Ottimizzato per la velocità</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="257"/>
+        <location filename="../show.qml" line="266"/>
         <source>Faster boot, snappier apps, smoother under heavy load.</source>
         <translation>Avvio più rapido, app più reattive, più fluido sotto carico.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="258"/>
+        <location filename="../show.qml" line="267"/>
         <source>The speed tuning is done before you ever log in.</source>
         <translation>L&apos;ottimizzazione è fatta prima ancora del tuo primo accesso.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="259"/>
+        <location filename="../show.qml" line="268"/>
         <source>Prefer a different kernel later? Swap it anytime.</source>
         <translation>Preferisci un altro kernel più avanti? Cambialo quando vuoi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="264"/>
+        <location filename="../show.qml" line="159"/>
         <source>Desktop</source>
         <translation>Desktop</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="265"/>
+        <location filename="../show.qml" line="160"/>
         <source>Your desktop, your way</source>
         <translation>Il tuo desktop, a modo tuo</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="267"/>
+        <location filename="../show.qml" line="162"/>
         <source>Xfce and Ohmychadwm ready at first login.</source>
         <translation>Xfce e Ohmychadwm pronti dal primo accesso.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="268"/>
-        <source>29 desktops — 6 full DEs, 9 tilers, 14 Wayland sessions — on demand from ATT.</source>
-        <translation>29 ambienti desktop — 6 DE completi, 9 gestori di finestre tiling, 14 sessioni Wayland — disponibili su richiesta tramite ATT.</translation>
+        <location filename="../show.qml" line="163"/>
+        <source>Want Plasma, GNOME, Cinnamon or a tiling WM? Pick any of 29 desktops in ATT after install.</source>
+        <translation>Vuoi Plasma, GNOME, Cinnamon o un tiling WM? Scegli uno dei 29 desktop in ATT dopo l’installazione.</translation>
     </message>
     <message>
         <location filename="../show.qml" line="273"/>

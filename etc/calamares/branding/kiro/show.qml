@@ -156,6 +156,15 @@ Presentation
     }
 
     KiroSlide {
+        kicker: qsTr("Desktop")
+        headline: qsTr("Your desktop, your way")
+        lines: [
+            qsTr("Xfce and Ohmychadwm ready at first login."),
+            qsTr("Want Plasma, GNOME, Cinnamon or a tiling WM? Pick any of 29 desktops in ATT after install.")
+        ]
+    }
+
+    KiroSlide {
         kicker: qsTr("Open & teachable")
         headline: qsTr("Arch Linux, with a teacher in the box")
         lines: [
@@ -257,15 +266,6 @@ Presentation
             qsTr("Faster boot, snappier apps, smoother under heavy load."),
             qsTr("The speed tuning is done before you ever log in."),
             qsTr("Prefer a different kernel later? Swap it anytime.")
-        ]
-    }
-
-    KiroSlide {
-        kicker: qsTr("Desktop")
-        headline: qsTr("Your desktop, your way")
-        lines: [
-            qsTr("Xfce and Ohmychadwm ready at first login."),
-            qsTr("29 desktops — 6 full DEs, 9 tilers, 14 Wayland sessions — on demand from ATT.")
         ]
     }
 
