@@ -215,6 +215,9 @@ Presentation
     KiroSlide {
         kicker: qsTr("Pure Arch")
         headline: qsTr("Arch underneath, curated above")
+        logos: [
+            { name: "Arch Linux", image: "logo-arch.png" }
+        ]
         lines: [
             qsTr("Full pacman, rolling release, complete AUR access."),
             qsTr("No fork, no surprises — just Arch, made approachable.")
