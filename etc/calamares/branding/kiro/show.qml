@@ -334,6 +334,9 @@ Presentation
     KiroSlide {
         kicker: qsTr("Security")
         headline: qsTr("Secure and resilient")
+        logos: [
+            { name: "firewalld", image: "logo-firewalld.png" }
+        ]
         lines: [
             qsTr("Firewalld enabled by default."),
             qsTr("A sysctl hardening layer, already applied."),
