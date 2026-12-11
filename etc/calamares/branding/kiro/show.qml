@@ -275,6 +275,9 @@ Presentation
     KiroSlide {
         kicker: "Alacritty-tweak-tool"
         headline: qsTr("Point, click, done. Your terminal, dialed in.")
+        logos: [
+            { name: "", image: "logo-alacritty-tweak-tool.png" }
+        ]
         lines: [
             qsTr("Fonts, colours, opacity and themes — set in a window, not a TOML file."),
             qsTr("Every Alacritty setting in one place, no config hunting.")
@@ -284,6 +287,9 @@ Presentation
     KiroSlide {
         kicker: "Fish-tweak-tool"
         headline: qsTr("A smarter shell, set up for you.")
+        logos: [
+            { name: "", image: "logo-fish-tweak-tool.png" }
+        ]
         lines: [
             qsTr("Install a modern prompt: Tide, Starship, Hydro or Pure."),
             qsTr("Toggle plugins, pick a colour theme, manage your abbreviations.")
@@ -293,6 +299,9 @@ Presentation
     KiroSlide {
         kicker: "Fastfetch-tweak-tool"
         headline: qsTr("Your system info, your way.")
+        logos: [
+            { name: "", image: "logo-fastfetch-tweak-tool.png" }
+        ]
         lines: [
             qsTr("Pick modules, reorder them, choose from 500+ logos."),
             qsTr("See the result live as you tweak.")
