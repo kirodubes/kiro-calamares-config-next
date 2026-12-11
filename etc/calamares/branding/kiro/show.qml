@@ -150,6 +150,7 @@ Presentation
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
+                            visible: modelData.name.length > 0
                             text: modelData.name
                             color: "#94A3B8"
                             font.family: "Noto Sans"
@@ -304,6 +305,9 @@ Presentation
     KiroSlide {
         kicker: qsTr("Hardware")
         headline: qsTr("Detects your hardware. Sorts the rest.")
+        logos: [
+            { name: "", image: "logo-hardware.png" }
+        ]
         lines: [
             qsTr("The right CPU microcode, installed automatically."),
             qsTr("NVIDIA drivers if you need them."),
