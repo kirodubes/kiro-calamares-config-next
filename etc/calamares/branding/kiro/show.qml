@@ -349,6 +349,9 @@ Presentation
     KiroSlide {
         kicker: qsTr("Design")
         headline: qsTr("Eye candy, out of the box.")
+        logos: [
+            { name: "", image: "logo-design.png" }
+        ]
         lines: [
             qsTr("Curated themes, icons and wallpapers — already set up for you."),
             qsTr("Consistent and polished from the very first login."),
