@@ -29,6 +29,7 @@
 - **Alacritty-, Fish- and Fastfetch-tweak-tool slides: a Kiro icon family.** A white `>_` prompt on a flat
   Surfn disc, one colour per tool (orange, blue, purple), with its own mark: sliders, a fish, info bars.
   Flat, not gradient: gradients are for neo-candy, and the slideshow follows Surfn (Erik).
+- **Performance slide: a speedometer** in the same flat Surfn style, white gauge on a green disc (`#2fb36b`).
 - **New "Office" slide in the installer slideshow, with the LibreOffice, OnlyOffice and WPS Office logos.** No Kiro
   ISO carries an office suite, and an office study of 13 other distros (Kiro-HQ) showed buyers expect one or a
   choice. ATT's Office page already installs all three, plus mail, editors and PDF tools. The slide, right after
@@ -68,6 +69,7 @@
 - `etc/calamares/branding/kiro/logo-archlinux-logout.png` (new)
 - `etc/calamares/branding/kiro/logo-alacritty-tweak-tool.png`, `logo-fish-tweak-tool.png`,
   `logo-fastfetch-tweak-tool.png` (new)
+- `etc/calamares/branding/kiro/logo-performance.png` (new)
 - `etc/calamares/branding/kiro/show.qml`
 - `etc/calamares/branding/kiro/office-libreoffice.png`, `office-onlyoffice.png`, `office-wps.png` (new)
 - `etc/calamares/branding/kiro/lang/calamares-kiro_*.ts` / `.qm` (13 languages)

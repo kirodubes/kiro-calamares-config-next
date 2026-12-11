@@ -336,6 +336,9 @@ Presentation
     KiroSlide {
         kicker: qsTr("Performance")
         headline: qsTr("Tuned for speed")
+        logos: [
+            { name: "", image: "logo-performance.png" }
+        ]
         lines: [
             qsTr("Faster boot, snappier apps, smoother under heavy load."),
             qsTr("The speed tuning is done before you ever log in."),
