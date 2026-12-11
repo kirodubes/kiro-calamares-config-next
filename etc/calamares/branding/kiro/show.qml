@@ -187,6 +187,9 @@ Presentation
     KiroSlide {
         kicker: qsTr("Desktop")
         headline: qsTr("Your desktop, your way")
+        logos: [
+            { name: "", image: "logo-desktop.png" }
+        ]
         lines: [
             qsTr("Xfce and Ohmychadwm ready at first login."),
             qsTr("Want Plasma, GNOME, Cinnamon or a tiling WM? Pick any of 29 desktops in ATT after install.")
