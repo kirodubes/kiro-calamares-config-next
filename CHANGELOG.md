@@ -33,6 +33,7 @@
 - **Design slide: a painter's palette** in the same flat Surfn style, a white palette with four paint dots on an
   amber disc (`#f0a020`).
 - **Desktop slide: a monitor with tiled windows** in the same flat Surfn style, on an indigo disc (`#5b5fc7`).
+- **Captions only where they add something:** the Hyprland, Niri and Wayfire logos no longer repeat the slide title under the logo. A name now shows only when the title doesn't already say it (Chaotic-AUR, the office suites, Timeshift, Btrfs Assistant, firewalld, Arch Linux, ATT); symbols and the tweak-tool icons stay without one.
 - **New "Office" slide in the installer slideshow, with the LibreOffice, OnlyOffice and WPS Office logos.** No Kiro
   ISO carries an office suite, and an office study of 13 other distros (Kiro-HQ) showed buyers expect one or a
   choice. ATT's Office page already installs all three, plus mail, editors and PDF tools. The slide, right after
