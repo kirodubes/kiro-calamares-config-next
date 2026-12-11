@@ -455,6 +455,11 @@ Presentation
     KiroSlide {
         kicker: qsTr("KiroTux Premium settings app")
         headline: qsTr("Your desktop, set up in one window.")
+        logos: [
+            { name: "Hyprland", image: "logo-premium-hyprland.png" },
+            { name: "Niri", image: "logo-premium-niri.png" },
+            { name: "Wayfire", image: "logo-premium-wayfire.png" }
+        ]
         lines: [
             qsTr("Theme, icons, cursor and wallpaper. No config files."),
             qsTr("One for each window manager: Hyprland, Niri and Wayfire."),

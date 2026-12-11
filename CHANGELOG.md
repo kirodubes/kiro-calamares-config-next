@@ -34,6 +34,7 @@
   amber disc (`#f0a020`).
 - **Desktop slide: a monitor with tiled windows** in the same flat Surfn style, on an indigo disc (`#5b5fc7`).
 - **Captions only where they add something:** the Hyprland, Niri and Wayfire logos no longer repeat the slide title under the logo. A name now shows only when the title doesn't already say it (Chaotic-AUR, the office suites, Timeshift, Btrfs Assistant, firewalld, Arch Linux, ATT); symbols and the tweak-tool icons stay without one.
+- **KiroTux Premium slide: the premium gems.** The premium apps now share one brand icon, a white cut gem on a flat disc in each app's colour. The slide shows the Hyprland (cyan), Niri (rose) and Wayfire (fire red) gems, captioned, matching its line "One for each window manager: Hyprland, Niri and Wayfire."
 - **New "Office" slide in the installer slideshow, with the LibreOffice, OnlyOffice and WPS Office logos.** No Kiro
   ISO carries an office suite, and an office study of 13 other distros (Kiro-HQ) showed buyers expect one or a
   choice. ATT's Office page already installs all three, plus mail, editors and PDF tools. The slide, right after
@@ -76,6 +77,7 @@
 - `etc/calamares/branding/kiro/logo-performance.png` (new)
 - `etc/calamares/branding/kiro/logo-design.png` (new)
 - `etc/calamares/branding/kiro/logo-desktop.png` (new)
+- `etc/calamares/branding/kiro/logo-premium-hyprland.png`, `logo-premium-niri.png`, `logo-premium-wayfire.png` (new)
 - `etc/calamares/branding/kiro/show.qml`
 - `etc/calamares/branding/kiro/office-libreoffice.png`, `office-onlyoffice.png`, `office-wps.png` (new)
 - `etc/calamares/branding/kiro/lang/calamares-kiro_*.ts` / `.qm` (13 languages)
