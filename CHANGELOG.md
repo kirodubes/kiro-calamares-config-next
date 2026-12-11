@@ -7,6 +7,9 @@
 ## 2026.12.11
 
 ### What Changed
+- **More logos in the slideshow (Erik liked the Office slide's logos).** Software slide: Chaotic-AUR. ArchLinux
+  Tweak Tool slide: ATT's icon. Rollback slide: Timeshift + Btrfs Assistant, with a new line "On btrfs? ATT → Btrfs
+  sets up Snapper with Btrfs Assistant." (ATT's Btrfs page installs snapper, snap-pac and btrfs-assistant).
 - **New "Office" slide in the installer slideshow, with the LibreOffice, OnlyOffice and WPS Office logos.** No Kiro
   ISO carries an office suite, and an office study of 13 other distros (Kiro-HQ) showed buyers expect one or a
   choice. ATT's Office page already installs all three, plus mail, editors and PDF tools. The slide, right after
@@ -14,6 +17,10 @@
   languages, using ATT's own name for the page (Kantoor, Bureautique, Ofimática…).
 
 ### Technical Details
+- Logos `logo-chaotic-aur.png` (aur.chaotic.cx), `logo-archlinux-tweak-tool.png` (ATT's own icon),
+  `logo-timeshift.png` (128 px icon from the timeshift package, scaled to 256) and `logo-btrfs-assistant.png`
+  (Arch btrfs-assistant 3.1.0). Snapper has no logo of its own, so Btrfs Assistant stands in. They use the same
+  `logos` row as the Office slide. 1 new string, translated in 13 languages (ATT keeps "Btrfs" untranslated).
 - `KiroSlide` gains an optional `logos: [{ name, image }]` property: a `Row` + `Repeater` of 256 px PNGs
   (`masterHeight * 0.12`) with a caption, drawn under the divider. It is `visible: logos.length > 0`, so a
   `Column` skips it and every other slide renders as before (checked with an offscreen render).
@@ -23,6 +30,8 @@
 - 5 new strings, `lupdate` + `lrelease`; 0 unfinished, 0 obsolete.
 
 ### Files Modified
+- `etc/calamares/branding/kiro/logo-chaotic-aur.png`, `logo-archlinux-tweak-tool.png`, `logo-timeshift.png`,
+  `logo-btrfs-assistant.png` (new)
 - `etc/calamares/branding/kiro/show.qml`
 - `etc/calamares/branding/kiro/office-libreoffice.png`, `office-onlyoffice.png`, `office-wps.png` (new)
 - `etc/calamares/branding/kiro/lang/calamares-kiro_*.ts` / `.qm` (13 languages)

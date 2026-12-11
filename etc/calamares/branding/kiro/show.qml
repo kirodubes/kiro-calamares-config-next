@@ -224,6 +224,9 @@ Presentation
     KiroSlide {
         kicker: qsTr("Software")
         headline: qsTr("Everything ready to install")
+        logos: [
+            { name: "Chaotic-AUR", image: "logo-chaotic-aur.png" }
+        ]
         lines: [
             qsTr("Chaotic-aur enabled by default — thousands of AUR packages as pre-built binaries."),
             qsTr("Yay, paru and the pamac-aur GUI built in."),
@@ -234,6 +237,9 @@ Presentation
     KiroSlide {
         kicker: "ArchLinux Tweak Tool"
         headline: qsTr("Your Arch, one click at a time.")
+        logos: [
+            { name: "ATT", image: "logo-archlinux-tweak-tool.png" }
+        ]
         lines: [
             qsTr("The GUI for the tweaks you'd otherwise hunt down in the wiki."),
             qsTr("Kernels, services, fixes and settings — point and click."),
@@ -335,10 +341,15 @@ Presentation
     KiroSlide {
         kicker: qsTr("Rollback")
         headline: qsTr("Break something? Roll back in minutes.")
+        logos: [
+            { name: "Timeshift", image: "logo-timeshift.png" },
+            { name: "Btrfs Assistant", image: "logo-btrfs-assistant.png" }
+        ]
         lines: [
             qsTr("Timeshift snapshots, ready from day one."),
             qsTr("A bad update or a wrong move — just undo it."),
-            qsTr("Experiment freely. You can always go back.")
+            qsTr("Experiment freely. You can always go back."),
+            qsTr("On btrfs? ATT → Btrfs sets up Snapper with Btrfs Assistant.")
         ]
     }
 
