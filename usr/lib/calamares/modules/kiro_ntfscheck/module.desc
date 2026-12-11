@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "kiro_ntfscheck"
+interface:  "python"
+script:     "main.py"

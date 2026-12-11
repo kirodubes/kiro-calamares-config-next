@@ -7,6 +7,10 @@
 ## 2026.12.11
 
 ### What Changed
+- **Windows Fast Startup guard (new job `kiro_ntfscheck`, first install step):** with "Install alongside" or manual
+  partitioning, a Windows partition that is hibernated (Fast Startup), not cleanly unmounted or scheduled for a disk
+  check stops the install before anything on the disk changes, with a message in the user's language (13 + English):
+  turn off Fast Startup, shut down, run the installer again. Erase disk and Replace a partition are not checked.
 - **More logos in the slideshow (Erik liked the Office slide's logos).** Software slide: Chaotic-AUR. ArchLinux
   Tweak Tool slide: ATT's icon. Rollback slide: Timeshift + Btrfs Assistant, with a new line "On btrfs? ATT → Btrfs
   sets up Snapper with Btrfs Assistant." (ATT's Btrfs page installs snapper, snap-pac and btrfs-assistant).
@@ -29,6 +33,14 @@
   languages, using ATT's own name for the page (Kantoor, Bureautique, Ofimática…).
 
 ### Technical Details
+- `kiro_ntfscheck` reads `partitionChoices.install` from GlobalStorage (set by the partition page). Manual checks every
+  NTFS partition except on removable/USB disks (which partitions a manual layout touches is only known inside the
+  partition job). Per partition `ntfs-3g.probe --readwrite` (exit 13 corrupt, 14 hibernated, 15 unclean), then
+  `ntfsresize --info --no-action` for "scheduled for check". ntfsresize alone is not enough: tested on NTFS images,
+  it resizes a volume with a `hibr` hiberfil.sys without a word, so Windows would resume onto a changed disk. Messages
+  live in the module (Python jobs only get the `calamares-python` gettext domain), picked from `gettext_languages()`.
+  ntfs-3g is on the ISO. Same module as kirotux-calamares-config (developed and tested there 2026-12-11), straight to
+  production on Erik's call, mirrored into kiro-calamares-config-next.
 - Logos `logo-chaotic-aur.png` (aur.chaotic.cx), `logo-archlinux-tweak-tool.png` (ATT's own icon),
   `logo-timeshift.png` (128 px icon from the timeshift package, scaled to 256) and `logo-btrfs-assistant.png`
   (Arch btrfs-assistant 3.1.0). Snapper has no logo of its own, so Btrfs Assistant stands in. They use the same
@@ -42,6 +54,7 @@
 - 5 new strings, `lupdate` + `lrelease`; 0 unfinished, 0 obsolete.
 
 ### Files Modified
+- `usr/lib/calamares/modules/kiro_ntfscheck/{module.desc,main.py}` (new), `etc/calamares/settings.conf`
 - `etc/calamares/branding/kiro/logo-chaotic-aur.png`, `logo-archlinux-tweak-tool.png`, `logo-timeshift.png`,
   `logo-btrfs-assistant.png` (new)
 - `etc/calamares/branding/kiro/logo-arch.png` (new)

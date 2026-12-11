@@ -79,7 +79,7 @@ There is no linter configured for this repo. The Python modules in `usr/lib/cala
 
 **Exec phase** (automated steps, in order):
 ```
-partition → mount
+kiro_ntfscheck → partition → mount
 → unpackfs@rootfs → unpackfs@vmlinuz
 → machineid → locale → keyboard → localecfg
 → luksbootkeyfile → luksopenswaphookcfg
