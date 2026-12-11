@@ -302,6 +302,9 @@ Presentation
     KiroSlide {
         kicker: "Archlinux-logout"
         headline: qsTr("Go out in style.")
+        logos: [
+            { name: "", image: "logo-archlinux-logout.png" }
+        ]
         lines: [
             qsTr("Log out, lock, reboot, suspend or shut down — one clean screen."),
             qsTr("Every way to leave, a keystroke away.")

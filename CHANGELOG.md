@@ -19,6 +19,9 @@
   English word "Hardware", which would stay untranslated, so the logo row now hides a caption when `name` is empty.
 - **Learning slides (Open & teachable, Learn & grow, Learn as you go): a graduation cap** (Papirus
   `applications-education`), with no caption.
+- **Archlinux-logout slide: a Kiro icon of its own** (Erik: "we need our own icon"). A white power ring with a
+  "k" as the power line, on a Surfn-style disc in the Kiro sky-to-emerald gradient. It replaces nothing on the
+  system: the app still ships its red icon.
 - **New "Office" slide in the installer slideshow, with the LibreOffice, OnlyOffice and WPS Office logos.** No Kiro
   ISO carries an office suite, and an office study of 13 other distros (Kiro-HQ) showed buyers expect one or a
   choice. ATT's Office page already installs all three, plus mail, editors and PDF tools. The slide, right after
@@ -46,6 +49,7 @@
 - `etc/calamares/branding/kiro/logo-firewalld.png` (new)
 - `etc/calamares/branding/kiro/logo-hardware.png` (new)
 - `etc/calamares/branding/kiro/logo-learning.png` (new)
+- `etc/calamares/branding/kiro/logo-archlinux-logout.png` (new)
 - `etc/calamares/branding/kiro/show.qml`
 - `etc/calamares/branding/kiro/office-libreoffice.png`, `office-onlyoffice.png`, `office-wps.png` (new)
 - `etc/calamares/branding/kiro/lang/calamares-kiro_*.ts` / `.qm` (13 languages)
