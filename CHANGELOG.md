@@ -11,6 +11,8 @@
   Tweak Tool slide: ATT's icon. Rollback slide: Timeshift + Btrfs Assistant, with a new line "On btrfs? ATT → Btrfs
   sets up Snapper with Btrfs Assistant." (ATT's Btrfs page installs snapper, snap-pac and btrfs-assistant).
 - **Pure Arch slide: the Arch Linux logo** (Wikimedia Commons "Arch Linux \"Crystal\" icon", the blue Arch mark).
+- **Hyprland, Niri and Wayfire slides: their own logos** (Hyprland and Niri from Wikimedia Commons, Niri recoloured
+  white so it shows on the dark slide; Wayfire from wayfire.org).
 - **New "Office" slide in the installer slideshow, with the LibreOffice, OnlyOffice and WPS Office logos.** No Kiro
   ISO carries an office suite, and an office study of 13 other distros (Kiro-HQ) showed buyers expect one or a
   choice. ATT's Office page already installs all three, plus mail, editors and PDF tools. The slide, right after
@@ -34,6 +36,7 @@
 - `etc/calamares/branding/kiro/logo-chaotic-aur.png`, `logo-archlinux-tweak-tool.png`, `logo-timeshift.png`,
   `logo-btrfs-assistant.png` (new)
 - `etc/calamares/branding/kiro/logo-arch.png` (new)
+- `etc/calamares/branding/kiro/logo-hyprland.png`, `logo-niri.png`, `logo-wayfire.png` (new)
 - `etc/calamares/branding/kiro/show.qml`
 - `etc/calamares/branding/kiro/office-libreoffice.png`, `office-onlyoffice.png`, `office-wps.png` (new)
 - `etc/calamares/branding/kiro/lang/calamares-kiro_*.ts` / `.qm` (13 languages)

@@ -378,6 +378,9 @@ Presentation
     KiroSlide {
         kicker: "Hyprland"
         headline: qsTr("Tiling with style.")
+        logos: [
+            { name: "Hyprland", image: "logo-hyprland.png" }
+        ]
         lines: [
             qsTr("Rounded corners, blur and smooth animations, ready from the first login."),
             qsTr("Two ISOs: with DankMaterialShell or with Noctalia."),
@@ -388,6 +391,9 @@ Presentation
     KiroSlide {
         kicker: "Niri"
         headline: qsTr("Scroll through your windows.")
+        logos: [
+            { name: "Niri", image: "logo-niri.png" }
+        ]
         lines: [
             qsTr("Windows open side by side on an endless strip; a new one never squeezes the others."),
             qsTr("One key shows an overview of all your workspaces."),
@@ -399,6 +405,9 @@ Presentation
     KiroSlide {
         kicker: "Wayfire"
         headline: qsTr("Desktop effects that wow.")
+        logos: [
+            { name: "Wayfire", image: "logo-wayfire.png" }
+        ]
         lines: [
             qsTr("A 3D cube, wobbly windows and blur, all built in."),
             qsTr("Light on resources, with waybar and mako."),
