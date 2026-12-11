@@ -196,6 +196,9 @@ Presentation
     KiroSlide {
         kicker: qsTr("Open & teachable")
         headline: qsTr("Arch Linux, with a teacher in the box")
+        logos: [
+            { name: "", image: "logo-learning.png" }
+        ]
         lines: [
             qsTr("The distro you can watch being made — every step, on YouTube."),
             qsTr("Fork it, rebuild it, ship your own ISO."),
@@ -206,6 +209,9 @@ Presentation
     KiroSlide {
         kicker: qsTr("Learn & grow")
         headline: qsTr("Use Kiro today, master Linux for life.")
+        logos: [
+            { name: "", image: "logo-learning.png" }
+        ]
         lines: [
             qsTr("Real Arch underneath — what you learn here, you keep."),
             qsTr("Hundreds of video tutorials to level up at your own pace."),
@@ -366,6 +372,9 @@ Presentation
     KiroSlide {
         kicker: qsTr("Learn as you go")
         headline: qsTr("Stuck? There's already a video for that.")
+        logos: [
+            { name: "", image: "logo-learning.png" }
+        ]
         lines: [
             qsTr("Step-by-step video tutorials for nearly every task."),
             qsTr("Install, customize, troubleshoot — all on screen."),

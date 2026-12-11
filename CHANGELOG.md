@@ -17,6 +17,8 @@
   of its own and its own glossy brick-wall icon looked dated).
 - **Hardware slide: a memory-stick icon** (Surfn `hardinfo2`), with no caption. Its caption would be the
   English word "Hardware", which would stay untranslated, so the logo row now hides a caption when `name` is empty.
+- **Learning slides (Open & teachable, Learn & grow, Learn as you go): a graduation cap** (Papirus
+  `applications-education`), with no caption.
 - **New "Office" slide in the installer slideshow, with the LibreOffice, OnlyOffice and WPS Office logos.** No Kiro
   ISO carries an office suite, and an office study of 13 other distros (Kiro-HQ) showed buyers expect one or a
   choice. ATT's Office page already installs all three, plus mail, editors and PDF tools. The slide, right after
@@ -43,6 +45,7 @@
 - `etc/calamares/branding/kiro/logo-hyprland.png`, `logo-niri.png`, `logo-wayfire.png` (new)
 - `etc/calamares/branding/kiro/logo-firewalld.png` (new)
 - `etc/calamares/branding/kiro/logo-hardware.png` (new)
+- `etc/calamares/branding/kiro/logo-learning.png` (new)
 - `etc/calamares/branding/kiro/show.qml`
 - `etc/calamares/branding/kiro/office-libreoffice.png`, `office-onlyoffice.png`, `office-wps.png` (new)
 - `etc/calamares/branding/kiro/lang/calamares-kiro_*.ts` / `.qm` (13 languages)
