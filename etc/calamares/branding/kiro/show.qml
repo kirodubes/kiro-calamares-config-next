@@ -91,6 +91,8 @@ Presentation
         property string kicker: ""
         property string headline: ""
         property var lines: []
+        // Optional row of app logos under the divider: [{ name, image }]
+        property var logos: []
 
         x: 0; y: 0
         width: masterWidth; height: masterHeight
@@ -128,6 +130,32 @@ Presentation
                     orientation: Gradient.Horizontal
                     GradientStop { position: 0.0; color: "#0EA5E9" }
                     GradientStop { position: 1.0; color: "#34D399" }
+                }
+            }
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: logos.length > 0
+                spacing: masterHeight * 0.07
+                Repeater {
+                    model: logos
+                    Column {
+                        spacing: masterHeight * 0.012
+                        Image {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            source: modelData.image
+                            width: masterHeight * 0.12; height: width
+                            sourceSize.width: 256; sourceSize.height: 256
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true; mipmap: true
+                        }
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: modelData.name
+                            color: "#94A3B8"
+                            font.family: "Noto Sans"
+                            font.pixelSize: masterHeight * 0.022
+                        }
+                    }
                 }
             }
             Column {
@@ -210,6 +238,21 @@ Presentation
             qsTr("The GUI for the tweaks you'd otherwise hunt down in the wiki."),
             qsTr("Kernels, services, fixes and settings — point and click."),
             qsTr("Swap between 29 desktops on demand.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: qsTr("Office")
+        headline: qsTr("Office apps, one click away.")
+        logos: [
+            { name: "LibreOffice", image: "office-libreoffice.png" },
+            { name: "OnlyOffice", image: "office-onlyoffice.png" },
+            { name: "WPS Office", image: "office-wps.png" }
+        ]
+        lines: [
+            qsTr("Pick LibreOffice, OnlyOffice or WPS Office in ATT → Office."),
+            qsTr("Mail, text editors and PDF tools are there too."),
+            qsTr("Nothing on the ISO you don't need: install only what you use.")
         ]
     }
 

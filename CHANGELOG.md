@@ -4,6 +4,30 @@
 
 ---
 
+## 2026.12.11
+
+### What Changed
+- **New "Office" slide in the installer slideshow, with the LibreOffice, OnlyOffice and WPS Office logos.** No Kiro
+  ISO carries an office suite, and an office study of 13 other distros (Kiro-HQ) showed buyers expect one or a
+  choice. ATT's Office page already installs all three, plus mail, editors and PDF tools. The slide, right after
+  the ATT slide, says so: "Pick LibreOffice, OnlyOffice or WPS Office in ATT → Office." Translated in all 13
+  languages, using ATT's own name for the page (Kantoor, Bureautique, Ofimática…).
+
+### Technical Details
+- `KiroSlide` gains an optional `logos: [{ name, image }]` property: a `Row` + `Repeater` of 256 px PNGs
+  (`masterHeight * 0.12`) with a caption, drawn under the divider. It is `visible: logos.length > 0`, so a
+  `Column` skips it and every other slide renders as before (checked with an offscreen render).
+- Logos: LibreOffice = the Writer icon (`libreoffice-writer.svg`, Erik's pick over the grey start-center page);
+  OnlyOffice = the ONLYOFFICE symbol (Wikimedia Commons); WPS = `wps-office2023-kprometheus.png` from the
+  `wps-office` package.
+- 5 new strings, `lupdate` + `lrelease`; 0 unfinished, 0 obsolete.
+
+### Files Modified
+- `etc/calamares/branding/kiro/show.qml`
+- `etc/calamares/branding/kiro/office-libreoffice.png`, `office-onlyoffice.png`, `office-wps.png` (new)
+- `etc/calamares/branding/kiro/lang/calamares-kiro_*.ts` / `.qm` (13 languages)
+- `CLAUDE.md` (slideshow note)
+
 ## 2026.12.10
 
 ### What Changed
