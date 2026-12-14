@@ -113,7 +113,8 @@ def is_btrfs_root(partition):
     :param partition: A partition map from global storage
     :return: True if btrfs and root, False otherwise
     """
-    return partition["mountPoint"] == "/" and partition["fs"] == "btrfs"
+    # An encrypted root is fs "Btrfs" in GlobalStorage (KPMcore's name inside LUKS), a plain one "btrfs".
+    return partition["mountPoint"] == "/" and partition["fs"].lower() == "btrfs"
 
 
 def is_zfs_root(partition):
@@ -122,7 +123,7 @@ def is_zfs_root(partition):
     :param partition: A partition map from global storage
     :return: True if zfs and root, False otherwise
     """
-    return partition["mountPoint"] == "/" and partition["fs"] == "zfs"
+    return partition["mountPoint"] == "/" and partition["fs"].lower() == "zfs"
 
 
 def have_program_in_target(program : str):

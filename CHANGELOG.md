@@ -12,12 +12,18 @@
   it since 2026-11-09) and nothing reads it. preservefiles now keeps only `/var/log/Calamares.log`, which names the
   password jobs but never a password (checked on a KiroTux XFCE install).
 
+- **Encrypted btrfs boots** (Erik: "Now", "On all"). An encrypted btrfs root reaches GlobalStorage as fs `Btrfs`;
+  `kiro_bootloader`'s `is_btrfs_root()` compared exactly, so the boot line lost `rootflags=subvol=@` and the system
+  dropped to emergency mode (seen on KiroTux, Yoga laptop). Kiro offers encryption only through Manual partitioning,
+  where the same happens. The fstab side is patch 0006 in the calamares packages (KIRO-PKG-BUILD-CALAMARES).
+
 ### Technical Details
+- `is_btrfs_root()` / `is_zfs_root()` compare `partition["fs"].lower()`.
 - `preservefiles.conf`: the `from: config` entry is gone. `kiro_strip_secrets` stays in the job list: it finds no file
   and logs "nothing to strip". Existing installs are cleaned by kiro-system-files' pacman hook (e078aef).
 
 ### Files Modified
-- `etc/calamares/modules/preservefiles.conf`, `CHANGELOG.md`
+- `etc/calamares/modules/preservefiles.conf`, `usr/lib/calamares/modules/kiro_bootloader/main.py`, `CHANGELOG.md`
 
 ## 2026.12.11
 
