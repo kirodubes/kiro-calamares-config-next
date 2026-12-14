@@ -7,6 +7,13 @@
 ## 2026.12.14
 
 ### What Changed
+- **Encrypted installs with systemd-boot no longer put the disk key on the EFI partition (security).** The
+  Calamares step luksbootkeyfile builds a key file into the initramfs so the passphrase is asked once. With
+  systemd-boot (and Limine) the initramfs sits on the unencrypted EFI partition, so anyone with the machine could
+  copy the key and unlock the disk (found on the Yoga test install: the key was in both initramfs images on the
+  vfat ESP). New `luksbootkeyfile.conf` tells upstream's fix (#2551, in the calamares packages from the 2026-12-14
+  fork sync) which bootloader is used: no key file for systemd-boot/Limine, crypttab says `none` and the initramfs
+  asks the passphrase at boot. GRUB keeps the key file (its initramfs stays inside the encrypted disk).
 - **No more `/var/log/Calamares-install.json` on installed systems** (Erik: "lets just remove the data"). It was a copy
   of the installer's settings, world-readable, with the user's password only obscured (kiro_strip_secrets has blanked
   it since 2026-11-09) and nothing reads it. preservefiles now keeps only `/var/log/Calamares.log`, which names the
@@ -23,6 +30,7 @@
   and logs "nothing to strip". Existing installs are cleaned by kiro-system-files' pacman hook (e078aef).
 
 ### Files Modified
+- `etc/calamares/modules/luksbootkeyfile.conf` (new: `efiBootLoader: systemd-boot`, Kiro's UEFI default)
 - `etc/calamares/modules/preservefiles.conf`, `usr/lib/calamares/modules/kiro_bootloader/main.py`, `CHANGELOG.md`
 
 ## 2026.12.11
