@@ -4,6 +4,21 @@
 
 ---
 
+## 2026.12.14
+
+### What Changed
+- **No more `/var/log/Calamares-install.json` on installed systems** (Erik: "lets just remove the data"). It was a copy
+  of the installer's settings, world-readable, with the user's password only obscured (kiro_strip_secrets has blanked
+  it since 2026-11-09) and nothing reads it. preservefiles now keeps only `/var/log/Calamares.log`, which names the
+  password jobs but never a password (checked on a KiroTux XFCE install).
+
+### Technical Details
+- `preservefiles.conf`: the `from: config` entry is gone. `kiro_strip_secrets` stays in the job list: it finds no file
+  and logs "nothing to strip". Existing installs are cleaned by kiro-system-files' pacman hook (e078aef).
+
+### Files Modified
+- `etc/calamares/modules/preservefiles.conf`, `CHANGELOG.md`
+
 ## 2026.12.11
 
 ### What Changed
