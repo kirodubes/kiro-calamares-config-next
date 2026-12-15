@@ -84,16 +84,38 @@ TEXTS = {
 }
 
 
+PRETTY = {
+    "en": "Checking Windows partitions",
+    "nl": "Windows-partities controleren",
+    "de": "Windows-Partitionen werden geprüft",
+    "es": "Comprobando las particiones de Windows",
+    "fr": "Vérification des partitions Windows",
+    "pt_BR": "Verificando as partições do Windows",
+    "ru": "Проверка разделов Windows",
+    "hu": "Windows-partíciók ellenőrzése",
+    "it": "Controllo delle partizioni di Windows",
+    "tr": "Windows bölümleri denetleniyor",
+    "pl": "Sprawdzanie partycji Windows",
+    "ja": "Windows パーティションを確認しています",
+    "zh_CN": "正在检查 Windows 分区",
+    "ro": "Se verifică partițiile Windows",
+}
+
+
 def pretty_name():
-    return "Checking Windows partitions"
+    return _pick(PRETTY)
+
+
+def _pick(table):
+    for lang in libcalamares.utils.gettext_languages():
+        for key in (lang.split(".")[0], lang.split("_")[0]):
+            if key in table:
+                return table[key]
+    return table["en"]
 
 
 def _texts():
-    for lang in libcalamares.utils.gettext_languages():
-        for key in (lang.split(".")[0], lang.split("_")[0]):
-            if key in TEXTS:
-                return TEXTS[key]
-    return TEXTS["en"]
+    return _pick(TEXTS)
 
 
 def _ntfs_partitions(skip_removable):

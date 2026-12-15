@@ -4,6 +4,20 @@
 
 ---
 
+## 2026.12.15
+
+### What Changed
+- **Two progress lines follow the chosen language.** The Windows partition check and the NVIDIA driver step
+  ("…via kiro-hwd...", which also showed users an internal tool name) were English in every language. They now come
+  in the same 14 languages as the Windows warning. Mirror to kiro-calamares-config after an install run.
+
+### Technical Details
+- `pretty_name()` picks from a `PRETTY` table with `kiro_ntfscheck`'s existing language lookup (now `_pick(table)`);
+  the upstream `calamares-python` catalogue doesn't carry our strings. Same files as kirotux-calamares-config.
+
+### Files Modified
+- `usr/lib/calamares/modules/chwd/main.py`, `usr/lib/calamares/modules/kiro_ntfscheck/main.py`
+
 ## 2026.12.14
 
 ### What Changed

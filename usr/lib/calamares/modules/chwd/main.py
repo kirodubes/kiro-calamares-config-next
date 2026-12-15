@@ -56,8 +56,30 @@ _TRUSTED_MIRRORS = {
 }
 
 
+PRETTY = {
+    "en": "Installing the NVIDIA driver",
+    "nl": "Het NVIDIA-stuurprogramma installeren",
+    "de": "NVIDIA-Treiber wird installiert",
+    "es": "Instalando el controlador de NVIDIA",
+    "fr": "Installation du pilote NVIDIA",
+    "pt_BR": "Instalando o driver da NVIDIA",
+    "ru": "Установка драйвера NVIDIA",
+    "hu": "NVIDIA-illesztőprogram telepítése",
+    "it": "Installazione del driver NVIDIA",
+    "tr": "NVIDIA sürücüsü kuruluyor",
+    "pl": "Instalowanie sterownika NVIDIA",
+    "ja": "NVIDIA ドライバーをインストールしています",
+    "zh_CN": "正在安装 NVIDIA 驱动程序",
+    "ro": "Se instalează driverul NVIDIA",
+}
+
+
 def pretty_name():
-    return "Installing the NVIDIA driver via kiro-hwd..."
+    for lang in libcalamares.utils.gettext_languages():
+        for key in (lang.split(".")[0], lang.split("_")[0]):
+            if key in PRETTY:
+                return PRETTY[key]
+    return PRETTY["en"]
 
 
 def kernel_cmdline(param_name, default=None):
