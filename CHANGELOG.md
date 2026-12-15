@@ -9,7 +9,7 @@
 ### What Changed
 - **Two progress lines follow the chosen language.** The Windows partition check and the NVIDIA driver step
   ("…via kiro-hwd...", which also showed users an internal tool name) were English in every language. They now come
-  in the same 14 languages as the Windows warning. Mirror to kiro-calamares-config after an install run.
+  in the same 14 languages as the Windows warning. Mirrored to kiro-calamares-config with the port below.
 - **KiroTux installer bug fixes ported** (Erik's rule: a fix that passed a KiroTux test round goes to Kiro
   production and -next at once; tested in the kirotux-awesome v26.12.15 rounds on VMs, riker, picard and msi).
   KiroTux-only features (Extras page, boot-loader choice with Limine, KiroTux names, GRUB note, faster GRUB unlock)
