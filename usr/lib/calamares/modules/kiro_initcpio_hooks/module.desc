@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "kiro_initcpio_hooks"
+interface:  "python"
+script:     "main.py"

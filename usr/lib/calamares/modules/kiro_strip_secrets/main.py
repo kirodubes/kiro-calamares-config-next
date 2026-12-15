@@ -13,9 +13,31 @@ RECORD = "var/log/Calamares-install.json"
 SECRET_WORDS = ("password", "passphrase")
 
 
+PRETTY = {
+    "en": "Removing passwords from the install record",
+    "nl": "Wachtwoorden uit het installatieverslag verwijderen",
+    "de": "Passwörter werden aus dem Installationsprotokoll entfernt",
+    "es": "Quitando las contraseñas del registro de instalación",
+    "fr": "Suppression des mots de passe du journal d'installation",
+    "pt_BR": "Removendo as senhas do registro de instalação",
+    "ru": "Удаление паролей из журнала установки",
+    "hu": "Jelszavak eltávolítása a telepítési naplóból",
+    "it": "Rimozione delle password dal registro di installazione",
+    "tr": "Parolalar kurulum kaydından kaldırılıyor",
+    "pl": "Usuwanie haseł z zapisu instalacji",
+    "ja": "インストール記録からパスワードを削除しています",
+    "zh_CN": "正在从安装记录中移除密码",
+    "ro": "Se elimină parolele din jurnalul de instalare",
+}
+
+
 def pretty_name():
     """Name shown in the Calamares progress view."""
-    return "Removing passwords from the install record"
+    for lang in libcalamares.utils.gettext_languages():
+        for key in (lang.split(".")[0], lang.split("_")[0]):
+            if key in PRETTY:
+                return PRETTY[key]
+    return PRETTY["en"]
 
 
 def _strip(node):

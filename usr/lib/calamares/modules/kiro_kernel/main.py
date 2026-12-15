@@ -17,6 +17,34 @@ import os
 import shutil
 import libcalamares
 
+
+PRETTY = {
+    "en": "Installing the kernel",
+    "nl": "De kernel installeren",
+    "de": "Kernel wird installiert",
+    "es": "Instalando el kernel",
+    "fr": "Installation du noyau",
+    "pt_BR": "Instalando o kernel",
+    "ru": "Установка ядра",
+    "hu": "A kernel telepítése",
+    "it": "Installazione del kernel",
+    "tr": "Çekirdek kuruluyor",
+    "pl": "Instalowanie jądra",
+    "ja": "カーネルをインストールしています",
+    "zh_CN": "正在安装内核",
+    "ro": "Se instalează kernelul",
+}
+
+
+def pretty_name():
+    """Name shown in the Calamares progress view."""
+    for lang in libcalamares.utils.gettext_languages():
+        for key in (lang.split(".")[0], lang.split("_")[0]):
+            if key in PRETTY:
+                return PRETTY[key]
+    return PRETTY["en"]
+
+
 # Where archiso exposes the booted kernel image on the live medium.
 BOOTMNT_KERNEL_GLOB = "/run/archiso/bootmnt/arch/boot/x86_64/vmlinuz-*"
 

@@ -1,6 +1,6 @@
 # CHANGELOG — kiro-calamares-config
 
-> Calamares graphical installer configuration. Custom Python modules: `kiro_before`, `kiro_final`, `kiro_kernel`, `kiro_remove_nvidia`, `kiro_ucode`, `kiro_displaymanager`, `kiro_bootloader`, `kiro_packages`, `kiro_strip_secrets`.
+> Calamares graphical installer configuration. Custom Python modules: `kiro_before`, `kiro_final`, `kiro_kernel`, `kiro_remove_nvidia`, `kiro_ucode`, `kiro_displaymanager`, `kiro_bootloader`, `kiro_packages`, `kiro_strip_secrets`, `kiro_ntfscheck`, `kiro_initcpio_hooks`.
 
 ---
 
@@ -10,13 +10,64 @@
 - **Two progress lines follow the chosen language.** The Windows partition check and the NVIDIA driver step
   ("…via kiro-hwd...", which also showed users an internal tool name) were English in every language. They now come
   in the same 14 languages as the Windows warning. Mirror to kiro-calamares-config after an install run.
+- **KiroTux installer bug fixes ported** (Erik's rule: a fix that passed a KiroTux test round goes to Kiro
+  production and -next at once; tested in the kirotux-awesome v26.12.15 rounds on VMs, riker, picard and msi).
+  KiroTux-only features (Extras page, boot-loader choice with Limine, KiroTux names, GRUB note, faster GRUB unlock)
+  stay KiroTux.
+  - **Every installer step speaks the chosen language.** `kiro_before` ("Preparing the installation"),
+    `kiro_remove_nvidia` ("Preparing the graphics drivers"), `kiro_final` ("Finishing the installation"),
+    `kiro_strip_secrets`, `kiro_ucode`, `kiro_kernel` and `kiro_displaymanager` showed English (or a docstring such
+    as "Execute CPU microcode configuration.") under the progress bar; now 14 languages.
+  - **chwd no longer claims "Installing the NVIDIA driver"** on machines without one: the line is "Checking the
+    graphics driver" (it shows before the module knows the `driver=` mode or the card).
+  - **"Swap (no Hibernate)" really means no hibernation.** The installed system still got `resume=` and the login
+    screen offered Hibernate. Now only "Swap (with Hibernate)", "Swap to file" and manual partitioning set up resume;
+    with "no Hibernate" a sleep drop-in switches hibernation off.
+  - **"Swap to file" can hibernate, on BIOS and UEFI:** the boot line gets `resume=` and `resume_offset=` for the
+    swap file. Before, BIOS refused hibernation and UEFI relied on systemd's EFI variable. If the offset can't be
+    read the install goes on without it (warning in the log).
+  - **No busybox `resume` / `openswap` hooks in a systemd initramfs** (new step `kiro_initcpio_hooks`): mkinitcpio
+    warned about them; sd-encrypt and systemd-hibernate-resume do the work.
+  - **Old btrfs devices are forgotten before partitioning** (`btrfs device scan --forget`), so a retried install over
+    an earlier btrfs doesn't trip over stale device entries.
+  - **`liveuser` and `builduser` can't be chosen as user names.**
+  - The calamares / calamares-next packages get the matching engine fixes (KIRO-PKG-BUILD-CALAMARES eb3ab28: no
+    "Cannot enable systemd unit" for an absent optional unit, 4K-aligned LUKS partitions, spaces in the EFI-size
+    warning, Dutch wording).
 
 ### Technical Details
 - `pretty_name()` picks from a `PRETTY` table with `kiro_ntfscheck`'s existing language lookup (now `_pick(table)`);
   the upstream `calamares-python` catalogue doesn't carry our strings. Same files as kirotux-calamares-config.
+- Port from kirotux-calamares-config (2026.12.15), piece by piece, not file by file: Kiro keeps its own
+  `kiro_final` (GRUB removal by `loader.conf`, SDDM session preselect, tuned pin) and `kiro_displaymanager` session
+  list. Not ported: `kiro_luks_pbkdf` (marked KiroTux-only), Limine code, title plugin, `GRUB_DISTRIBUTOR`.
+- `pretty_name()`: a `PRETTY` table per module with the `gettext_languages()` lookup (full locale, then language,
+  English fallback); `kiro_strip_secrets` had an English-only `pretty_name()`. `kiro_packages` and `kiro_bootloader`
+  keep upstream's gettext names.
+- `kiro_bootloader`: `_want_resume()` reads `partitionChoices.swap` (none/small/suspend/file); resume= for a swap
+  partition only for `suspend` or when no choice is stored (manual). `strip_grub_resume()` removes the resume= that
+  upstream `grubcfg` wrote into `/etc/default/grub`. The encrypted swap is still unlocked at boot (`rd.luks.uuid`).
+- `_swapfile_resume_params()` (cached) only for `swap == "file"`: offset in pages from `btrfs inspect-internal
+  map-swapfile -r /swap/swapfile` (btrfs) or `filefrag -s -v /swapfile` (ext4/xfs); device `UUID=<root>` or
+  `/dev/mapper/<luksMapperName>` on LUKS. `get_kernel_params()` appends them (systemd-boot);
+  `set_grub_swapfile_resume()` appends them to `GRUB_CMDLINE_LINUX_DEFAULT`, so grub-mkconfig keeps them.
+- `kiro_final`: with `small`, `/etc/systemd/sleep.conf.d/10-kiro-no-hibernate.conf` (`AllowHibernation=no`, also
+  hybrid sleep and suspend-then-hibernate), so logind reports CanHibernate=no.
+- `kiro_initcpio_hooks` runs between `initcpiocfg` and `initcpio` (initramfs built once) and rewrites `HOOKS=(…)` in
+  the target's `/etc/mkinitcpio.conf` only when it holds `systemd` (`useSystemdHook: true` here); a busybox
+  initramfs keeps both hooks. Never fatal.
+- `kiro_ntfscheck`: `_forget_btrfs_devices()` first in `run()`; a non-zero exit (no btrfs module) is a debug line.
+- Checked: ruff (120) and py_compile clean; dry run with a stub `libcalamares` (en, nl_BE, pt_BR, zh_CN, sv → English
+  fallback; HOOKS rewrite systemd vs busybox; drop-in only for `small`; GRUB line for small/suspend/file; filefrag
+  offset on ext4 + LUKS).
 
 ### Files Modified
 - `usr/lib/calamares/modules/chwd/main.py`, `usr/lib/calamares/modules/kiro_ntfscheck/main.py`
+- `etc/calamares/settings.conf`, `etc/calamares/modules/users.conf`, `etc/calamares/modules/services-systemd.conf`
+  (comment)
+- `usr/lib/calamares/modules/{chwd,kiro_before,kiro_bootloader,kiro_displaymanager,kiro_final,kiro_kernel,
+  kiro_ntfscheck,kiro_remove_nvidia,kiro_strip_secrets,kiro_ucode}/main.py`
+- `usr/lib/calamares/modules/kiro_initcpio_hooks/` (new), `CLAUDE.md`
 
 ## 2026.12.14
 

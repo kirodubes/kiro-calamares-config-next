@@ -12,6 +12,33 @@ import time
 import libcalamares
 
 
+PRETTY = {
+    "en": "Finishing the installation",
+    "nl": "De installatie afronden",
+    "de": "Installation wird abgeschlossen",
+    "es": "Finalizando la instalación",
+    "fr": "Finalisation de l'installation",
+    "pt_BR": "Finalizando a instalação",
+    "ru": "Завершение установки",
+    "hu": "A telepítés befejezése",
+    "it": "Completamento dell'installazione",
+    "tr": "Kurulum tamamlanıyor",
+    "pl": "Kończenie instalacji",
+    "ja": "インストールを仕上げています",
+    "zh_CN": "正在完成安装",
+    "ro": "Se finalizează instalarea",
+}
+
+
+def pretty_name():
+    """Name shown in the Calamares progress view."""
+    for lang in libcalamares.utils.gettext_languages():
+        for key in (lang.split(".")[0], lang.split("_")[0]):
+            if key in PRETTY:
+                return PRETTY[key]
+    return PRETTY["en"]
+
+
 def remove_path(path):
     """Remove file or directory safely."""
     try:
@@ -396,6 +423,20 @@ def preselect_sddm_session(target_root):
     return "SUCCESS"
 
 
+def disable_hibernation_if_unchosen(target_root):
+    """With 'Swap (no Hibernate)', switch hibernation off so the login screen and logout menu don't offer it."""
+    swap_choice = (libcalamares.globalstorage.value("partitionChoices") or {}).get("swap")
+    if swap_choice != "small":
+        return f"SKIPPED (swap choice {swap_choice})"
+    dropin_dir = os.path.join(target_root, "etc/systemd/sleep.conf.d")
+    os.makedirs(dropin_dir, exist_ok=True)
+    with open(os.path.join(dropin_dir, "10-kiro-no-hibernate.conf"), "w") as f:
+        f.write("# Written by the installer: swap was chosen without hibernation.\n"
+                "# Delete this file (and add resume= to the boot line) to allow hibernation.\n"
+                "[Sleep]\nAllowHibernation=no\nAllowHybridSleep=no\nAllowSuspendThenHibernate=no\n")
+    return "SUCCESS"
+
+
 def run():
     """Execute final system configuration and cleanup."""
     libcalamares.utils.debug("##############################################")
@@ -533,6 +574,12 @@ def run():
     except Exception as e:
         libcalamares.utils.warning(f"Failed to preselect the SDDM session: {e}")
         results["Preselect default SDDM session"] = "FAILED"
+
+    try:
+        results["Hibernation off (swap without hibernation)"] = disable_hibernation_if_unchosen(target_root)
+    except Exception as e:
+        libcalamares.utils.warning(f"Failed to write the no-hibernate sleep drop-in: {e}")
+        results["Hibernation off (swap without hibernation)"] = "FAILED"
 
     # Configure Bluetooth and PulseAudio
     libcalamares.utils.debug("Configuring Bluetooth and audio")

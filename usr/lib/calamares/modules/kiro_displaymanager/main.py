@@ -29,6 +29,34 @@ _translation = gettext.translation("calamares-python",
 _ = _translation.gettext
 _n = _translation.ngettext
 
+
+PRETTY = {
+    "en": "Setting up the login screen",
+    "nl": "Het inlogscherm instellen",
+    "de": "Anmeldebildschirm wird eingerichtet",
+    "es": "Configurando la pantalla de inicio de sesión",
+    "fr": "Configuration de l'écran de connexion",
+    "pt_BR": "Configurando a tela de login",
+    "ru": "Настройка экрана входа",
+    "hu": "A bejelentkezési képernyő beállítása",
+    "it": "Configurazione della schermata di accesso",
+    "tr": "Giriş ekranı ayarlanıyor",
+    "pl": "Konfigurowanie ekranu logowania",
+    "ja": "ログイン画面を設定しています",
+    "zh_CN": "正在设置登录界面",
+    "ro": "Se configurează ecranul de autentificare",
+}
+
+
+def pretty_name():
+    """Name shown in the Calamares progress view."""
+    for lang in libcalamares.utils.gettext_languages():
+        for key in (lang.split(".")[0], lang.split("_")[0]):
+            if key in PRETTY:
+                return PRETTY[key]
+    return PRETTY["en"]
+
+
 class DesktopEnvironment:
     """
     Desktop Environment -- some utility functions for a desktop

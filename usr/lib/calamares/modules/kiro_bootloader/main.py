@@ -21,6 +21,7 @@
 #
 
 import fileinput
+import functools
 import os
 import re
 import shutil
@@ -203,14 +204,19 @@ def get_kernel_params(uuid):
     else:
         kernel_params.append("root=UUID={!s}".format(uuid))
 
-    if swap_uuid:
+    want_resume = _want_resume()
+
+    if swap_uuid and want_resume:
         kernel_params.append("resume=UUID={!s}".format(swap_uuid))
 
+    # The encrypted swap is still unlocked at boot (one passphrase); only resume= depends on the choice.
     if use_systemd_naming and swap_outer_uuid:
         kernel_params.append(f"rd.luks.uuid={swap_outer_uuid}")
 
-    if swap_outer_mappername:
+    if swap_outer_mappername and want_resume:
         kernel_params.append(f"resume=/dev/mapper/{swap_outer_mappername}")
+
+    kernel_params.extend(_swapfile_resume_params())
 
     return kernel_params
 
@@ -635,6 +641,90 @@ def get_grub_efi_parameters():
     return None
 
 
+def _want_resume():
+    # "Swap (no Hibernate)" (small) gets no resume=: the user said no hibernation. Manual partitioning stores no swap
+    # choice, so it keeps resume= for any swap partition, as before.
+    swap_choice = (libcalamares.globalstorage.value("partitionChoices") or {}).get("swap")
+    return swap_choice in (None, "suspend")
+
+
+def _filefrag_first_page(lines):
+    # filefrag counts in file-system blocks ("... blocks of 4096 bytes"); resume_offset is in pages.
+    block = int(re.search(r"blocks of (\d+) bytes", "".join(lines)).group(1))
+    for line in lines:
+        m = re.match(r"\s*0:\s*\d+\.\.\s*\d+:\s*(\d+)\.\.", line)
+        if m:
+            return int(m.group(1)) * block // os.sysconf("SC_PAGE_SIZE")
+    raise ValueError("no first extent in filefrag output")
+
+
+@functools.lru_cache(maxsize=None)
+def _swapfile_resume_params():
+    # "Swap to file": the fstab step created /swapfile (ext4/xfs) or /swap/swapfile (btrfs, @swap subvolume). Without
+    # resume= + resume_offset= BIOS refuses hibernation and UEFI depends on systemd's HibernateLocation variable.
+    # Never fatal: without an offset the install goes on without hibernation.
+    if (libcalamares.globalstorage.value("partitionChoices") or {}).get("swap") != "file":
+        return ()
+    root = next((p for p in libcalamares.globalstorage.value("partitions") if p["mountPoint"] == "/"), {})
+    fs = root.get("fs", "").lower()
+    if fs not in ("ext4", "xfs", "btrfs"):
+        libcalamares.utils.warning(f"Swap file on '{fs}': no resume offset, hibernation not set up")
+        return ()
+    swapfile = "/swap/swapfile" if fs == "btrfs" else "/swapfile"
+    lines = []
+    try:
+        if fs == "btrfs":
+            libcalamares.utils.target_env_process_output(
+                ["btrfs", "inspect-internal", "map-swapfile", "-r", swapfile], lines)
+            offset = int("".join(lines).strip())
+        else:
+            libcalamares.utils.target_env_process_output(["filefrag", "-s", "-v", swapfile], lines)
+            offset = _filefrag_first_page(lines)
+        if offset <= 0:  # unallocated extent: resume would read the wrong place and lose the session
+            raise ValueError(f"offset {offset}")
+    except Exception as e:  # a missing offset must not fail the install
+        libcalamares.utils.warning(f"Swap file {swapfile}: no resume offset ({e}), hibernation not set up")
+        return ()
+    # systemd-hibernate-resume needs the opened LUKS device, not the file system UUID inside it.
+    device = f"/dev/mapper/{root['luksMapperName']}" if "luksMapperName" in root else f"UUID={root['uuid']}"
+    libcalamares.utils.debug(f"Swap file {swapfile}: resume={device} resume_offset={offset}")
+    return (f"resume={device}", f"resume_offset={offset}")
+
+
+def set_grub_swapfile_resume(installation_root_path):
+    """Add the swap file's resume= and resume_offset= to GRUB's kernel line (upstream grubcfg knows only partitions)."""
+    params = _swapfile_resume_params()
+    path = os.path.join(installation_root_path, "etc/default/grub")
+    if not params or not os.path.exists(path):
+        return
+    with open(path) as f:
+        text = f.read()
+    new, n = re.subn(r"^(GRUB_CMDLINE_LINUX_DEFAULT=([\"']?))(.*?)\2$",
+                     lambda m: f"{m.group(1)}{(m.group(3) + ' ' + ' '.join(params)).strip()}{m.group(2)}",
+                     text, count=1, flags=re.MULTILINE)
+    if not n:
+        new = text.rstrip("\n") + f'\nGRUB_CMDLINE_LINUX_DEFAULT="{" ".join(params)}"\n'
+    libcalamares.utils.debug(f"Swap file: adding {' '.join(params)} to /etc/default/grub")
+    with open(path, "w") as f:
+        f.write(new)
+
+
+def strip_grub_resume(installation_root_path):
+    """Drop the resume= that upstream grubcfg adds when the user chose swap without hibernation."""
+    if _want_resume():
+        return
+    path = os.path.join(installation_root_path, "etc/default/grub")
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        text = f.read()
+    new = re.sub(r"\s*resume=\S+?(?=[\s\"'])", "", text)
+    if new != text:
+        libcalamares.utils.debug("Swap without hibernation: removing resume= from /etc/default/grub")
+        with open(path, "w") as f:
+            f.write(new)
+
+
 def set_grub_top_level(installation_root_path):
     """Make the primary kernel GRUB's first menu entry."""
     primary = libcalamares.globalstorage.value("kiroKernel")
@@ -1023,6 +1113,8 @@ def run():
             return None
 
     set_grub_top_level(libcalamares.globalstorage.value("rootMountPoint"))
+    strip_grub_resume(libcalamares.globalstorage.value("rootMountPoint"))
+    set_grub_swapfile_resume(libcalamares.globalstorage.value("rootMountPoint"))
 
     try:
         prepare_bootloader(fw_type, install_hybrid_grub)

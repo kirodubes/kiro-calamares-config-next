@@ -12,6 +12,33 @@ import libcalamares
 from libcalamares.utils import check_target_env_call
 
 
+PRETTY = {
+    "en": "Preparing the installation",
+    "nl": "De installatie voorbereiden",
+    "de": "Installation wird vorbereitet",
+    "es": "Preparando la instalación",
+    "fr": "Préparation de l'installation",
+    "pt_BR": "Preparando a instalação",
+    "ru": "Подготовка установки",
+    "hu": "A telepítés előkészítése",
+    "it": "Preparazione dell'installazione",
+    "tr": "Kurulum hazırlanıyor",
+    "pl": "Przygotowywanie instalacji",
+    "ja": "インストールを準備しています",
+    "zh_CN": "正在准备安装",
+    "ro": "Se pregătește instalarea",
+}
+
+
+def pretty_name():
+    """Name shown in the Calamares progress view."""
+    for lang in libcalamares.utils.gettext_languages():
+        for key in (lang.split(".")[0], lang.split("_")[0]):
+            if key in PRETTY:
+                return PRETTY[key]
+    return PRETTY["en"]
+
+
 def wait_for_pacman_lock(max_wait=30):
     """Wait for pacman lock to be released, force remove if timeout exceeded."""
     lock_path = "/var/lib/pacman/db.lck"

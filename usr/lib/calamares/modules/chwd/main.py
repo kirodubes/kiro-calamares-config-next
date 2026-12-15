@@ -57,20 +57,20 @@ _TRUSTED_MIRRORS = {
 
 
 PRETTY = {
-    "en": "Installing the NVIDIA driver",
-    "nl": "Het NVIDIA-stuurprogramma installeren",
-    "de": "NVIDIA-Treiber wird installiert",
-    "es": "Instalando el controlador de NVIDIA",
-    "fr": "Installation du pilote NVIDIA",
-    "pt_BR": "Instalando o driver da NVIDIA",
-    "ru": "Установка драйвера NVIDIA",
-    "hu": "NVIDIA-illesztőprogram telepítése",
-    "it": "Installazione del driver NVIDIA",
-    "tr": "NVIDIA sürücüsü kuruluyor",
-    "pl": "Instalowanie sterownika NVIDIA",
-    "ja": "NVIDIA ドライバーをインストールしています",
-    "zh_CN": "正在安装 NVIDIA 驱动程序",
-    "ro": "Se instalează driverul NVIDIA",
+    "en": "Checking the graphics driver",
+    "nl": "Het grafische stuurprogramma controleren",
+    "de": "Grafiktreiber wird geprüft",
+    "es": "Comprobando el controlador gráfico",
+    "fr": "Vérification du pilote graphique",
+    "pt_BR": "Verificando o driver de vídeo",
+    "ru": "Проверка графического драйвера",
+    "hu": "A grafikus illesztőprogram ellenőrzése",
+    "it": "Verifica del driver grafico",
+    "tr": "Grafik sürücüsü denetleniyor",
+    "pl": "Sprawdzanie sterownika graficznego",
+    "ja": "グラフィックドライバーを確認しています",
+    "zh_CN": "正在检查显卡驱动程序",
+    "ro": "Se verifică driverul grafic",
 }
 
 

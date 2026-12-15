@@ -1,4 +1,5 @@
 [codespell]
-# kiro_ntfscheck messages: ist/oder (de), ser (es), bu (tr), complet (ro) are translations, not typos
+# kiro_ntfscheck messages: ist/oder (de), ser (es), bu (tr), complet (ro) are translations, not typos;
+# so are the progress lines' grafic (ro), connexion (fr), processore (it)
 # CHANGELOG quotes a fixed typo ("aditional") and uses "accreting" correctly; siduction is a distro name; chello is an e-mail domain
-ignore-words-list = aditional,accreting,siduction,chello,ist,oder,ser,bu,complet
+ignore-words-list = aditional,accreting,siduction,chello,ist,oder,ser,bu,complet,grafic,connexion,processore

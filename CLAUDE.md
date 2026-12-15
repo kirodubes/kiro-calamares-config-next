@@ -85,7 +85,7 @@ kiro_ntfscheck → partition → mount
 → luksbootkeyfile → luksopenswaphookcfg
 → fstab → networkcfg
 → kiro_before → kiro_remove_nvidia
-→ initcpiocfg → initcpio → hwclock
+→ initcpiocfg → kiro_initcpio_hooks → initcpio → hwclock
 → services-systemd → packages@choice
 → removeuser → users → displaymanager
 → kiro_ucode → grubcfg → bootloader
@@ -107,6 +107,7 @@ All four live in [usr/lib/calamares/modules/](usr/lib/calamares/modules/). Each 
 | `kiro_before`        | After networkcfg     | Pacman lock wait, keyring init, mkinitcpio preset rename (`kiro` → `linux.preset`), makepkg optimization     |
 | `kiro_remove_nvidia` | After kiro_before    | Reads `driver=` kernel param; removes NVIDIA on `free`; on `nonfree` and `nonfreechwd` leaves it (on `nonfreechwd` the `chwd` module decides) |
 | `chwd`               | After kiro_remove_nvidia | Runs `kiro-hwd install` (Kiro's NVIDIA picker, replaced CachyOS chwd 2026-11-03; fetched from `[nemesis_repo]` if the ISO lacks it) **only** on `driver=nonfreechwd`; first leads cachyos/chaotic with a trusted geo-CDN mirror + a full `pacman -Syu` (chwd is skipped if that fails, to avoid headers newer than the kernel), then picks the right driver for the detected GPU |
+| `kiro_initcpio_hooks`| After initcpiocfg     | Drops the busybox-only `resume` / `openswap` hooks from HOOKS when the initramfs is systemd-based (sd-encrypt + systemd-hibernate-resume do that work); a busybox HOOKS line is left alone |
 | `kiro_ucode`         | After displaymanager | Detects CPU (AMD/Intel via hwinfo), installs bundled `.pkg.tar.zst` from `/etc/calamares/packages/`              |
 | `kiro_final`         | Before preservefiles | Permissions, skel copy, live-only file cleanup, env config, bootloader cleanup, VM package removal, `broadcom-wl-dkms` removal unless Broadcom Wi-Fi (PCI 14e4, class 0280) is present, self-removal |
 | `kiro_strip_secrets` | After preservefiles  | Blanks every non-empty `*password*` / `*passphrase*` string (recursive, incl. `partitions[].luksPassphrase`) in `/var/log/Calamares-install.json`. Calamares only XOR-obscures them and the file stays 0644 on purpose, so the values go and the keys stay. Never fails the install |

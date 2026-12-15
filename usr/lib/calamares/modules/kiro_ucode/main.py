@@ -12,6 +12,33 @@ import glob
 from libcalamares.utils import target_env_call, check_target_env_call, check_target_env_output
 
 
+PRETTY = {
+    "en": "Setting up the processor microcode",
+    "nl": "Processormicrocode instellen",
+    "de": "Prozessor-Microcode wird eingerichtet",
+    "es": "Configurando el microcódigo del procesador",
+    "fr": "Configuration du microcode du processeur",
+    "pt_BR": "Configurando o microcódigo do processador",
+    "ru": "Настройка микрокода процессора",
+    "hu": "A processzor mikrokódjának beállítása",
+    "it": "Configurazione del microcodice del processore",
+    "tr": "İşlemci mikro kodu ayarlanıyor",
+    "pl": "Konfigurowanie mikrokodu procesora",
+    "ja": "プロセッサのマイクロコードを設定しています",
+    "zh_CN": "正在设置处理器微码",
+    "ro": "Se configurează microcodul procesorului",
+}
+
+
+def pretty_name():
+    """Name shown in the Calamares progress view."""
+    for lang in libcalamares.utils.gettext_languages():
+        for key in (lang.split(".")[0], lang.split("_")[0]):
+            if key in PRETTY:
+                return PRETTY[key]
+    return PRETTY["en"]
+
+
 class ConfigController:
     """Controller for CPU microcode configuration."""
 

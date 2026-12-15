@@ -7,6 +7,10 @@ and its --info only reports a volume scheduled for check. ntfs-3g.probe --readwr
 it alone. Which partitions a manual layout touches is not in GlobalStorage before the partition job, so manual checks
 every NTFS partition except those on removable or USB drives (an unplugged USB disk is often dirty, and rarely part
 of the layout). Idea from MainstreamOS's ntfscheck; our own code.
+
+Also the earliest exec step, so it first runs `btrfs device scan --forget` (idea from BigLinux): the live kernel can
+still list btrfs devices of an earlier (failed) install, and a stale entry makes the new mkfs.btrfs or mount pick the
+wrong device. Harmless without btrfs, never fatal.
 """
 
 import json
@@ -153,7 +157,20 @@ def _refused(device):
     return any(marker in output for marker in REFUSAL_MARKERS)
 
 
+def _forget_btrfs_devices():
+    try:
+        result = subprocess.run(["btrfs", "device", "scan", "--forget"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError) as e:
+        libcalamares.utils.warning(f"kiro_ntfscheck: btrfs device scan --forget failed: {e}")
+        return
+    # Without the btrfs module loaded /dev/btrfs-control is missing: nothing to forget, so only a debug line.
+    if result.returncode != 0:
+        libcalamares.utils.debug(f"kiro_ntfscheck: btrfs device scan --forget exit {result.returncode}: "
+                                 f"{result.stderr.strip()}")
+
+
 def run():
+    _forget_btrfs_devices()
     choice = (libcalamares.globalstorage.value("partitionChoices") or {}).get("install")
     if choice not in ("alongside", "manual"):
         libcalamares.utils.debug(f"kiro_ntfscheck: install choice '{choice}', nothing to check")

@@ -11,6 +11,33 @@ import libcalamares
 from libcalamares.utils import check_target_env_call, check_target_env_output
 
 
+PRETTY = {
+    "en": "Preparing the graphics drivers",
+    "nl": "De grafische stuurprogramma's voorbereiden",
+    "de": "Grafiktreiber werden vorbereitet",
+    "es": "Preparando los controladores gráficos",
+    "fr": "Préparation des pilotes graphiques",
+    "pt_BR": "Preparando os drivers de vídeo",
+    "ru": "Подготовка графических драйверов",
+    "hu": "A grafikus illesztőprogramok előkészítése",
+    "it": "Preparazione dei driver grafici",
+    "tr": "Grafik sürücüleri hazırlanıyor",
+    "pl": "Przygotowywanie sterowników graficznych",
+    "ja": "グラフィックドライバーを準備しています",
+    "zh_CN": "正在准备显卡驱动程序",
+    "ro": "Se pregătesc driverele grafice",
+}
+
+
+def pretty_name():
+    """Name shown in the Calamares progress view."""
+    for lang in libcalamares.utils.gettext_languages():
+        for key in (lang.split(".")[0], lang.split("_")[0]):
+            if key in PRETTY:
+                return PRETTY[key]
+    return PRETTY["en"]
+
+
 def kernel_cmdline(param_name, default=None):
     """Parse /proc/cmdline for a parameter value."""
     try:
