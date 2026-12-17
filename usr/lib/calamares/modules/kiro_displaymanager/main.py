@@ -216,19 +216,28 @@ desktop_environments = [
     # Window managers — Kiro's flagship ohmychadwm first, then alphabetical.
     # (exec-chadwm/exec-ohmychadwm/leftwm are Kiro WMs not in upstream Calamares.)
     DesktopEnvironment('/usr/bin/exec-ohmychadwm', 'ohmychadwm'),
+    # Kiro X11 TWMs: each kiro-<wm> package hides the upstream entry (NoDisplay) and its wrapper seeds a
+    # missing config, so its own session must be matched before the generic WM line below it.
+    DesktopEnvironment('/usr/bin/kiro-awesome-session', 'kiro-awesome'),
     DesktopEnvironment('/usr/bin/awesome', 'awesome'),
+    DesktopEnvironment('/usr/bin/kiro-bspwm-session', 'kiro-bspwm'),
     DesktopEnvironment('/usr/bin/bspwm', 'bspwm'),
     DesktopEnvironment('/usr/bin/exec-chadwm', 'chadwm'),
+    DesktopEnvironment('/usr/bin/exec-dusk', 'dusk'),  # kiro-dusk — compiled dusk, ships its own .desktop
     DesktopEnvironment('/usr/bin/cutefish-session', 'cutefish-xsession'),
     DesktopEnvironment('/usr/bin/dwm', 'dwm'),
     DesktopEnvironment('/usr/bin/fvwm3', 'fvwm3'),
+    DesktopEnvironment('/usr/bin/kiro-hlwm-session', 'kiro-herbstluftwm'),
     DesktopEnvironment('/usr/bin/herbstluftwm', 'herbstluftwm'),
     DesktopEnvironment('/usr/bin/Hyprland', 'hyprland'),
+    DesktopEnvironment('/usr/bin/kiro-i3-session', 'kiro-i3'),
     DesktopEnvironment('/usr/bin/i3', 'i3'),
     DesktopEnvironment('/usr/bin/icewm-session', 'icewm-session'),
     DesktopEnvironment('/usr/bin/jwm', 'jwm'),
+    DesktopEnvironment('/usr/bin/kiro-leftwm-session', 'kiro-leftwm'),
     DesktopEnvironment('/usr/bin/leftwm', 'leftwm'),
     DesktopEnvironment('/usr/bin/openbox-session', 'openbox'),
+    DesktopEnvironment('/usr/bin/kiro-qtile-session', 'kiro-qtile'),
     DesktopEnvironment('/usr/bin/qtile', 'qtile'),
     DesktopEnvironment('/usr/bin/river', 'river'),
     DesktopEnvironment('/usr/bin/sway', 'sway'),

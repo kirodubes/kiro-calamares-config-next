@@ -4,6 +4,27 @@
 
 ---
 
+## 2026.12.17
+
+### What Changed
+- **A Kiro tiling WM installed on its own logs into its Kiro session, not the plain upstream one** (from the KiroTux
+  installer, kirotux-calamares-config 26.12-44). On an ISO whose only desktop is awesome, bspwm, herbstluftwm, i3,
+  leftwm or qtile (a one-edition KIB build), the installer set the WM's upstream entry as the default login, which
+  the kiro-<wm> package hides and which never creates a missing config. The default is now `kiro-<wm>`.
+- **dusk gets a default session at all:** it was missing from the table; it now matches Kiro's own `dusk.desktop`.
+- Tested on the KiroTux i3 ISO (QEMU, 2026-12-17): installer log `selected DE kiro-i3`, SDDM `Session=kiro-i3`,
+  the login started `kiro-i3-session`, kiro-audit 133/0/0. That test counts as the -next run, so production and
+  -next get it together.
+
+### Technical Details
+- `kiro_displaymanager` takes the first entry of `desktop_environments` whose program and session file exist; each
+  `DesktopEnvironment('/usr/bin/kiro-<wm>-session', 'kiro-<wm>')` sits right above its generic WM line, so the
+  existing order (kiro-xfce first, then ohmychadwm, then the rest) still decides on multi-edition ISOs.
+  herbstluftwm's wrapper is `kiro-hlwm-session` with `kiro-herbstluftwm.desktop`.
+
+### Files Modified
+- `usr/lib/calamares/modules/kiro_displaymanager/main.py`
+
 ## 2026.12.15
 
 ### What Changed
