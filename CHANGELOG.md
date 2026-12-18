@@ -4,6 +4,21 @@
 
 ---
 
+## 2026.12.18
+
+### What Changed
+- **The Hyprland slide in the install slideshow no longer says "Two ISOs".** There are four KiroTux Hyprland ISOs
+  now; the line reads "Four ISOs: with Caelestia, DankMaterialShell, Impasto or Noctalia." Same fix as in the KiroTux
+  installer (kirotux-calamares-config 26.12-46). The Niri slide keeps "Two ISOs", which is still true.
+
+### Technical Details
+- One new string in `show.qml`, its 13 translations reused from kirotux-calamares-config, `lrelease` 95 finished, 0
+  unfinished. lupdate also refreshed stale `<location line=...>` numbers in the `.ts` files (no text change).
+
+### Files Modified
+- `etc/calamares/branding/kiro/show.qml`, `etc/calamares/branding/kiro/lang/calamares-kiro_*.ts` and `.qm`,
+  `CHANGELOG.md`
+
 ## 2026.12.17
 
 ### What Changed

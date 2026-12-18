@@ -420,7 +420,7 @@ Presentation
         ]
         lines: [
             qsTr("Rounded corners, blur and smooth animations, ready from the first login."),
-            qsTr("Two ISOs: with DankMaterialShell or with Noctalia."),
+            qsTr("Four ISOs: with Caelestia, DankMaterialShell, Impasto or Noctalia."),
             qsTr("Find the KiroTux ISOs on Ko-fi: ko-fi.com/erikdubois/shop")
         ]
     }
