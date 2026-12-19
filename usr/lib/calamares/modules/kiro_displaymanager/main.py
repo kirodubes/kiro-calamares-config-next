@@ -242,6 +242,7 @@ desktop_environments = [
     DesktopEnvironment('/usr/bin/river', 'river'),
     DesktopEnvironment('/usr/bin/sway', 'sway'),
     DesktopEnvironment('/usr/bin/ukui-session', 'ukui'),
+    DesktopEnvironment('/usr/bin/kiro-xmonad-session', 'kiro-xmonad'),  # kiro-xmonad hides the upstream entry
     DesktopEnvironment('/usr/bin/xmonad', 'xmonad'),
 ]
 

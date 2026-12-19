@@ -4,6 +4,16 @@
 
 ---
 
+## 2026.12.19
+
+### What Changed
+- **The installer knows the xmonad edition.** `kiro_displaymanager` matches `/usr/bin/kiro-xmonad-session` →
+  `kiro-xmonad` before the generic xmonad entry, so an install with kiro-xmonad logs in to Kiro's session (which creates
+  and compiles the config) and not to the hidden upstream one.
+
+### Files Modified
+- `usr/lib/calamares/modules/kiro_displaymanager/main.py`
+
 ## 2026.12.18
 
 ### What Changed
