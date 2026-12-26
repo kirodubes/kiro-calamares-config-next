@@ -31,34 +31,60 @@ Presentation
         }
     }
 
+    function kept(_pkg) {
+        return true;
+    }
+
+    // Two shows from the same slides. The Discover window sets `tour`: every slide, in the order of this file. During the
+    // install: only the slides with a `start` number, in that order: getting to know the new system.
+    property bool tour: false
+    readonly property var playlist: {
+        const shown = slides.filter(slide => kept(slide.pkg) && (tour || slide.start > 0));
+        return tour ? shown : shown.sort((a, b) => a.start - b.start);
+    }
+    property int expected: 0
+
+    function go(index) {
+        expected = index;
+        currentSlide = index;
+    }
+
+    function step(direction, byTimer) {
+        const position = playlist.indexOf(slides[currentSlide]);
+        if (position < 0) {
+            // A desktop opened from the overview during the install: the arrows walk along the desktops, the timer goes back.
+            const neighbour = slides[currentSlide + direction];
+            go(!byTimer && neighbour && neighbour.desktopId ? currentSlide + direction : slides.indexOf(gridSlide));
+            return;
+        }
+        go(slides.indexOf(playlist[(position + direction + playlist.length) % playlist.length]));
+    }
+
     function nextSlide() {
-        presentation.goToNextSlide();
+        step(1, false);
+    }
+
+    function previousSlide() {
+        step(-1, false);
     }
 
     function showDesktop(id) {
         for (let i = 0; i < presentation.slides.length; i++)
             if (presentation.slides[i].desktopId === id)
-                presentation.currentSlide = i;
-    }
-
-    function kept(_pkg) {
-        return true;
-    }
-
-    function previousSlide() {
-        presentation.goToPreviousSlide();
+                go(i);
     }
 
     // Paused with the button or the space bar; the arrows keep working.
     property bool paused: false
     keyShortcutsEnabled: false
+    arrowNavigation: false
 
     Timer {
         id: advanceTimer
         interval: 10000
         running: presentation.activatedInCalamares && !presentation.paused
         repeat: true
-        onTriggered: nextSlide()
+        onTriggered: presentation.step(1, true)
     }
 
     readonly property var editions: [
@@ -168,6 +194,7 @@ Presentation
     }
 
     component FullSlide: Slide {
+        property int start: 0
         property string tier: ""
         property string product: ""
         property string pkg: ""
@@ -365,6 +392,7 @@ Presentation
 
     // ── Feature slide: kicker + headline + divider + verified lines ────────
     component KiroSlide: Slide {
+        property int start: 0
         property string tier: "free"
         property string kicker: ""
         property string headline: ""
@@ -465,6 +493,7 @@ Presentation
     }
 
     PictureSlide {
+        start: 1
         tier: "free"
         picture: "slides/kiro-xfce.jpg"
         kicker: "Kiro · Xfce"
@@ -473,6 +502,7 @@ Presentation
     }
 
     PictureSlide {
+        start: 2
         tier: "free"
         picture: "slides/kiro-ohmychadwm.jpg"
         kicker: "Kiro · Ohmychadwm"
@@ -481,6 +511,7 @@ Presentation
     }
 
     AppSlide {
+        start: 8
         tier: "free"
         picture: "slides/games.jpg"
         kicker: "Gaming Tweak Tool"
@@ -504,6 +535,7 @@ Presentation
     }
 
     FullSlide {
+        start: 4
         tier: "free"
         Column {
             anchors.centerIn: parent
@@ -537,6 +569,7 @@ Presentation
     }
 
     AppSlide {
+        start: 5
         tier: "free"
         picture: "slides/streamline.jpg"
         kicker: "ATT · Streamline"
@@ -633,6 +666,7 @@ Presentation
     }
 
     PictureSlide {
+        start: 3
         tier: "free"
         picture: "slides/keybindings.jpg"
         kicker: "Kiro Keybindings"
@@ -651,6 +685,7 @@ Presentation
     }
 
     AppSlide {
+        start: 9
         tier: "free"
         picture: "slides/assistant.jpg"
         kicker: "Kiro Assistant"
@@ -706,6 +741,7 @@ Presentation
     }
 
     AppSlide {
+        start: 6
         tier: "free"
         picture: "slides/pamac.jpg"
         kicker: qsTr("Software")
@@ -718,6 +754,7 @@ Presentation
     }
 
     AppSlide {
+        start: 7
         tier: "free"
         picture: "slides/aur-check.jpg"
         kicker: qsTr("AUR check")
@@ -784,6 +821,7 @@ Presentation
     }
 
     KiroSlide {
+        start: 10
         kicker: qsTr("Rollback")
         headline: qsTr("Break something? Roll back in minutes.")
         logos: [
@@ -837,6 +875,7 @@ Presentation
     }
 
     KiroSlide {
+        start: 11
         kicker: qsTr("Learn as you go")
         headline: qsTr("Stuck? There's already a video for that.")
         logos: [
@@ -850,6 +889,7 @@ Presentation
     }
 
     FullSlide {
+        start: 12
         tier: "paid"
         Headline {
             anchors.horizontalCenter: parent.horizontalCenter
@@ -972,6 +1012,7 @@ Presentation
     }
 
     FullSlide {
+        start: 13
         tier: "paid"
         id: gridSlide
         Headline {
@@ -1268,6 +1309,7 @@ Presentation
     }
 
     FullSlide {
+        start: 14
         Picture { anchors.fill: parent; source: "slides/closing.jpg"; opacity: 0.22 }
         Row {
             anchors.centerIn: parent
@@ -1308,13 +1350,14 @@ Presentation
     function showTier(tier) {
         for (let i = 0; i < slides.length; i++) {
             if (slides[i].tier === tier && kept(slides[i].pkg)) {
-                currentSlide = i;
+                go(i);
                 return;
             }
         }
     }
 
     Row {
+        visible: presentation.tour
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         spacing: 4 * presentation.unit
@@ -1344,6 +1387,23 @@ Presentation
                     onClicked: presentation.showTier(modelData.tier)
                 }
             }
+        }
+    }
+
+    // During the install: the short show, and where to find the rest.
+    Rectangle {
+        visible: !presentation.tour
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        width: Math.min(hintText.implicitWidth + 36 * presentation.unit, parent.width); height: 28 * presentation.unit
+        color: "#E61E293B"
+        Text {
+            id: hintText
+            anchors.centerIn: parent
+            text: qsTr("More to see? Click %1.").arg(qsTr("Discover %1").arg("Kiro"))
+            color: "#34D399"
+            font.family: "Noto Sans"; font.bold: true
+            font.pixelSize: 15 * presentation.unit
         }
     }
 
@@ -1424,8 +1484,8 @@ Presentation
         Text {
             anchors.verticalCenter: parent.verticalCenter
             // Skipped slides do not count.
-            readonly property var shown: presentation.slides.filter(slide => presentation.kept(slide.pkg))
-            text: (shown.indexOf(presentation.slides[presentation.currentSlide]) + 1) + " / " + shown.length
+            readonly property int position: presentation.playlist.indexOf(presentation.slides[presentation.currentSlide]) + 1
+            text: position > 0 ? position + " / " + presentation.playlist.length : ""
             color: "#94A3B8"
             font.family: "Noto Sans"
             font.pixelSize: 13 * presentation.unit
@@ -1440,10 +1500,29 @@ Presentation
     }
 
     // A click gives the new slide its full time.
-    onCurrentSlideChanged: if (advanceTimer.running) advanceTimer.restart()
+    // Page Up and Page Down are Calamares' own and do not know the two shows: put right here.
+    onCurrentSlideChanged: {
+        if (currentSlide !== expected) {
+            const direction = currentSlide > expected ? 1 : -1;
+            currentSlide = expected;
+            step(direction, false);
+        } else if (advanceTimer.running) {
+            advanceTimer.restart();
+        }
+    }
+    Shortcut {
+        sequences: ["Right", "Down"]
+        enabled: presentation.activatedInCalamares
+        onActivated: presentation.nextSlide()
+    }
+    Shortcut {
+        sequences: ["Left", "Up"]
+        enabled: presentation.activatedInCalamares
+        onActivated: presentation.previousSlide()
+    }
 
     function onActivate() {
-        presentation.currentSlide = 0;
+        go(0);
     }
 
     function onLeave() {

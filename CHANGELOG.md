@@ -12,6 +12,8 @@
   a phone. In the 13 languages.
 - **Forward and back in the slideshow are visible now:** arrows at both sides and a counter. Before, only a right click went back. A click gives the
   new slide its full ten seconds.
+- **Two shows from the same slides:** Discover shows everything; during the install 14 slides help people get to know their new system.
+- **The Discover button draws attention:** a soft glow until the first click, and during the install the slides point to it.
 - **Free or with a donation is clear on every slide:** tabs at the top show it and jump to the other half; first everything that is free, then what comes with a donation.
 - **Our own work gets its place:** ATT with all its pages, Streamline, Celestial and Arc themes, Surfn and Neo-Candy icons, Kiro Keybindings, Kiro ISO Builder,
   Kiro Assistant (needs your own Claude account), the 22 paintings, Kiro News.

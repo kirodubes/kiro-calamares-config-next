@@ -26,7 +26,10 @@ Window {
         anchors.fill: parent
         active: discoverWindow.visible
         source: "show.qml"
-        onLoaded: item.activatedInCalamares = true
+        onLoaded: {
+            item.tour = true;
+            item.activatedInCalamares = true;
+        }
     }
 
     Shortcut {

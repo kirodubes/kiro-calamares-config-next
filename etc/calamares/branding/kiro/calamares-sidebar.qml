@@ -87,6 +87,17 @@ Rectangle {
 
         Item { Layout.fillHeight: true }
 
+        Text {
+            Layout.fillWidth: true
+            Layout.leftMargin: 8; Layout.rightMargin: 8
+            Layout.bottomMargin: 9
+            horizontalAlignment: Text.AlignHCenter
+            text: qsTr("New here? Take a look.")
+            color: "#6EE7B7"
+            font.pointSize: 9
+            wrapMode: Text.WordWrap
+        }
+
         // Opens the slideshow at any moment, also before the install.
         Rectangle {
             Layout.fillWidth: true
@@ -95,6 +106,24 @@ Rectangle {
             Layout.bottomMargin: 14
             implicitHeight: 40
             radius: 20
+            // A soft glow until the first click: here is something to see.
+            Rectangle {
+                id: discoverGlow
+                property bool seen: false
+                anchors.fill: parent; anchors.margins: -4
+                radius: height / 2
+                color: "transparent"
+                border.color: "#6EE7B7"; border.width: 2
+                opacity: 0
+                SequentialAnimation on opacity {
+                    running: !discoverGlow.seen
+                    loops: Animation.Infinite
+                    alwaysRunToEnd: true
+                    NumberAnimation { from: 0; to: 0.9; duration: 900; easing.type: Easing.InOutSine }
+                    NumberAnimation { from: 0.9; to: 0; duration: 900; easing.type: Easing.InOutSine }
+                    PauseAnimation { duration: 1400 }
+                }
+            }
             gradient: Gradient {
                 orientation: Gradient.Horizontal
                 GradientStop { position: 0.0; color: discoverArea.containsMouse ? "#38BDF8" : "#0EA5E9" }
@@ -119,7 +148,10 @@ Rectangle {
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                onClicked: discoverWindow.open()
+                onClicked: {
+                    discoverGlow.seen = true;
+                    discoverWindow.open();
+                }
             }
         }
 
