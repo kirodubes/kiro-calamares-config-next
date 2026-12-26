@@ -24,752 +24,995 @@
 <context>
     <name>show</name>
     <message>
-        <location filename="../show.qml" line="671"/>
+        <location filename="../show.qml" line="800"/>
         <source>Open &amp; teachable</source>
         <translation>Açık kaynaklı ve öğrenmeye elverişli</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="672"/>
+        <location filename="../show.qml" line="801"/>
         <source>Arch Linux, with a teacher in the box</source>
         <translation>Arch Linux ve size eşlik eden bir rehber</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="677"/>
+        <location filename="../show.qml" line="806"/>
         <source>The distro you can watch being made — every step, on YouTube.</source>
         <translation>Yapılışını izleyebileceğiniz dağıtım — her adım YouTube&apos;da.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="678"/>
+        <location filename="../show.qml" line="807"/>
         <source>Fork it, rebuild it, ship your own ISO.</source>
         <translation>Çatallayın, yeniden derleyin, kendi ISO&apos;nuzu yayınlayın.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="679"/>
+        <location filename="../show.qml" line="808"/>
         <source>Kiro: free and open, always. KiroTux: made possible by donations. No telemetry, no agenda.</source>
         <translation>Kiro: daima özgür ve açık. KiroTux: bağışlarla mümkün. Telemetri yok, gizli gündem yok.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="495"/>
+        <location filename="../show.qml" line="499"/>
         <source>Your Arch, one click at a time.</source>
         <translation>Arch sisteminiz, her seferinde tek tıkla.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="497"/>
+        <location filename="../show.qml" line="501"/>
         <source>Kernels, services, fixes and settings — point and click.</source>
         <translation>Çekirdekler, hizmetler, düzeltmeler ve ayarlar — işaretle ve tıkla.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="498"/>
+        <location filename="../show.qml" line="502"/>
         <source>Swap between 29 desktops on demand.</source>
         <translation>İsteğe bağlı olarak 29 masaüstü arasında geçiş yapın.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="892"/>
+        <location filename="../show.qml" line="1021"/>
         <source>22 desktops. Which one is next?</source>
         <translation>22 masaüstü. Sırada hangisi var?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="590"/>
+        <location filename="../show.qml" line="522"/>
+        <location filename="../show.qml" line="719"/>
         <source>Office</source>
         <translation>Ofis</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="591"/>
+        <location filename="../show.qml" line="720"/>
         <source>Office apps, one click away.</source>
         <translation>Ofis uygulamaları bir tık uzağınızda.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="598"/>
+        <location filename="../show.qml" line="727"/>
         <source>Pick LibreOffice, OnlyOffice or WPS Office in ATT → Office.</source>
         <translation>ATT → Ofis bölümünden LibreOffice, OnlyOffice veya WPS Office seçin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="599"/>
+        <location filename="../show.qml" line="728"/>
         <source>Mail, text editors and PDF tools are there too.</source>
         <translation>E-posta, metin düzenleyiciler ve PDF araçları da orada.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="600"/>
+        <location filename="../show.qml" line="729"/>
         <source>Nothing on the ISO you don&apos;t need: install only what you use.</source>
         <translation>ISO&apos;da gereksiz hiçbir şey yok: yalnızca kullandığınızı kurun.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="518"/>
+        <location filename="../show.qml" line="589"/>
         <source>Point, click, done. Your terminal, dialed in.</source>
         <translation>İşaretleyin, tıklayın, tamam. Terminaliniz tam istediğiniz gibi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="152"/>
+        <location filename="../show.qml" line="156"/>
         <source>Scan with your phone</source>
         <translation>Telefonunuzla tarayın</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="320"/>
-        <location filename="../show.qml" line="1182"/>
+        <location filename="../show.qml" line="324"/>
         <source>This is the one you have now</source>
         <translation>Şu anda kullandığınız sürüm</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="467"/>
+        <location filename="../show.qml" line="471"/>
         <source>This is your new desktop.</source>
         <translation>Yeni masaüstünüz.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="468"/>
+        <location filename="../show.qml" line="472"/>
         <source>Everything is set up, ready at your first login.</source>
         <translation>İlk girişinizde her şey hazır olacak.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="475"/>
+        <location filename="../show.qml" line="479"/>
         <source>Prefer the keyboard?</source>
         <translation>Klavyeyi mi tercih ediyorsunuz?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="476"/>
+        <location filename="../show.qml" line="480"/>
         <source>Pick Ohmychadwm on the login screen: windows arrange themselves.</source>
         <translation>Giriş ekranında Ohmychadwm&apos;i seçin; pencereler kendiliğinden yerleşsin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="724"/>
+        <location filename="../show.qml" line="853"/>
         <source>Kiro or KiroTux?</source>
         <translation>Kiro mu, KiroTux mu?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="732"/>
-        <location filename="../show.qml" line="1181"/>
+        <location filename="../show.qml" line="861"/>
+        <location filename="../show.qml" line="1307"/>
         <source>Free, always.</source>
         <translation>Her zaman ücretsiz.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="739"/>
+        <location filename="../show.qml" line="868"/>
         <source>Our own tweak tools</source>
         <translation>Kendi sistem ayarlama araçlarımız</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="746"/>
-        <location filename="../show.qml" line="1183"/>
+        <location filename="../show.qml" line="875"/>
+        <location filename="../show.qml" line="1308"/>
         <source>With a donation.</source>
         <translation>Bağış yaparak edinin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="753"/>
+        <location filename="../show.qml" line="882"/>
         <source>22 desktops, each its own ISO</source>
         <translation>22 masaüstü ortamı, her biri ayrı ISO</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="483"/>
+        <location filename="../show.qml" line="487"/>
         <source>Ready to play.</source>
         <translation>Oyuna hazırsınız.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="485"/>
+        <location filename="../show.qml" line="489"/>
         <source>Sets up Steam and the right drivers for your graphics card.</source>
         <translation>Steam&apos;i ve ekran kartınız için doğru sürücüleri kurar.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="486"/>
+        <location filename="../show.qml" line="490"/>
         <source>57 games, emulators and game engines, one click each.</source>
         <translation>57 oyun, emülatör ve oyun motoru; her biri tek tık uzağınızda.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="487"/>
+        <location filename="../show.qml" line="491"/>
         <source>The app is already on your system, in the menu.</source>
         <translation>Uygulama zaten sisteminizde, menüde.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1110"/>
+        <location filename="../show.qml" line="1239"/>
         <source>You play. The app does the rest.</source>
         <translation>Siz oynayın, gerisini uygulama halletsin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1111"/>
+        <location filename="../show.qml" line="1240"/>
         <source>Live monitor, game modes, clips of your best moments and safe save games.</source>
         <translation>Canlı izleme, oyun modları, en iyi anlarınızdan klipler ve güvende tutulan kayıtlı oyun ilerlemeniz.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="751"/>
-        <location filename="../show.qml" line="870"/>
-        <location filename="../show.qml" line="954"/>
-        <location filename="../show.qml" line="982"/>
-        <location filename="../show.qml" line="1039"/>
-        <location filename="../show.qml" line="1046"/>
-        <location filename="../show.qml" line="1053"/>
-        <location filename="../show.qml" line="1060"/>
-        <location filename="../show.qml" line="1067"/>
-        <location filename="../show.qml" line="1074"/>
-        <location filename="../show.qml" line="1081"/>
-        <location filename="../show.qml" line="1088"/>
-        <location filename="../show.qml" line="1095"/>
-        <location filename="../show.qml" line="1102"/>
+        <location filename="../show.qml" line="880"/>
+        <location filename="../show.qml" line="999"/>
+        <location filename="../show.qml" line="1083"/>
+        <location filename="../show.qml" line="1111"/>
+        <location filename="../show.qml" line="1168"/>
+        <location filename="../show.qml" line="1175"/>
+        <location filename="../show.qml" line="1182"/>
+        <location filename="../show.qml" line="1189"/>
+        <location filename="../show.qml" line="1196"/>
+        <location filename="../show.qml" line="1203"/>
+        <location filename="../show.qml" line="1210"/>
+        <location filename="../show.qml" line="1217"/>
+        <location filename="../show.qml" line="1224"/>
+        <location filename="../show.qml" line="1231"/>
         <source>230 themes, one click each.</source>
         <translation>230 tema, her biri tek tıkla.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="874"/>
-        <location filename="../show.qml" line="983"/>
+        <location filename="../show.qml" line="1003"/>
+        <location filename="../show.qml" line="1112"/>
         <source>Theme, panel, dock, terminal colours and login screen change together.</source>
         <translation>Tema, panel, dock, terminal renkleri ve giriş ekranı birlikte değişir.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="503"/>
-        <location filename="../show.qml" line="800"/>
+        <location filename="../show.qml" line="522"/>
+        <location filename="../show.qml" line="574"/>
+        <location filename="../show.qml" line="929"/>
         <source>Desktop</source>
         <translation>Masaüstü</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="752"/>
+        <location filename="../show.qml" line="881"/>
         <source>Quick access to the most used settings</source>
         <translation>En çok kullanılan ayarlara hızlı erişim</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="504"/>
+        <location filename="../show.qml" line="575"/>
         <source>Your desktop, your way</source>
         <translation>Masaüstünüz, sizin tarzınızda</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="509"/>
+        <location filename="../show.qml" line="580"/>
         <source>Xfce and Ohmychadwm ready at first login.</source>
         <translation>Xfce ve Ohmychadwm ilk oturum açılışından itibaren hazır.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="510"/>
+        <location filename="../show.qml" line="581"/>
         <source>Want Plasma, GNOME, Cinnamon or a tiling WM? Pick any of 29 desktops in ATT after install.</source>
         <translation>Plasma, GNOME, Cinnamon veya bir döşemeli pencere yöneticisi mi istiyorsunuz? Kurulumdan sonra ATT içinden 29 masaüstünden birini seçin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="520"/>
+        <location filename="../show.qml" line="591"/>
         <source>Fonts, colours, opacity and themes — set in a window, not a TOML file.</source>
         <translation>Yazı tipleri, renkler, saydamlık ve temalar — TOML dosyasıyla değil, bir pencereyle.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="528"/>
+        <location filename="../show.qml" line="599"/>
         <source>A smarter shell, set up for you.</source>
         <translation>Daha akıllı bir kabuk, sizin için kurulu.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="530"/>
+        <location filename="../show.qml" line="601"/>
         <source>Install a modern prompt: Tide, Starship, Hydro or Pure.</source>
         <translation>Modern bir komut istemi kurun: Tide, Starship, Hydro veya Pure.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="531"/>
+        <location filename="../show.qml" line="602"/>
         <source>Toggle plugins, pick a colour theme, manage your abbreviations.</source>
         <translation>Eklentileri açıp kapatın, renk teması seçin, kısaltmalarınızı yönetin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="539"/>
+        <location filename="../show.qml" line="610"/>
         <source>Your system info, your way.</source>
         <translation>Sistem bilginiz, sizin tarzınızda.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="541"/>
+        <location filename="../show.qml" line="612"/>
         <source>Pick modules, reorder them, choose from 500+ logos.</source>
         <translation>Modülleri seçin, sıralayın, 500&apos;den fazla logo arasından seçin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="542"/>
+        <location filename="../show.qml" line="613"/>
         <source>See the result live as you tweak.</source>
         <translation>Ayarlarken sonucu canlı görün.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="550"/>
+        <location filename="../show.qml" line="621"/>
         <source>Eighteen themes, one click each.</source>
         <translation>On sekiz tema, her biri tek tıkla.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="552"/>
+        <location filename="../show.qml" line="623"/>
         <source>The bar, the wallpaper and your displays, set up in one window.</source>
         <translation>Üst paneli, duvar kâğıdını ve monitörlerinizi tek pencereden ayarlayın.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="560"/>
+        <location filename="../show.qml" line="631"/>
         <source>Go out in style.</source>
         <translation>Şık bir şekilde oturumu kapatın.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="561"/>
+        <location filename="../show.qml" line="632"/>
         <source>Log out, lock, reboot, suspend or shut down — one clean screen.</source>
         <translation>Oturumu kapatın, kilitleyin, yeniden başlatın, askıya alın veya sistemi kapatın — hepsi tek bir sade ekranda.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="945"/>
+        <location filename="../show.qml" line="1074"/>
         <source>Click a desktop to see it full size.</source>
         <translation>Tam boyutunda görmek için bir masaüstüne tıklayın.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="955"/>
+        <location filename="../show.qml" line="1084"/>
         <source>The full XFCE desktop, with its own KiroTux Premium settings app.</source>
         <translation>Tam XFCE masaüstü, kendi KiroTux Premium ayar uygulamasıyla.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="989"/>
-        <location filename="../show.qml" line="996"/>
-        <location filename="../show.qml" line="1003"/>
-        <location filename="../show.qml" line="1010"/>
+        <location filename="../show.qml" line="1118"/>
+        <location filename="../show.qml" line="1125"/>
+        <location filename="../show.qml" line="1132"/>
+        <location filename="../show.qml" line="1139"/>
         <source>Tiling with style.</source>
         <translation>Stil sahibi döşeme.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="990"/>
-        <location filename="../show.qml" line="997"/>
-        <location filename="../show.qml" line="1004"/>
-        <location filename="../show.qml" line="1011"/>
+        <location filename="../show.qml" line="1119"/>
+        <location filename="../show.qml" line="1126"/>
+        <location filename="../show.qml" line="1133"/>
+        <location filename="../show.qml" line="1140"/>
         <source>Rounded corners, blur and smooth animations, ready from the first login.</source>
         <translation>Yuvarlak köşeler, bulanıklık ve akıcı animasyonlar, ilk oturumdan itibaren hazır.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1017"/>
-        <location filename="../show.qml" line="1024"/>
+        <location filename="../show.qml" line="1146"/>
+        <location filename="../show.qml" line="1153"/>
         <source>Scroll through your windows.</source>
         <translation>Pencereleriniz arasında kaydırın.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1018"/>
-        <location filename="../show.qml" line="1025"/>
+        <location filename="../show.qml" line="1147"/>
+        <location filename="../show.qml" line="1154"/>
         <source>Windows open side by side on an endless strip; a new one never squeezes the others.</source>
         <translation>Pencereler sonsuz bir şerit üzerinde yan yana açılır; yeni bir pencere diğerlerini asla sıkıştırmaz.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1031"/>
+        <location filename="../show.qml" line="1160"/>
         <source>Desktop effects that wow.</source>
         <translation>Etkileyici masaüstü efektleri.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1032"/>
+        <location filename="../show.qml" line="1161"/>
         <source>A 3D cube, wobbly windows and blur, all built in.</source>
         <translation>3D küp, sallanan pencereler ve bulanıklık; hepsi yerleşik.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1038"/>
-        <location filename="../show.qml" line="1045"/>
-        <location filename="../show.qml" line="1052"/>
-        <location filename="../show.qml" line="1059"/>
-        <location filename="../show.qml" line="1066"/>
-        <location filename="../show.qml" line="1073"/>
-        <location filename="../show.qml" line="1080"/>
-        <location filename="../show.qml" line="1087"/>
-        <location filename="../show.qml" line="1094"/>
-        <location filename="../show.qml" line="1101"/>
+        <location filename="../show.qml" line="1167"/>
+        <location filename="../show.qml" line="1174"/>
+        <location filename="../show.qml" line="1181"/>
+        <location filename="../show.qml" line="1188"/>
+        <location filename="../show.qml" line="1195"/>
+        <location filename="../show.qml" line="1202"/>
+        <location filename="../show.qml" line="1209"/>
+        <location filename="../show.qml" line="1216"/>
+        <location filename="../show.qml" line="1223"/>
+        <location filename="../show.qml" line="1230"/>
         <source>Classic tiling, ten ways.</source>
         <translation>Klasik döşeme, on farklı şekilde.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="961"/>
+        <location filename="../show.qml" line="1090"/>
         <source>Pure Cinnamon, on Arch.</source>
         <translation>Saf Cinnamon, Arch üzerinde.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="962"/>
+        <location filename="../show.qml" line="1091"/>
         <source>Cinnamon with its own apps: Nemo, Xed, Xreader, Xviewer, Pix, Warpinator, Hypnotix and more.</source>
         <translation>Kendi uygulamalarıyla Cinnamon: Nemo, Xed, Xreader, Xviewer, Pix, Warpinator, Hypnotix ve daha fazlası.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="975"/>
+        <location filename="../show.qml" line="1104"/>
         <source>MATE, classic or modern.</source>
         <translation>MATE, klasik ya da modern.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="976"/>
+        <location filename="../show.qml" line="1105"/>
         <source>Nine desktop layouts: one bar with a searchable menu and a dock, a bar at the side, or MATE&apos;s own two bars.</source>
         <translation>Dokuz masaüstü düzeni: aranabilir menü ve dock içeren tek panel, yanda bir panel ya da MATE&apos;in kendi iki paneli.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="968"/>
+        <location filename="../show.qml" line="1097"/>
         <source>GNOME, the way you like it.</source>
         <translation>GNOME, tam da sizin istediğiniz gibi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="734"/>
+        <location filename="../show.qml" line="514"/>
+        <source>One app for your whole system.</source>
+        <translation>Tüm sisteminiz için tek uygulama.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Desktop - Wayland</source>
+        <translation>Masaüstü - Wayland</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Kernels</source>
+        <translation>Çekirdekler</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Packages</source>
+        <translation>Paketler</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Maintenance</source>
+        <translation>Bakım</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Backup</source>
+        <translation>Yedekleme</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Services</source>
+        <translation>Hizmetler</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Autostart</source>
+        <translation>Otomatik başlatma</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Privacy</source>
+        <translation>Gizlilik</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Network</source>
+        <translation>Ağ</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Hybrid graphics</source>
+        <translation>Hibrit grafikler</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Shells</source>
+        <translation>Kabuklar</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Wallpaper</source>
+        <translation>Duvar kâğıdı</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Arc themes</source>
+        <translation>Arc temaları</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Celestial themes</source>
+        <translation>Celestial temaları</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Locale</source>
+        <translation>Yerel ayar</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>User</source>
+        <translation>Kullanıcı</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Accessibility</source>
+        <translation>Erişilebilirlik</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>AI Tools</source>
+        <translation>Yapay Zekâ Araçları</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>Logging</source>
+        <translation>Günlük kaydı</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="522"/>
+        <source>System</source>
+        <translation>Sistem</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="543"/>
+        <source>Too much on board? Make it leaner.</source>
+        <translation>Sisteminize fazla şey mi eklenmiş? Daha hafif hale getirin.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="545"/>
+        <source>Streamline in ATT shows the apps by group: tick what can go.</source>
+        <translation>ATT’deki Streamline, uygulamaları gruplar halinde gösterir. Kaldırmak istediklerinizi işaretleyin.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="546"/>
+        <source>Save your choice and use it again on the next computer.</source>
+        <translation>Seçiminizi kaydedin, bir sonraki bilgisayarınızda da kullanın.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="554"/>
+        <source>Our own themes, in every colour.</source>
+        <translation>Her renkte, bize özel görsel temalar.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="556"/>
+        <source>65 Celestial themes and 57 Arc themes, made by Kiro.</source>
+        <translation>Kiro tarafından hazırlanan 65 Celestial ve 57 Arc teması.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="557"/>
+        <source>Pick your colour in ATT and install it there.</source>
+        <translation>ATT’de renginizi seçin ve doğrudan yükleyin.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="565"/>
+        <source>Icons with a character of their own.</source>
+        <translation>Kendine özgü karakteri olan simgeler.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="567"/>
+        <source>Surfn: flat and calm, more than 1,000 app icons in one style.</source>
+        <translation>Surfn: Sade ve düz çizgiler, tek bir tarzda 1.000’den fazla uygulama simgesi.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="568"/>
+        <source>Neo-Candy: bright and full of colour.</source>
+        <translation>Neo-Candy: Canlı ve rengârenk.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="569"/>
+        <source>For every desktop and window manager, in many colours.</source>
+        <translation>Her masaüstü ve pencere yöneticisi için, pek çok renkte.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="639"/>
+        <source>Forgot a key?</source>
+        <translation>Bir kısayolu mu unuttunuz?</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="640"/>
+        <source>One window shows every key of your desktop. Type to search.</source>
+        <translation>Masaüstünüzün tüm klavye kısayolları tek pencerede. Aramak için yazın.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="647"/>
+        <source>Build your own ISO.</source>
+        <translation>Kendi ISO’nuzu oluşturun.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="649"/>
+        <source>Pick the desktops, the kernel and the apps. Kiro ISO Builder does the rest.</source>
+        <translation>Masaüstü ortamlarını, çekirdeği ve uygulamaları seçin. Gerisini Kiro ISO Builder halleder.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="657"/>
+        <source>Ask Kiro anything.</source>
+        <translation>Kiro’ya istediğinizi sorun.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="659"/>
+        <source>An AI helper that answers from Kiro&apos;s own guides and settings.</source>
+        <translation>Kiro’nun kendi kılavuz ve ayarlarına göre yanıt veren bir yapay zekâ yardımcısı.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="660"/>
+        <source>Claude needed: you use your own account.</source>
+        <translation>Claude gerekir; kendi hesabınızı kullanırsınız.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="661"/>
+        <source>Rather no AI? It is optional and easy to remove.</source>
+        <translation>Yapay zekâ istemiyor musunuz? İsteğe bağlıdır ve kolayca kaldırabilirsiniz.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="669"/>
+        <source>22 paintings for your desktop.</source>
+        <translation>Masaüstünüz için 22 tablo.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="670"/>
+        <source>Painted with Kiro Atelier, in 4K, already on board.</source>
+        <translation>Kiro Atelier ile 4K çözünürlükte hazırlandı, sisteme dahil.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="670"/>
+        <source>Variety changes the wallpaper for you.</source>
+        <translation>Variety duvar kâğıdınızı sizin için değiştirir.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="677"/>
+        <source>Good to know, right on time.</source>
+        <translation>Tam zamanında, bilmeniz gerekenler.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="679"/>
+        <source>News about Arch and Kiro appears on your desktop by itself.</source>
+        <translation>Arch ve Kiro haberleri masaüstünüzde kendiliğinden belirir.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="685"/>
+        <source>The small things are done too.</source>
+        <translation>Küçük ayrıntılar da düşünüldü.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="687"/>
+        <source>200 dock themes and ready-made Rofi themes.</source>
+        <translation>200 dock teması ve kullanıma hazır Rofi temaları.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="688"/>
+        <source>Bash, Zsh and Fish, all three set up for you.</source>
+        <translation>Bash, Zsh ve Fish: Üçü de sizin için ayarlı.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="689"/>
+        <source>A matching boot menu and login screen.</source>
+        <translation>Birbiriyle uyumlu önyükleme menüsü ve oturum açma ekranı.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="863"/>
         <source>Everything on board. Explore it all.</source>
         <translation>Her şey içinde. Hepsini keşfedin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="737"/>
+        <location filename="../show.qml" line="866"/>
         <source>The best Linux apps, ready to try</source>
         <translation>En iyi Linux uygulamaları, denemeye hazır</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="738"/>
+        <location filename="../show.qml" line="867"/>
         <source>29 desktops to pick from in ATT</source>
         <translation>ATT&apos;de seçebileceğiniz 29 masaüstü ortamı</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="749"/>
+        <location filename="../show.qml" line="878"/>
         <source>Leaner. One desktop, made yours.</source>
         <translation>Daha hafif. Tek masaüstü ortamı, tam da sizin istediğiniz gibi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="754"/>
+        <location filename="../show.qml" line="883"/>
         <source>Untick the apps you don&apos;t need in the installer</source>
         <translation>Kurulumda ihtiyacınız olmayan uygulamaların işaretini kaldırın</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="769"/>
+        <location filename="../show.qml" line="898"/>
         <source>Every donation to KiroTux helps keep Kiro free.</source>
         <translation>KiroTux&apos;a yapılan her bağış, Kiro&apos;nun ücretsiz kalmasına yardımcı olur.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="800"/>
+        <location filename="../show.qml" line="929"/>
         <source>Xfce and Ohmychadwm, with 29 desktops to pick from in ATT</source>
         <translation>Xfce ve Ohmychadwm; ATT&apos;de seçebileceğiniz 29 masaüstü</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="800"/>
+        <location filename="../show.qml" line="929"/>
         <source>The one you choose out of 22, on its own ISO</source>
         <translation>22 masaüstü arasından seçtiğiniz, kendi ISO&apos;sunda</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="801"/>
+        <location filename="../show.qml" line="930"/>
         <source>ISO size</source>
         <translation>ISO boyutu</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="801"/>
+        <location filename="../show.qml" line="930"/>
         <source>4.8 to 5.4 GB on 17 editions, 6.6 to 7.4 GB on XFCE, MATE, Cinnamon, Plasma and GNOME</source>
         <translation>17 sürümde 4,8–5,4 GB, XFCE, MATE, Cinnamon, Plasma ve GNOME sürümlerinde 6,6–7,4 GB</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="802"/>
+        <location filename="../show.qml" line="931"/>
         <source>Looks</source>
         <translation>Görünümler</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="802"/>
+        <location filename="../show.qml" line="931"/>
         <source>18 one-click themes on Ohmychadwm, 65 Celestial themes in ATT</source>
         <translation>Ohmychadwm&apos;de tek tıkla 18 tema, ATT&apos;de 65 Celestial teması</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="802"/>
+        <location filename="../show.qml" line="931"/>
         <source>One click each: 230 looks on 15 editions, 242 on Hyprland, Niri and Wayfire</source>
         <translation>Her biri tek tıkla: 15 sürümde 230 görünüm, Hyprland, Niri ve Wayfire&apos;da 242</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="803"/>
+        <location filename="../show.qml" line="932"/>
         <source>Settings app</source>
         <translation>Ayarlar uygulaması</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="803"/>
+        <location filename="../show.qml" line="932"/>
         <source>A premium app made for your desktop, on every edition</source>
         <translation>Her sürümde, masaüstünüz için yapılmış bir premium uygulama</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="804"/>
+        <location filename="../show.qml" line="933"/>
         <source>Apps</source>
         <translation>Uygulamalar</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="804"/>
+        <location filename="../show.qml" line="933"/>
         <source>A showcase of the best Linux apps: what you see is what you get</source>
         <translation>En iyi Linux uygulamalarının vitrini: ne görüyorsanız onu alırsınız</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="804"/>
+        <location filename="../show.qml" line="933"/>
         <source>Just the basics on 17 editions, and the installer removes even more: untick what you don&apos;t need</source>
         <translation>17 sürümde yalnızca temel uygulamalar; yükleyici daha da fazlasını çıkarır: ihtiyacınız olmayanların işaretini kaldırın</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="805"/>
+        <location filename="../show.qml" line="934"/>
         <source>Installer</source>
         <translation>Yükleyici</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="805"/>
+        <location filename="../show.qml" line="934"/>
         <source>Calamares, and it picks the boot loader for you</source>
         <translation>Calamares; önyükleyiciyi sizin için seçer</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="805"/>
+        <location filename="../show.qml" line="934"/>
         <source>Its own Calamares: you pick GRUB, systemd-boot or Limine</source>
         <translation>Kendi Calamares&apos;i: GRUB, systemd-boot veya Limine&apos;ı siz seçersiniz</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="806"/>
+        <location filename="../show.qml" line="935"/>
         <source>Encryption</source>
         <translation>Şifreleme</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="806"/>
+        <location filename="../show.qml" line="935"/>
         <source>Turn it on first with the Calamares Tweak Tool</source>
         <translation>Önce Calamares Tweak Tool ile etkinleştirin</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="806"/>
+        <location filename="../show.qml" line="935"/>
         <source>Right there in the installer: tick the box</source>
         <translation>Doğrudan yükleyicide: kutuyu işaretleyin</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="807"/>
+        <location filename="../show.qml" line="936"/>
         <source>Cost</source>
         <translation>Maliyet</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="807"/>
+        <location filename="../show.qml" line="936"/>
         <source>Free</source>
         <translation>Ücretsiz</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="807"/>
+        <location filename="../show.qml" line="936"/>
         <source>A donation, from €10: the ISO, the premium tool, all updates and all new ISOs of that edition</source>
         <translation>En az 10 € bağış: ISO, premium araç, o sürümün tüm güncellemeleri ve tüm yeni ISO&apos;ları</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="969"/>
+        <location filename="../show.qml" line="1098"/>
         <source>Six desktop layouts: a dock below or at the side, a taskbar with a start menu, or pure GNOME.</source>
         <translation>Altı masaüstü düzeni: altta veya yanda bir dock, Başlat menülü görev çubuğu ya da saf GNOME.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="565"/>
+        <location filename="../show.qml" line="522"/>
+        <location filename="../show.qml" line="694"/>
         <source>Software</source>
         <translation>Yazılım</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="566"/>
+        <location filename="../show.qml" line="695"/>
         <source>Everything ready to install</source>
         <translation>Her şey kurulmaya hazır</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="571"/>
+        <location filename="../show.qml" line="700"/>
         <source>Chaotic-aur enabled by default — thousands of AUR packages as pre-built binaries.</source>
         <translation>Chaotic-aur varsayılan olarak etkin — binlerce AUR paketi önceden derlenmiş ikili paketler olarak sunulur.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="572"/>
+        <location filename="../show.qml" line="701"/>
         <source>Yay, paru and the pamac-aur GUI built in.</source>
         <translation>Yay, paru ve pamac-aur arayüzü hazır geliyor.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="573"/>
+        <location filename="../show.qml" line="702"/>
         <source>Erik&apos;s nemesis_repo enabled out of the box.</source>
         <translation>Erik&apos;in nemesis_repo deposu varsayılan olarak etkinleştirilmiş.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="580"/>
+        <location filename="../show.qml" line="709"/>
         <source>AUR check</source>
         <translation>AUR denetimi</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="581"/>
+        <location filename="../show.qml" line="710"/>
         <source>The AUR, with a second pair of eyes.</source>
         <translation>AUR&apos;ı sizinle birlikte gözden geçiren bir yardımcı.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="583"/>
+        <location filename="../show.qml" line="712"/>
         <source>paru and yay check every AUR package before it is built.</source>
         <translation>paru ve yay, her AUR paketini derlemeden önce kontrol eder.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="584"/>
+        <location filename="../show.qml" line="713"/>
         <source>Something dangerous found? You are asked first.</source>
         <translation>Tehlikeli bir şey mi bulundu? Önce size sorulur.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="585"/>
+        <location filename="../show.qml" line="714"/>
         <source>A reading aid, not a guarantee: you decide.</source>
         <translation>Bu yalnızca okumanıza yardımcı olur, garanti vermez: karar sizin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="618"/>
+        <location filename="../show.qml" line="522"/>
+        <location filename="../show.qml" line="747"/>
         <source>Performance</source>
         <translation>Performans</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="619"/>
+        <location filename="../show.qml" line="748"/>
         <source>Tuned for speed</source>
         <translation>Hız için ayarlandı</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="624"/>
+        <location filename="../show.qml" line="753"/>
         <source>Faster boot, snappier apps, smoother under heavy load.</source>
         <translation>Daha hızlı açılış, daha seri yanıt veren uygulamalar, ağır yükte daha akıcı performans.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="625"/>
+        <location filename="../show.qml" line="754"/>
         <source>The speed tuning is done before you ever log in.</source>
         <translation>Hız ayarları siz oturum açmadan önce yapılmış olur.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="626"/>
+        <location filename="../show.qml" line="755"/>
         <source>Prefer a different kernel later? Swap it anytime.</source>
         <translation>Sonradan farklı bir çekirdek mi istiyorsunuz? İstediğiniz zaman değiştirin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="631"/>
+        <location filename="../show.qml" line="760"/>
         <source>Security</source>
         <translation>Güvenlik</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="632"/>
+        <location filename="../show.qml" line="761"/>
         <source>Secure and resilient</source>
         <translation>Güvenli ve dayanıklı</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="637"/>
+        <location filename="../show.qml" line="766"/>
         <source>Firewalld enabled by default.</source>
         <translation>Firewalld varsayılan olarak etkin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="638"/>
+        <location filename="../show.qml" line="767"/>
         <source>A sysctl hardening layer, already applied.</source>
         <translation>Zaten uygulanmış bir sysctl sıkılaştırma katmanı.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="639"/>
+        <location filename="../show.qml" line="768"/>
         <source>No telemetry — your data stays on your machine.</source>
         <translation>Telemetri yok — verileriniz makinenizde kalır.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="659"/>
+        <location filename="../show.qml" line="788"/>
         <source>Pure Arch</source>
         <translation>Saf Arch</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="660"/>
+        <location filename="../show.qml" line="789"/>
         <source>Arch underneath, curated above</source>
         <translation>Temelinde Arch, üzerinde özenle seçilmiş bileşenler</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="665"/>
+        <location filename="../show.qml" line="794"/>
         <source>Full pacman, rolling release, complete AUR access.</source>
         <translation>pacman&apos;ın tüm özellikleri, sürekli güncellenen sürüm ve eksiksiz AUR erişimi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="666"/>
+        <location filename="../show.qml" line="795"/>
         <source>No fork, no surprises — just Arch, made approachable.</source>
         <translation>Türetilmiş dağıtım yok, sürpriz yok — sadece Arch, herkes için ulaşılabilir.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="684"/>
+        <location filename="../show.qml" line="813"/>
         <source>Learn &amp; grow</source>
         <translation>Öğrenin ve gelişin</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="685"/>
+        <location filename="../show.qml" line="814"/>
         <source>Use Kiro today, master Linux for life.</source>
         <translation>Kiro&apos;yu bugün kullanın, Linux&apos;u ömür boyu öğrenin.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="690"/>
+        <location filename="../show.qml" line="819"/>
         <source>Real Arch underneath — what you learn here, you keep.</source>
         <translation>Temelinde gerçek Arch var — burada öğrendikleriniz sizinle kalır.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="691"/>
+        <location filename="../show.qml" line="820"/>
         <source>Hundreds of video tutorials to level up at your own pace.</source>
         <translation>Kendi hızınızda ilerlemeniz için yüzlerce video eğitim.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="692"/>
+        <location filename="../show.qml" line="821"/>
         <source>From your first install to building your own ISO.</source>
         <translation>İlk kurulumdan kendi ISO&apos;nuzu oluşturmaya kadar.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="713"/>
+        <location filename="../show.qml" line="842"/>
         <source>Curious about NixOS?</source>
         <translation>NixOS&apos;u merak ediyor musunuz?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="714"/>
+        <location filename="../show.qml" line="843"/>
         <source>The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.</source>
         <translation>NixOS&apos;ta Kiro dokunuşu: önyükleme menüsünde sisteminizin önceki sürümleri. Arch&apos;taki Kiro&apos;nun yanında bir deney.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1120"/>
+        <location filename="../show.qml" line="1249"/>
         <source>Paintings for your desktop.</source>
         <translation>Masaüstünüz için sanat eserleri.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1121"/>
+        <location filename="../show.qml" line="1250"/>
         <source>Find the wallpaper packs on Ko-fi.</source>
         <translation>Duvar kâğıdı paketlerini Ko-fi&apos;de bulabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1144"/>
+        <location filename="../show.qml" line="1273"/>
         <source>Like what you see?</source>
         <translation>Beğendiniz mi?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1146"/>
+        <location filename="../show.qml" line="1275"/>
         <source>KiroTux ISOs, Premium apps and wallpaper packs. Your donation keeps Kiro going.</source>
         <translation>KiroTux ISO&apos;ları, Premium uygulamalar ve duvar kâğıdı paketleri. Bağışınız Kiro&apos;nun devam etmesini sağlar.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="605"/>
+        <location filename="../show.qml" line="734"/>
         <source>Hardware</source>
         <translation>Donanım</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="606"/>
+        <location filename="../show.qml" line="735"/>
         <source>Detects your hardware. Sorts the rest.</source>
         <translation>Donanımınızı algılar. Gerisini halleder.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="611"/>
+        <location filename="../show.qml" line="740"/>
         <source>The right CPU microcode, installed automatically.</source>
         <translation>Doğru işlemci mikrokodu otomatik olarak kurulur.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="612"/>
+        <location filename="../show.qml" line="741"/>
         <source>NVIDIA drivers if you need them.</source>
         <translation>Gerekirse NVIDIA sürücüleri.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="613"/>
+        <location filename="../show.qml" line="742"/>
         <source>Running in a VM? The guest tools sort themselves out.</source>
         <translation>Sanal makinede mi çalışıyorsunuz? Konuk araçları kendiliğinden ayarlanır.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="644"/>
+        <location filename="../show.qml" line="773"/>
         <source>Rollback</source>
         <translation>Geri alma</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="645"/>
+        <location filename="../show.qml" line="774"/>
         <source>Break something? Roll back in minutes.</source>
         <translation>Bir şey mi bozuldu? Dakikalar içinde geri dönün.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="651"/>
+        <location filename="../show.qml" line="780"/>
         <source>Timeshift snapshots, ready from day one.</source>
         <translation>Timeshift anlık görüntüleri ilk günden hazır.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="652"/>
+        <location filename="../show.qml" line="781"/>
         <source>A bad update or a wrong move — just undo it.</source>
         <translation>Hatalı bir güncelleme ya da yanlış bir hamle — geri alın, bitti.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="653"/>
+        <location filename="../show.qml" line="782"/>
         <source>Experiment freely. You can always go back.</source>
         <translation>Özgürce deneyin. Her zaman geri dönebilirsiniz.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="654"/>
+        <location filename="../show.qml" line="783"/>
         <source>On btrfs? ATT → Btrfs sets up Snapper with Btrfs Assistant.</source>
         <translation>btrfs mi kullanıyorsunuz? ATT → Btrfs, Snapper&apos;ı Btrfs Assistant ile kurar.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="697"/>
+        <location filename="../show.qml" line="826"/>
         <source>Learn as you go</source>
         <translation>Yaparak öğrenin</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="698"/>
+        <location filename="../show.qml" line="827"/>
         <source>Stuck? There&apos;s already a video for that.</source>
         <translation>Takıldınız mı? Bunun için zaten bir video var.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="703"/>
+        <location filename="../show.qml" line="832"/>
         <source>Step-by-step video tutorials for nearly every task.</source>
         <translation>Hemen her iş için adım adım video eğitimleri.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="704"/>
+        <location filename="../show.qml" line="833"/>
         <source>Install, customize, troubleshoot — all on screen.</source>
         <translation>Kurun, özelleştirin, sorun giderin — hepsi ekranda.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="705"/>
+        <location filename="../show.qml" line="834"/>
         <source>The manual is a playlist.</source>
         <translation>Kılavuz, bir oynatma listesi.</translation>
     </message>

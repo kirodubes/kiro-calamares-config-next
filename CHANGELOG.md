@@ -7,12 +7,14 @@
 ## 2026.12.26
 
 ### What Changed
-- **A new install slideshow with real pictures** (51 slides, was 26). It opens with the desktop being installed; the free Gaming
+- **A new install slideshow with real pictures** (61 slides, was 26). It opens with the desktop being installed; the free Gaming
   Tweak Tool, Gaming Tweak Tool Premium, the 230 themes, all 22 KiroTux desktops and the wallpaper packs follow. A QR code opens the Ko-fi shop on
   a phone. In the 13 languages.
 - **Forward and back in the slideshow are visible now:** arrows at both sides and a counter. Before, only a right click went back. A click gives the
   new slide its full ten seconds.
-- **Free or with a donation is clear on every slide:** a blue or green label at the top, and first everything that is free, then what comes with a donation.
+- **Free or with a donation is clear on every slide:** tabs at the top show it and jump to the other half; first everything that is free, then what comes with a donation.
+- **Our own work gets its place:** ATT with all its pages, Streamline, Celestial and Arc themes, Surfn and Neo-Candy icons, Kiro Keybindings, Kiro ISO Builder,
+  Kiro Assistant (needs your own Claude account), the 22 paintings, Kiro News.
 - **The slideshow can be paused**, with a button next to the counter or the space bar.
 - **Kiro and KiroTux side by side** on one slide: Kiro is free with Xfce and Ohmychadwm, KiroTux comes with a donation, 22 desktops and Premium apps.
 - **The comparison table of the website** (desktop, size, looks, apps, installer, encryption, cost) as a slide. Change both together.

@@ -41,6 +41,10 @@ Presentation
                 presentation.currentSlide = i;
     }
 
+    function kept(_pkg) {
+        return true;
+    }
+
     function previousSlide() {
         presentation.goToPreviousSlide();
     }
@@ -499,6 +503,73 @@ Presentation
         ]
     }
 
+    FullSlide {
+        tier: "free"
+        Column {
+            anchors.centerIn: parent
+            width: parent.width * 0.84
+            spacing: 14 * presentation.unit
+            Accent { anchors.horizontalCenter: parent.horizontalCenter }
+            Kicker { text: "ArchLinux Tweak Tool"; width: parent.width; horizontalAlignment: Text.AlignHCenter }
+            Headline { text: qsTr("One app for your whole system."); width: parent.width; horizontalAlignment: Text.AlignHCenter }
+            Flow {
+                id: pagesFlow
+                // Centred by hand: Flow itself only fills from the left.
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: parent.width
+                spacing: 9 * presentation.unit
+                Repeater {
+                    model: [qsTr("Desktop"), qsTr("Desktop - Wayland"), qsTr("Kernels"), qsTr("Software"), qsTr("Office"), qsTr("Packages"), "Streamline", "Pacman", qsTr("Maintenance"), qsTr("Backup"), "Btrfs", qsTr("Services"), qsTr("Autostart"), qsTr("Performance"), qsTr("Privacy"), qsTr("Network"), qsTr("Hybrid graphics"), "Sddm", "Plymouth", qsTr("Shells"), "Fastfetch", qsTr("Wallpaper"), qsTr("Arc themes"), qsTr("Celestial themes"), "Icons Surfn", "Icons Neo Candy", qsTr("Locale"), qsTr("User"), qsTr("Accessibility"), qsTr("AI Tools"), qsTr("Logging"), qsTr("System")]
+                    Rectangle {
+                        width: pageName.implicitWidth + 26 * presentation.unit; height: 34 * presentation.unit; radius: height / 2
+                        color: "#1E293B"; border.color: "#0EA5E9"; border.width: 1
+                        Text {
+                            id: pageName
+                            anchors.centerIn: parent
+                            text: modelData
+                            color: "#E2E8F0"
+                            font.family: "Noto Sans"; font.pixelSize: 16 * presentation.unit
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/streamline.jpg"
+        kicker: "ATT · Streamline"
+        headline: qsTr("Too much on board? Make it leaner.")
+        lines: [
+            qsTr("Streamline in ATT shows the apps by group: tick what can go."),
+            qsTr("Save your choice and use it again on the next computer.")
+        ]
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/themes.jpg"
+        kicker: "Celestial + Arc"
+        headline: qsTr("Our own themes, in every colour.")
+        lines: [
+            qsTr("65 Celestial themes and 57 Arc themes, made by Kiro."),
+            qsTr("Pick your colour in ATT and install it there.")
+        ]
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/icons.jpg"
+        kicker: "Surfn + Neo-Candy"
+        headline: qsTr("Icons with a character of their own.")
+        lines: [
+            qsTr("Surfn: flat and calm, more than 1,000 app icons in one style."),
+            qsTr("Neo-Candy: bright and full of colour."),
+            qsTr("For every desktop and window manager, in many colours.")
+        ]
+    }
+
     KiroSlide {
         kicker: qsTr("Desktop")
         headline: qsTr("Your desktop, your way")
@@ -559,6 +630,64 @@ Presentation
         kicker: "ArchLinux Logout"
         headline: qsTr("Go out in style.")
         body: qsTr("Log out, lock, reboot, suspend or shut down — one clean screen.")
+    }
+
+    PictureSlide {
+        tier: "free"
+        picture: "slides/keybindings.jpg"
+        kicker: "Kiro Keybindings"
+        headline: qsTr("Forgot a key?")
+        body: qsTr("One window shows every key of your desktop. Type to search.")
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/iso-builder.jpg"
+        kicker: "Kiro ISO Builder"
+        headline: qsTr("Build your own ISO.")
+        lines: [
+            qsTr("Pick the desktops, the kernel and the apps. Kiro ISO Builder does the rest.")
+        ]
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/assistant.jpg"
+        kicker: "Kiro Assistant"
+        headline: qsTr("Ask Kiro anything.")
+        lines: [
+            qsTr("An AI helper that answers from Kiro's own guides and settings."),
+            qsTr("Claude needed: you use your own account."),
+            qsTr("Rather no AI? It is optional and easy to remove.")
+        ]
+    }
+
+    PictureSlide {
+        tier: "free"
+        picture: "slides/paintings.jpg"
+        kicker: "Kiro Atelier"
+        headline: qsTr("22 paintings for your desktop.")
+        body: qsTr("Painted with Kiro Atelier, in 4K, already on board.") + " " + qsTr("Variety changes the wallpaper for you.")
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/news.jpg"
+        kicker: "Kiro News"
+        headline: qsTr("Good to know, right on time.")
+        lines: [
+            qsTr("News about Arch and Kiro appears on your desktop by itself.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: "Kiro"
+        headline: qsTr("The small things are done too.")
+        lines: [
+            qsTr("200 dock themes and ready-made Rofi themes."),
+            qsTr("Bash, Zsh and Fish, all three set up for you."),
+            qsTr("A matching boot menu and login screen.")
+        ]
     }
 
     KiroSlide {
@@ -763,7 +892,7 @@ Presentation
     FullSlide {
         id: tableSlide
         Headline {
-            x: 48 * presentation.unit; y: 18 * presentation.unit
+            x: 48 * presentation.unit; y: 32 * presentation.unit
             width: parent.width - tableShop.width - 120 * presentation.unit; height: 62 * presentation.unit
             verticalAlignment: Text.AlignVCenter
             text: qsTr("Every donation to KiroTux helps keep Kiro free.")
@@ -774,13 +903,13 @@ Presentation
             id: tableShop
             size: 66 * presentation.unit
             anchors.right: parent.right; anchors.rightMargin: 48 * presentation.unit
-            y: 14 * presentation.unit
+            y: 32 * presentation.unit
         }
         Rectangle {
             id: tableBox
-            readonly property real room: parent.height - 122 * presentation.unit
+            readonly property real room: parent.height - 136 * presentation.unit
             anchors.horizontalCenter: parent.horizontalCenter
-            y: 90 * presentation.unit
+            y: 104 * presentation.unit
             width: parent.width - 96 * presentation.unit; height: tableColumn.height
             // Long translations: the whole table shrinks a little instead of running off the slide.
             scale: Math.min(1, room / height); transformOrigin: Item.Top
@@ -887,7 +1016,7 @@ Presentation
         tier: "paid"
         id: gridSlide
         Headline {
-            x: 40 * presentation.unit; y: 26 * presentation.unit
+            x: 40 * presentation.unit; y: 34 * presentation.unit
             width: parent.width - gridShop.width - 100 * presentation.unit
             text: "KiroTux: " + qsTr("22 desktops. Which one is next?")
             font.pixelSize: 30 * presentation.unit
@@ -898,14 +1027,14 @@ Presentation
             id: gridShop
             size: 76 * presentation.unit
             anchors.right: parent.right; anchors.rightMargin: 40 * presentation.unit
-            y: 12 * presentation.unit
+            y: 32 * presentation.unit
         }
         Grid {
             id: miniGrid
             readonly property real cell: Math.min((parent.width - 80 * presentation.unit - 5 * columnSpacing) / 6,
-                                                  ((parent.height - 116 * presentation.unit) / 4 - 24 * presentation.unit) * 16 / 9)
+                                                  ((parent.height - 134 * presentation.unit) / 4 - 24 * presentation.unit) * 16 / 9)
             anchors.horizontalCenter: parent.horizontalCenter
-            y: 104 * presentation.unit
+            y: 116 * presentation.unit
             columns: 6
             columnSpacing: 12 * presentation.unit; rowSpacing: 4 * presentation.unit
             Repeater {
@@ -1156,34 +1285,49 @@ Presentation
         }
     }
 
-    // ── What a slide is about: free, or with a donation ────────────────────
-    // `tier` of the slide: "free", "paid", "mine" (the edition being installed) or "" (no label).
+    // ── Two halves: free, and with a donation. The tabs jump to them ───────
+    // `tier` of a slide: "free", "paid", "mine" (the edition being installed) or "" (both, or none).
     readonly property string tier: slides.length > 0 ? (slides[currentSlide].tier || "") : ""
-    readonly property color tierColor: tier === "free" ? "#38BDF8" : "#34D399"
 
-    Rectangle {
-        visible: presentation.tier.length > 0
-        anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right
-        height: 4 * presentation.unit
-        color: presentation.tierColor
+    function showTier(tier) {
+        for (let i = 0; i < slides.length; i++) {
+            if (slides[i].tier === tier && kept(slides[i].pkg)) {
+                currentSlide = i;
+                return;
+            }
+        }
     }
-    Rectangle {
-        visible: presentation.tier.length > 0
+
+    Row {
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: parent.top; anchors.topMargin: -6 * presentation.unit
-        width: tierText.implicitWidth + 36 * presentation.unit; height: 32 * presentation.unit
-        radius: 7 * presentation.unit
-        color: presentation.tierColor
-        Text {
-            id: tierText
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.bottom: parent.bottom; anchors.bottomMargin: 4 * presentation.unit
-            text: (presentation.tier === "free" ? "Kiro  \u00B7  " + qsTr("Free, always.")
-                 : presentation.tier === "mine" ? "KiroTux  \u00B7  " + qsTr("This is the one you have now")
-                 : (presentation.slides[presentation.currentSlide].product || "KiroTux") + "  \u00B7  " + qsTr("With a donation.")).replace(/[.\u3002]$/, "")
-            color: "#020617"
-            font.family: "Noto Sans"; font.bold: true
-            font.pixelSize: 15 * presentation.unit
+        anchors.top: parent.top
+        spacing: 4 * presentation.unit
+        Repeater {
+            model: [
+                { tier: "free", name: "Kiro", price: qsTr("Free, always."), accent: "#38BDF8" },
+                { tier: "paid", name: "KiroTux", price: qsTr("With a donation."), accent: "#34D399" }
+            ]
+            Rectangle {
+                readonly property bool active: presentation.tier === modelData.tier
+                width: tabText.implicitWidth + 30 * presentation.unit; height: 26 * presentation.unit
+                color: active ? modelData.accent : tabArea.containsMouse ? "#334155" : "#E61E293B"
+                border.color: modelData.accent; border.width: active ? 0 : 1
+                Text {
+                    id: tabText
+                    anchors.centerIn: parent
+                    text: modelData.name + "  \u00B7  " + modelData.price.replace(/[.\u3002]$/, "")
+                    color: parent.active ? "#020617" : modelData.accent
+                    font.family: "Noto Sans"; font.bold: true
+                    font.pixelSize: 14 * presentation.unit
+                }
+                MouseArea {
+                    id: tabArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: presentation.showTier(modelData.tier)
+                }
+            }
         }
     }
 
@@ -1263,7 +1407,9 @@ Presentation
         }
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: (presentation.currentSlide + 1) + " / " + presentation.slides.length
+            // Skipped slides do not count.
+            readonly property var shown: presentation.slides.filter(slide => presentation.kept(slide.pkg))
+            text: (shown.indexOf(presentation.slides[presentation.currentSlide]) + 1) + " / " + shown.length
             color: "#94A3B8"
             font.family: "Noto Sans"
             font.pixelSize: 13 * presentation.unit
