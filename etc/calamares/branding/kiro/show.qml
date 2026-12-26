@@ -10,7 +10,8 @@
  */
 
 import QtQuick
-import calamares.slideshow 1.0
+// By folder, not as "calamares.slideshow": the side menu (DiscoverWindow.qml) opens this file too, and its QML engine does not know that name.
+import "file:///usr/share/calamares/qml/calamares/slideshow"
 
 Presentation
 {

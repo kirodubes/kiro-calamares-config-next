@@ -12,9 +12,13 @@
   a phone. In the 13 languages.
 - **Forward and back in the slideshow are visible now:** arrows at both sides and a counter. Before, only a right click went back. A click gives the
   new slide its full ten seconds.
+- **A "Discover Kiro" button in the side menu** opens the slideshow in its own window, on every page, also before the install (Erik's idea).
+  Escape closes it. In the 13 languages. The side menu is our own QML now (`sidebar: qml`), with the look of the old one.
 - **Newer AMD microcode in the installer:** 20261224 instead of 20261124.
 
 ### Technical Details
+- `DiscoverWindow.qml` loads `show.qml` only while it is open. `show.qml` imports the slideshow parts by folder: the side menu's QML engine does not know
+  `calamares.slideshow`. Tested in a VM: button, arrows, keys, Escape, change of language.
 - Pictures in `branding/kiro/slides/`, sizes follow the window. No `QtQuick.Effects`: it draws nothing on a live system without 3D (virtual machines).
 - A new KiroTux edition needs a line in `editions` in `show.qml` and a `mini-<id>.jpg`.
 
