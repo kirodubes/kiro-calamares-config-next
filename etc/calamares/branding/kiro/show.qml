@@ -164,6 +164,8 @@ Presentation
     }
 
     component FullSlide: Slide {
+        property string tier: ""
+        property string product: ""
         property string pkg: ""
         x: 0; y: 0
         width: presentation.width; height: presentation.height
@@ -214,13 +216,14 @@ Presentation
     // ── One desktop, whole and as large as fits, with a caption below it ───
     component DesktopSlide: FullSlide {
         id: desktopSlide
+        tier: "paid"
         property string desktopId: ""
         property string name: ""
         property string kicker: ""
         property string body: ""
 
         Image {
-            anchors.top: parent.top; anchors.topMargin: 8 * presentation.unit
+            anchors.top: parent.top; anchors.topMargin: 32 * presentation.unit
             anchors.bottom: caption.top; anchors.bottomMargin: 8 * presentation.unit
             anchors.left: parent.left; anchors.right: parent.right
             source: "slides/desktop-" + desktopSlide.desktopId + ".jpg"
@@ -358,6 +361,7 @@ Presentation
 
     // ── Feature slide: kicker + headline + divider + verified lines ────────
     component KiroSlide: Slide {
+        property string tier: "free"
         property string kicker: ""
         property string headline: ""
         property var lines: []
@@ -457,6 +461,7 @@ Presentation
     }
 
     PictureSlide {
+        tier: "free"
         picture: "slides/kiro-xfce.jpg"
         kicker: "Kiro · Xfce"
         headline: qsTr("This is your new desktop.")
@@ -464,10 +469,252 @@ Presentation
     }
 
     PictureSlide {
+        tier: "free"
         picture: "slides/kiro-ohmychadwm.jpg"
         kicker: "Kiro · Ohmychadwm"
         headline: qsTr("Prefer the keyboard?")
         body: qsTr("Pick Ohmychadwm on the login screen: windows arrange themselves.")
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/games.jpg"
+        kicker: "Gaming Tweak Tool"
+        headline: qsTr("Ready to play.")
+        lines: [
+            qsTr("Sets up Steam and the right drivers for your graphics card."),
+            qsTr("57 games, emulators and game engines, one click each."),
+            qsTr("The app is already on your system, in the menu.")
+        ]
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/att.jpg"
+        kicker: "ArchLinux Tweak Tool"
+        headline: qsTr("Your Arch, one click at a time.")
+        lines: [
+            qsTr("Kernels, services, fixes and settings — point and click."),
+            qsTr("Swap between 29 desktops on demand.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: qsTr("Desktop")
+        headline: qsTr("Your desktop, your way")
+        logos: [
+            { name: "", image: "logo-desktop.png" }
+        ]
+        lines: [
+            qsTr("Xfce and Ohmychadwm ready at first login."),
+            qsTr("Want Plasma, GNOME, Cinnamon or a tiling WM? Pick any of 29 desktops in ATT after install.")
+        ]
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/terminal.jpg"
+        kicker: "Alacritty Tweak Tool"
+        headline: qsTr("Point, click, done. Your terminal, dialed in.")
+        lines: [
+            qsTr("Fonts, colours, opacity and themes — set in a window, not a TOML file.")
+        ]
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/fish.jpg"
+        kicker: "Fish Tweak Tool"
+        headline: qsTr("A smarter shell, set up for you.")
+        lines: [
+            qsTr("Install a modern prompt: Tide, Starship, Hydro or Pure."),
+            qsTr("Toggle plugins, pick a colour theme, manage your abbreviations.")
+        ]
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/fastfetch.jpg"
+        kicker: "Fastfetch Tweak Tool"
+        headline: qsTr("Your system info, your way.")
+        lines: [
+            qsTr("Pick modules, reorder them, choose from 500+ logos."),
+            qsTr("See the result live as you tweak.")
+        ]
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/ohmychadwm-tool.jpg"
+        kicker: "Ohmychadwm Tweak Tool"
+        headline: qsTr("Eighteen themes, one click each.")
+        lines: [
+            qsTr("The bar, the wallpaper and your displays, set up in one window.")
+        ]
+    }
+
+    PictureSlide {
+        tier: "free"
+        picture: "slides/logout.jpg"
+        kicker: "ArchLinux Logout"
+        headline: qsTr("Go out in style.")
+        body: qsTr("Log out, lock, reboot, suspend or shut down — one clean screen.")
+    }
+
+    KiroSlide {
+        kicker: qsTr("Software")
+        headline: qsTr("Everything ready to install")
+        logos: [
+            { name: "Chaotic-AUR", image: "logo-chaotic-aur.png" }
+        ]
+        lines: [
+            qsTr("Chaotic-aur enabled by default — thousands of AUR packages as pre-built binaries."),
+            qsTr("Yay, paru and the pamac-aur GUI built in."),
+            qsTr("Erik's nemesis_repo enabled out of the box.")
+        ]
+    }
+
+    AppSlide {
+        tier: "free"
+        picture: "slides/aur-check.jpg"
+        kicker: qsTr("AUR check")
+        headline: qsTr("The AUR, with a second pair of eyes.")
+        lines: [
+            qsTr("paru and yay check every AUR package before it is built."),
+            qsTr("Something dangerous found? You are asked first."),
+            qsTr("A reading aid, not a guarantee: you decide.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: qsTr("Office")
+        headline: qsTr("Office apps, one click away.")
+        logos: [
+            { name: "LibreOffice", image: "office-libreoffice.png" },
+            { name: "OnlyOffice", image: "office-onlyoffice.png" },
+            { name: "WPS Office", image: "office-wps.png" }
+        ]
+        lines: [
+            qsTr("Pick LibreOffice, OnlyOffice or WPS Office in ATT → Office."),
+            qsTr("Mail, text editors and PDF tools are there too."),
+            qsTr("Nothing on the ISO you don't need: install only what you use.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: qsTr("Hardware")
+        headline: qsTr("Detects your hardware. Sorts the rest.")
+        logos: [
+            { name: "", image: "logo-hardware.png" }
+        ]
+        lines: [
+            qsTr("The right CPU microcode, installed automatically."),
+            qsTr("NVIDIA drivers if you need them."),
+            qsTr("Running in a VM? The guest tools sort themselves out.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: qsTr("Performance")
+        headline: qsTr("Tuned for speed")
+        logos: [
+            { name: "", image: "logo-performance.png" }
+        ]
+        lines: [
+            qsTr("Faster boot, snappier apps, smoother under heavy load."),
+            qsTr("The speed tuning is done before you ever log in."),
+            qsTr("Prefer a different kernel later? Swap it anytime.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: qsTr("Security")
+        headline: qsTr("Secure and resilient")
+        logos: [
+            { name: "firewalld", image: "logo-firewalld.png" }
+        ]
+        lines: [
+            qsTr("Firewalld enabled by default."),
+            qsTr("A sysctl hardening layer, already applied."),
+            qsTr("No telemetry — your data stays on your machine.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: qsTr("Rollback")
+        headline: qsTr("Break something? Roll back in minutes.")
+        logos: [
+            { name: "Timeshift", image: "logo-timeshift.png" },
+            { name: "Btrfs Assistant", image: "logo-btrfs-assistant.png" }
+        ]
+        lines: [
+            qsTr("Timeshift snapshots, ready from day one."),
+            qsTr("A bad update or a wrong move — just undo it."),
+            qsTr("Experiment freely. You can always go back."),
+            qsTr("On btrfs? ATT → Btrfs sets up Snapper with Btrfs Assistant.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: qsTr("Pure Arch")
+        headline: qsTr("Arch underneath, curated above")
+        logos: [
+            { name: "Arch Linux", image: "logo-arch.png" }
+        ]
+        lines: [
+            qsTr("Full pacman, rolling release, complete AUR access."),
+            qsTr("No fork, no surprises — just Arch, made approachable.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: qsTr("Open & teachable")
+        headline: qsTr("Arch Linux, with a teacher in the box")
+        logos: [
+            { name: "", image: "logo-learning.png" }
+        ]
+        lines: [
+            qsTr("The distro you can watch being made — every step, on YouTube."),
+            qsTr("Fork it, rebuild it, ship your own ISO."),
+            qsTr("Kiro: free and open, always. KiroTux: made possible by donations. No telemetry, no agenda.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: qsTr("Learn & grow")
+        headline: qsTr("Use Kiro today, master Linux for life.")
+        logos: [
+            { name: "", image: "logo-learning.png" }
+        ]
+        lines: [
+            qsTr("Real Arch underneath — what you learn here, you keep."),
+            qsTr("Hundreds of video tutorials to level up at your own pace."),
+            qsTr("From your first install to building your own ISO.")
+        ]
+    }
+
+    KiroSlide {
+        kicker: qsTr("Learn as you go")
+        headline: qsTr("Stuck? There's already a video for that.")
+        logos: [
+            { name: "", image: "logo-learning.png" }
+        ]
+        lines: [
+            qsTr("Step-by-step video tutorials for nearly every task."),
+            qsTr("Install, customize, troubleshoot — all on screen."),
+            qsTr("The manual is a playlist.")
+        ]
+    }
+
+    PictureSlide {
+        tier: "free"
+        picture: "slides/nixos.jpg"
+        kicker: "Kiro-NixOS"
+        headline: qsTr("Curious about NixOS?")
+        body: qsTr("The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.")
+        shop: true
+        code: "slides/qr-nixos.png"
+        address: "kiroproject.be"
     }
 
     FullSlide {
@@ -590,26 +837,9 @@ Presentation
         }
     }
 
-    AppSlide {
-        picture: "slides/games.jpg"
-        kicker: "Gaming Tweak Tool"
-        headline: qsTr("Ready to play.")
-        lines: [
-            qsTr("Sets up Steam and the right drivers for your graphics card."),
-            qsTr("57 games, emulators and game engines, one click each."),
-            qsTr("The app is already on your system, in the menu.")
-        ]
-    }
-
-    PictureSlide {
-        picture: "slides/monitor.jpg"
-        kicker: "Gaming Tweak Tool Premium"
-        headline: qsTr("You play. The app does the rest.")
-        body: qsTr("Live monitor, game modes, clips of your best moments and safe save games.")
-        shop: true
-    }
-
     FullSlide {
+        tier: "paid"
+        product: "KiroTux Premium"
         Grid {
             anchors.fill: parent
             columns: 2; spacing: 4
@@ -653,77 +883,11 @@ Presentation
         }
     }
 
-    AppSlide {
-        picture: "slides/att.jpg"
-        kicker: "ArchLinux Tweak Tool"
-        headline: qsTr("Your Arch, one click at a time.")
-        lines: [
-            qsTr("Kernels, services, fixes and settings — point and click."),
-            qsTr("Swap between 29 desktops on demand.")
-        ]
-    }
-
-    KiroSlide {
-        kicker: qsTr("Desktop")
-        headline: qsTr("Your desktop, your way")
-        logos: [
-            { name: "", image: "logo-desktop.png" }
-        ]
-        lines: [
-            qsTr("Xfce and Ohmychadwm ready at first login."),
-            qsTr("Want Plasma, GNOME, Cinnamon or a tiling WM? Pick any of 29 desktops in ATT after install.")
-        ]
-    }
-
-    AppSlide {
-        picture: "slides/terminal.jpg"
-        kicker: "Alacritty Tweak Tool"
-        headline: qsTr("Point, click, done. Your terminal, dialed in.")
-        lines: [
-            qsTr("Fonts, colours, opacity and themes — set in a window, not a TOML file.")
-        ]
-    }
-
-    AppSlide {
-        picture: "slides/fish.jpg"
-        kicker: "Fish Tweak Tool"
-        headline: qsTr("A smarter shell, set up for you.")
-        lines: [
-            qsTr("Install a modern prompt: Tide, Starship, Hydro or Pure."),
-            qsTr("Toggle plugins, pick a colour theme, manage your abbreviations.")
-        ]
-    }
-
-    AppSlide {
-        picture: "slides/fastfetch.jpg"
-        kicker: "Fastfetch Tweak Tool"
-        headline: qsTr("Your system info, your way.")
-        lines: [
-            qsTr("Pick modules, reorder them, choose from 500+ logos."),
-            qsTr("See the result live as you tweak.")
-        ]
-    }
-
-    AppSlide {
-        picture: "slides/ohmychadwm-tool.jpg"
-        kicker: "Ohmychadwm Tweak Tool"
-        headline: qsTr("Eighteen themes, one click each.")
-        lines: [
-            qsTr("The bar, the wallpaper and your displays, set up in one window.")
-        ]
-    }
-
-    PictureSlide {
-        picture: "slides/logout.jpg"
-        kicker: "ArchLinux Logout"
-        headline: qsTr("Go out in style.")
-        body: qsTr("Log out, lock, reboot, suspend or shut down — one clean screen.")
-    }
-
     FullSlide {
+        tier: "paid"
         id: gridSlide
         Headline {
-            x: 40 * presentation.unit; y: 18 * presentation.unit
+            x: 40 * presentation.unit; y: 26 * presentation.unit
             width: parent.width - gridShop.width - 100 * presentation.unit
             text: "KiroTux: " + qsTr("22 desktops. Which one is next?")
             font.pixelSize: 30 * presentation.unit
@@ -938,161 +1102,19 @@ Presentation
         body: qsTr("230 themes, one click each.")
     }
 
-    KiroSlide {
-        kicker: qsTr("Software")
-        headline: qsTr("Everything ready to install")
-        logos: [
-            { name: "Chaotic-AUR", image: "logo-chaotic-aur.png" }
-        ]
-        lines: [
-            qsTr("Chaotic-aur enabled by default — thousands of AUR packages as pre-built binaries."),
-            qsTr("Yay, paru and the pamac-aur GUI built in."),
-            qsTr("Erik's nemesis_repo enabled out of the box.")
-        ]
-    }
-
-    AppSlide {
-        picture: "slides/aur-check.jpg"
-        kicker: qsTr("AUR check")
-        headline: qsTr("The AUR, with a second pair of eyes.")
-        lines: [
-            qsTr("paru and yay check every AUR package before it is built."),
-            qsTr("Something dangerous found? You are asked first."),
-            qsTr("A reading aid, not a guarantee: you decide.")
-        ]
-    }
-
-    KiroSlide {
-        kicker: qsTr("Office")
-        headline: qsTr("Office apps, one click away.")
-        logos: [
-            { name: "LibreOffice", image: "office-libreoffice.png" },
-            { name: "OnlyOffice", image: "office-onlyoffice.png" },
-            { name: "WPS Office", image: "office-wps.png" }
-        ]
-        lines: [
-            qsTr("Pick LibreOffice, OnlyOffice or WPS Office in ATT → Office."),
-            qsTr("Mail, text editors and PDF tools are there too."),
-            qsTr("Nothing on the ISO you don't need: install only what you use.")
-        ]
-    }
-
-    KiroSlide {
-        kicker: qsTr("Hardware")
-        headline: qsTr("Detects your hardware. Sorts the rest.")
-        logos: [
-            { name: "", image: "logo-hardware.png" }
-        ]
-        lines: [
-            qsTr("The right CPU microcode, installed automatically."),
-            qsTr("NVIDIA drivers if you need them."),
-            qsTr("Running in a VM? The guest tools sort themselves out.")
-        ]
-    }
-
-    KiroSlide {
-        kicker: qsTr("Performance")
-        headline: qsTr("Tuned for speed")
-        logos: [
-            { name: "", image: "logo-performance.png" }
-        ]
-        lines: [
-            qsTr("Faster boot, snappier apps, smoother under heavy load."),
-            qsTr("The speed tuning is done before you ever log in."),
-            qsTr("Prefer a different kernel later? Swap it anytime.")
-        ]
-    }
-
-    KiroSlide {
-        kicker: qsTr("Security")
-        headline: qsTr("Secure and resilient")
-        logos: [
-            { name: "firewalld", image: "logo-firewalld.png" }
-        ]
-        lines: [
-            qsTr("Firewalld enabled by default."),
-            qsTr("A sysctl hardening layer, already applied."),
-            qsTr("No telemetry — your data stays on your machine.")
-        ]
-    }
-
-    KiroSlide {
-        kicker: qsTr("Rollback")
-        headline: qsTr("Break something? Roll back in minutes.")
-        logos: [
-            { name: "Timeshift", image: "logo-timeshift.png" },
-            { name: "Btrfs Assistant", image: "logo-btrfs-assistant.png" }
-        ]
-        lines: [
-            qsTr("Timeshift snapshots, ready from day one."),
-            qsTr("A bad update or a wrong move — just undo it."),
-            qsTr("Experiment freely. You can always go back."),
-            qsTr("On btrfs? ATT → Btrfs sets up Snapper with Btrfs Assistant.")
-        ]
-    }
-
-    KiroSlide {
-        kicker: qsTr("Pure Arch")
-        headline: qsTr("Arch underneath, curated above")
-        logos: [
-            { name: "Arch Linux", image: "logo-arch.png" }
-        ]
-        lines: [
-            qsTr("Full pacman, rolling release, complete AUR access."),
-            qsTr("No fork, no surprises — just Arch, made approachable.")
-        ]
-    }
-
-    KiroSlide {
-        kicker: qsTr("Open & teachable")
-        headline: qsTr("Arch Linux, with a teacher in the box")
-        logos: [
-            { name: "", image: "logo-learning.png" }
-        ]
-        lines: [
-            qsTr("The distro you can watch being made — every step, on YouTube."),
-            qsTr("Fork it, rebuild it, ship your own ISO."),
-            qsTr("Kiro: free and open, always. KiroTux: made possible by donations. No telemetry, no agenda.")
-        ]
-    }
-
-    KiroSlide {
-        kicker: qsTr("Learn & grow")
-        headline: qsTr("Use Kiro today, master Linux for life.")
-        logos: [
-            { name: "", image: "logo-learning.png" }
-        ]
-        lines: [
-            qsTr("Real Arch underneath — what you learn here, you keep."),
-            qsTr("Hundreds of video tutorials to level up at your own pace."),
-            qsTr("From your first install to building your own ISO.")
-        ]
-    }
-
-    KiroSlide {
-        kicker: qsTr("Learn as you go")
-        headline: qsTr("Stuck? There's already a video for that.")
-        logos: [
-            { name: "", image: "logo-learning.png" }
-        ]
-        lines: [
-            qsTr("Step-by-step video tutorials for nearly every task."),
-            qsTr("Install, customize, troubleshoot — all on screen."),
-            qsTr("The manual is a playlist.")
-        ]
-    }
-
     PictureSlide {
-        picture: "slides/nixos.jpg"
-        kicker: "Kiro-NixOS"
-        headline: qsTr("Curious about NixOS?")
-        body: qsTr("The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.")
+        tier: "paid"
+        product: "Gaming Tweak Tool Premium"
+        picture: "slides/monitor.jpg"
+        kicker: "Gaming Tweak Tool Premium"
+        headline: qsTr("You play. The app does the rest.")
+        body: qsTr("Live monitor, game modes, clips of your best moments and safe save games.")
         shop: true
-        code: "slides/qr-nixos.png"
-        address: "kiroproject.be"
     }
 
     PictureSlide {
+        tier: "paid"
+        product: "Kiro Atelier"
         picture: "slides/painting.jpg"
         kicker: "Kiro Atelier"
         headline: qsTr("Paintings for your desktop.")
@@ -1131,6 +1153,37 @@ Presentation
                     font.pixelSize: 25 * presentation.unit
                 }
             }
+        }
+    }
+
+    // ── What a slide is about: free, or with a donation ────────────────────
+    // `tier` of the slide: "free", "paid", "mine" (the edition being installed) or "" (no label).
+    readonly property string tier: slides.length > 0 ? (slides[currentSlide].tier || "") : ""
+    readonly property color tierColor: tier === "free" ? "#38BDF8" : "#34D399"
+
+    Rectangle {
+        visible: presentation.tier.length > 0
+        anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right
+        height: 4 * presentation.unit
+        color: presentation.tierColor
+    }
+    Rectangle {
+        visible: presentation.tier.length > 0
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top; anchors.topMargin: -6 * presentation.unit
+        width: tierText.implicitWidth + 36 * presentation.unit; height: 32 * presentation.unit
+        radius: 7 * presentation.unit
+        color: presentation.tierColor
+        Text {
+            id: tierText
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom; anchors.bottomMargin: 4 * presentation.unit
+            text: (presentation.tier === "free" ? "Kiro  \u00B7  " + qsTr("Free, always.")
+                 : presentation.tier === "mine" ? "KiroTux  \u00B7  " + qsTr("This is the one you have now")
+                 : (presentation.slides[presentation.currentSlide].product || "KiroTux") + "  \u00B7  " + qsTr("With a donation.")).replace(/[.\u3002]$/, "")
+            color: "#020617"
+            font.family: "Noto Sans"; font.bold: true
+            font.pixelSize: 15 * presentation.unit
         }
     }
 
