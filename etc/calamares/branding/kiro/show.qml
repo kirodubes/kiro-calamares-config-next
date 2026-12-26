@@ -43,6 +43,8 @@ Presentation
         return tour ? shown : shown.sort((a, b) => a.start - b.start);
     }
     property int expected: 0
+    // A desktop opened large from the overview: X, Escape or a click on it goes back.
+    property bool opened: false
 
     function go(index) {
         expected = index;
@@ -50,13 +52,16 @@ Presentation
     }
 
     function step(direction, byTimer) {
-        const position = playlist.indexOf(slides[currentSlide]);
-        if (position < 0) {
-            // A desktop opened from the overview during the install: the arrows walk along the desktops, the timer goes back.
+        if (opened) {
+            // The arrows walk along the desktops, the timer goes back to the overview.
             const neighbour = slides[currentSlide + direction];
-            go(!byTimer && neighbour && neighbour.desktopId ? currentSlide + direction : slides.indexOf(gridSlide));
+            if (!byTimer && neighbour && neighbour.desktopId)
+                go(currentSlide + direction);
+            else
+                closeDesktop();
             return;
         }
+        const position = playlist.indexOf(slides[currentSlide]);
         go(slides.indexOf(playlist[(position + direction + playlist.length) % playlist.length]));
     }
 
@@ -68,7 +73,13 @@ Presentation
         step(-1, false);
     }
 
+    function closeDesktop() {
+        opened = false;
+        go(slides.indexOf(gridSlide));
+    }
+
     function showDesktop(id) {
+        opened = true;
         for (let i = 0; i < presentation.slides.length; i++)
             if (presentation.slides[i].desktopId === id)
                 go(i);
@@ -81,7 +92,7 @@ Presentation
 
     Timer {
         id: advanceTimer
-        interval: 10000
+        interval: presentation.opened ? 30000 : 10000
         running: presentation.activatedInCalamares && !presentation.paused
         repeat: true
         onTriggered: presentation.step(1, true)
@@ -489,7 +500,14 @@ Presentation
     MouseArea {
         anchors.fill: parent
         acceptedButtons: Qt.LeftButton | Qt.RightButton
-        onClicked: mouse => mouse.button === Qt.RightButton ? presentation.previousSlide() : presentation.nextSlide()
+        onClicked: mouse => {
+            if (presentation.opened)
+                presentation.closeDesktop();
+            else if (mouse.button === Qt.RightButton)
+                presentation.previousSlide();
+            else
+                presentation.nextSlide();
+        }
     }
 
     PictureSlide {
@@ -1348,6 +1366,7 @@ Presentation
     readonly property string tier: slides.length > 0 ? (slides[currentSlide].tier || "") : ""
 
     function showTier(tier) {
+        opened = false;
         for (let i = 0; i < slides.length; i++) {
             if (slides[i].tier === tier && kept(slides[i].pkg)) {
                 go(i);
@@ -1500,6 +1519,36 @@ Presentation
     }
 
     // A click gives the new slide its full time.
+    Rectangle {
+        visible: presentation.opened
+        anchors.right: parent.right; anchors.rightMargin: 14 * presentation.unit
+        anchors.top: parent.top; anchors.topMargin: 14 * presentation.unit
+        width: 40 * presentation.unit; height: width; radius: width / 2
+        color: closeArea.containsMouse ? "#EF4444" : "#E61E293B"
+        border.color: "#F8FAFC"; border.width: 2
+        Repeater {
+            model: [45, -45]
+            Rectangle {
+                anchors.centerIn: parent
+                width: 20 * presentation.unit; height: 3 * presentation.unit; radius: height / 2
+                rotation: modelData
+                color: "#F8FAFC"
+            }
+        }
+        MouseArea {
+            id: closeArea
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: presentation.closeDesktop()
+        }
+    }
+    Shortcut {
+        sequence: "Escape"
+        enabled: presentation.opened
+        onActivated: presentation.closeDesktop()
+    }
+
     // Page Up and Page Down are Calamares' own and do not know the two shows: put right here.
     onCurrentSlideChanged: {
         if (currentSlide !== expected) {
@@ -1522,6 +1571,7 @@ Presentation
     }
 
     function onActivate() {
+        opened = false;
         go(0);
     }
 

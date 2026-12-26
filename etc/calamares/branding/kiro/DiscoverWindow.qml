@@ -23,6 +23,7 @@ Window {
 
     // Loaded only while the window is open: the pictures take memory, and each opening starts at the first slide.
     Loader {
+        id: tourLoader
         anchors.fill: parent
         active: discoverWindow.visible
         source: "show.qml"
@@ -34,6 +35,8 @@ Window {
 
     Shortcut {
         sequence: "Escape"
+        // With a desktop open, Escape goes back to the overview first (show.qml).
+        enabled: !(tourLoader.item && tourLoader.item.opened)
         onActivated: discoverWindow.close()
     }
 }

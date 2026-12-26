@@ -7,6 +7,7 @@
 ## 2026.12.26
 
 ### What Changed
+- **A new picture on the Welcome page:** the K in front of the Xfce and Ohmychadwm desktops.
 - **A new install slideshow with real pictures** (61 slides, was 26). It opens with the desktop being installed; the free Gaming
   Tweak Tool, Gaming Tweak Tool Premium, the 230 themes, all 22 KiroTux desktops and the wallpaper packs follow. A QR code opens the Ko-fi shop on
   a phone. In the 13 languages.
@@ -21,6 +22,7 @@
 - **Kiro and KiroTux side by side** on one slide: Kiro is free with Xfce and Ohmychadwm, KiroTux comes with a donation, 22 desktops and Premium apps.
 - **The comparison table of the website** (desktop, size, looks, apps, installer, encryption, cost) as a slide. Change both together.
 - **All 22 KiroTux desktops in full size**, a slide each; a click on a small picture in the overview jumps to it.
+  X, Escape or a click on the large picture goes back.
 - **A slide about the AUR check** (paru and yay look at every AUR package before it is built) with a real picture, one about Kiro-NixOS (with a donation), a real Plank dock and pamac.
 - **A "Discover Kiro" button in the side menu** opens the slideshow in its own window, on every page, also before the install (Erik's idea).
   Escape closes it. In the 13 languages. The side menu is our own QML now (`sidebar: qml`), with the look of the old one.

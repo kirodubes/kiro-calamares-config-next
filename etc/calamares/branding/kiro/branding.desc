@@ -159,7 +159,7 @@ strings:
 images:
     # productBanner:        "banner.png"
     productLogo:            "squid.png"
-    productIcon:            "welcome.png"
+    productIcon:            "squid.png"
     # productWallpaper:    "wallpaper.png"
     productWelcome:         "welcome.png"
 
