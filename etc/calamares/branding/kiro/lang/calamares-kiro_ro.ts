@@ -41,11 +41,6 @@
     </message>
     <message>
         <location filename="../show.qml" line="821"/>
-        <source>Fork it, rebuild it, ship your own ISO.</source>
-        <translation>Fă un fork, reconstruiește-l și publică-ți propriul ISO.</translation>
-    </message>
-    <message>
-        <location filename="../show.qml" line="822"/>
         <source>Kiro: free and open, always. KiroTux: made possible by donations. No telemetry, no agenda.</source>
         <translation>Kiro: liber și deschis, mereu. KiroTux: posibil datorită donațiilor. Fără telemetrie, fără interese ascunse.</translation>
     </message>
@@ -65,7 +60,7 @@
         <translation>Treci între 29 de desktopuri oricând vrei.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1024"/>
+        <location filename="../show.qml" line="979"/>
         <source>22 desktops. Which one is next?</source>
         <translation>22 de medii desktop. Care urmează?</translation>
     </message>
@@ -137,7 +132,7 @@
     </message>
     <message>
         <location filename="../show.qml" line="864"/>
-        <location filename="../show.qml" line="1321"/>
+        <location filename="../show.qml" line="1322"/>
         <source>Free, always.</source>
         <translation>Gratis, mereu.</translation>
     </message>
@@ -148,7 +143,7 @@
     </message>
     <message>
         <location filename="../show.qml" line="878"/>
-        <location filename="../show.qml" line="1322"/>
+        <location filename="../show.qml" line="1323"/>
         <source>With a donation.</source>
         <translation>Cu o donație.</translation>
     </message>
@@ -178,43 +173,43 @@
         <translation>Aplicația este deja în sistemul tău, în meniu.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1253"/>
+        <location filename="../show.qml" line="1243"/>
         <source>You play. The app does the rest.</source>
         <translation>Tu te joci. Aplicația se ocupă de restul.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1254"/>
+        <location filename="../show.qml" line="1244"/>
         <source>Live monitor, game modes, clips of your best moments and safe save games.</source>
         <translation>Monitorizare în timp real, moduri de joc, clipuri cu cele mai bune momente și salvări de joc în siguranță.</translation>
     </message>
     <message>
         <location filename="../show.qml" line="883"/>
-        <location filename="../show.qml" line="1002"/>
-        <location filename="../show.qml" line="1086"/>
-        <location filename="../show.qml" line="1114"/>
-        <location filename="../show.qml" line="1171"/>
-        <location filename="../show.qml" line="1178"/>
-        <location filename="../show.qml" line="1185"/>
-        <location filename="../show.qml" line="1192"/>
-        <location filename="../show.qml" line="1199"/>
-        <location filename="../show.qml" line="1206"/>
-        <location filename="../show.qml" line="1213"/>
-        <location filename="../show.qml" line="1220"/>
-        <location filename="../show.qml" line="1227"/>
-        <location filename="../show.qml" line="1234"/>
+        <location filename="../show.qml" line="1041"/>
+        <location filename="../show.qml" line="1069"/>
+        <location filename="../show.qml" line="1126"/>
+        <location filename="../show.qml" line="1133"/>
+        <location filename="../show.qml" line="1140"/>
+        <location filename="../show.qml" line="1147"/>
+        <location filename="../show.qml" line="1154"/>
+        <location filename="../show.qml" line="1161"/>
+        <location filename="../show.qml" line="1168"/>
+        <location filename="../show.qml" line="1175"/>
+        <location filename="../show.qml" line="1182"/>
+        <location filename="../show.qml" line="1189"/>
+        <location filename="../show.qml" line="1222"/>
         <source>230 themes, one click each.</source>
         <translation>230 de teme, fiecare la un clic distanță.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1006"/>
-        <location filename="../show.qml" line="1115"/>
+        <location filename="../show.qml" line="1070"/>
+        <location filename="../show.qml" line="1226"/>
         <source>Theme, panel, dock, terminal colours and login screen change together.</source>
         <translation>Tema, panoul, dockul, culorile terminalului și ecranul de autentificare se schimbă împreună.</translation>
     </message>
     <message>
         <location filename="../show.qml" line="522"/>
         <location filename="../show.qml" line="574"/>
-        <location filename="../show.qml" line="932"/>
+        <location filename="../show.qml" line="933"/>
         <source>Desktop</source>
         <translation>Desktop</translation>
     </message>
@@ -294,89 +289,89 @@
         <translation>Deconectare, blocare, repornire, suspendare sau oprire — toate într-o interfață simplă și clară.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1077"/>
+        <location filename="../show.qml" line="1032"/>
         <source>Click a desktop to see it full size.</source>
         <translation>Dă clic pe un desktop pentru a-l vedea la dimensiune completă.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1087"/>
+        <location filename="../show.qml" line="1042"/>
         <source>The full XFCE desktop, with its own KiroTux Premium settings app.</source>
         <translation>Desktopul XFCE complet, cu propria aplicație de setări KiroTux Premium.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1121"/>
-        <location filename="../show.qml" line="1128"/>
-        <location filename="../show.qml" line="1135"/>
-        <location filename="../show.qml" line="1142"/>
+        <location filename="../show.qml" line="1076"/>
+        <location filename="../show.qml" line="1083"/>
+        <location filename="../show.qml" line="1090"/>
+        <location filename="../show.qml" line="1097"/>
         <source>Tiling with style.</source>
         <translation>Tiling cu stil.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1122"/>
-        <location filename="../show.qml" line="1129"/>
-        <location filename="../show.qml" line="1136"/>
-        <location filename="../show.qml" line="1143"/>
+        <location filename="../show.qml" line="1077"/>
+        <location filename="../show.qml" line="1084"/>
+        <location filename="../show.qml" line="1091"/>
+        <location filename="../show.qml" line="1098"/>
         <source>Rounded corners, blur and smooth animations, ready from the first login.</source>
         <translation>Colțuri rotunjite, blur și animații fluide, gata de la prima autentificare.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1149"/>
-        <location filename="../show.qml" line="1156"/>
+        <location filename="../show.qml" line="1104"/>
+        <location filename="../show.qml" line="1111"/>
         <source>Scroll through your windows.</source>
         <translation>Derulează printre ferestrele tale.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1150"/>
-        <location filename="../show.qml" line="1157"/>
+        <location filename="../show.qml" line="1105"/>
+        <location filename="../show.qml" line="1112"/>
         <source>Windows open side by side on an endless strip; a new one never squeezes the others.</source>
         <translation>Ferestrele se deschid una lângă alta pe o bandă nesfârșită; una nouă nu le înghesuie niciodată pe celelalte.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1163"/>
+        <location filename="../show.qml" line="1118"/>
         <source>Desktop effects that wow.</source>
         <translation>Efecte de desktop care impresionează.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1164"/>
+        <location filename="../show.qml" line="1119"/>
         <source>A 3D cube, wobbly windows and blur, all built in.</source>
         <translation>Un cub 3D, ferestre elastice și blur, totul integrat.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1170"/>
-        <location filename="../show.qml" line="1177"/>
-        <location filename="../show.qml" line="1184"/>
-        <location filename="../show.qml" line="1191"/>
-        <location filename="../show.qml" line="1198"/>
-        <location filename="../show.qml" line="1205"/>
-        <location filename="../show.qml" line="1212"/>
-        <location filename="../show.qml" line="1219"/>
-        <location filename="../show.qml" line="1226"/>
-        <location filename="../show.qml" line="1233"/>
+        <location filename="../show.qml" line="1125"/>
+        <location filename="../show.qml" line="1132"/>
+        <location filename="../show.qml" line="1139"/>
+        <location filename="../show.qml" line="1146"/>
+        <location filename="../show.qml" line="1153"/>
+        <location filename="../show.qml" line="1160"/>
+        <location filename="../show.qml" line="1167"/>
+        <location filename="../show.qml" line="1174"/>
+        <location filename="../show.qml" line="1181"/>
+        <location filename="../show.qml" line="1188"/>
         <source>Classic tiling, ten ways.</source>
         <translation>Tiling clasic, în zece feluri.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1093"/>
+        <location filename="../show.qml" line="1048"/>
         <source>Pure Cinnamon, on Arch.</source>
         <translation>Cinnamon pur, pe Arch.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1094"/>
+        <location filename="../show.qml" line="1049"/>
         <source>Cinnamon with its own apps: Nemo, Xed, Xreader, Xviewer, Pix, Warpinator, Hypnotix and more.</source>
         <translation>Cinnamon cu aplicațiile sale proprii: Nemo, Xed, Xreader, Xviewer, Pix, Warpinator, Hypnotix și altele.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1107"/>
+        <location filename="../show.qml" line="1062"/>
         <source>MATE, classic or modern.</source>
         <translation>MATE, clasic sau modern.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1108"/>
+        <location filename="../show.qml" line="1063"/>
         <source>Nine desktop layouts: one bar with a searchable menu and a dock, a bar at the side, or MATE&apos;s own two bars.</source>
         <translation>Nouă configurații de desktop: o bară cu meniu cu căutare și un dock, o bară laterală sau cele două bare proprii MATE.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1100"/>
+        <location filename="../show.qml" line="1055"/>
         <source>GNOME, the way you like it.</source>
         <translation>GNOME, așa cum îți place.</translation>
     </message>
@@ -646,117 +641,117 @@
         <translation>Debifează aplicațiile de care nu ai nevoie în instalator</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="901"/>
+        <location filename="../show.qml" line="902"/>
         <source>Every donation to KiroTux helps keep Kiro free.</source>
         <translation>Fiecare donație pentru KiroTux ajută Kiro să rămână gratuit.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="932"/>
+        <location filename="../show.qml" line="933"/>
         <source>Xfce and Ohmychadwm, with 29 desktops to pick from in ATT</source>
         <translation>Xfce și Ohmychadwm, cu 29 de desktopuri din care alegi în ATT</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="932"/>
+        <location filename="../show.qml" line="933"/>
         <source>The one you choose out of 22, on its own ISO</source>
         <translation>Cel pe care îl alegi din 22, pe propria imagine ISO</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="933"/>
+        <location filename="../show.qml" line="934"/>
         <source>ISO size</source>
         <translation>Dimensiunea ISO</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="933"/>
+        <location filename="../show.qml" line="934"/>
         <source>4.8 to 5.4 GB on 17 editions, 6.6 to 7.4 GB on XFCE, MATE, Cinnamon, Plasma and GNOME</source>
         <translation>4,8–5,4 GB pentru 17 ediții, 6,6–7,4 GB pentru XFCE, MATE, Cinnamon, Plasma și GNOME</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="934"/>
+        <location filename="../show.qml" line="935"/>
         <source>Looks</source>
         <translation>Aspecte</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="934"/>
+        <location filename="../show.qml" line="935"/>
         <source>18 one-click themes on Ohmychadwm, 65 Celestial themes in ATT</source>
         <translation>18 teme dintr-un clic pe Ohmychadwm, 65 de teme Celestial în ATT</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="934"/>
+        <location filename="../show.qml" line="935"/>
         <source>One click each: 230 looks on 15 editions, 242 on Hyprland, Niri and Wayfire</source>
         <translation>Fiecare la un clic distanță: 230 de aspecte în 15 ediții, 242 în Hyprland, Niri și Wayfire</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="935"/>
+        <location filename="../show.qml" line="936"/>
         <source>Settings app</source>
         <translation>Aplicația de setări</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="935"/>
+        <location filename="../show.qml" line="936"/>
         <source>A premium app made for your desktop, on every edition</source>
         <translation>O aplicație premium făcută pentru desktopul tău, în fiecare ediție</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="936"/>
+        <location filename="../show.qml" line="937"/>
         <source>Apps</source>
         <translation>Aplicații</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="936"/>
+        <location filename="../show.qml" line="937"/>
         <source>A showcase of the best Linux apps: what you see is what you get</source>
         <translation>O vitrină a celor mai bune aplicații Linux: primești exact ce vezi</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="936"/>
+        <location filename="../show.qml" line="937"/>
         <source>Just the basics on 17 editions, and the installer removes even more: untick what you don&apos;t need</source>
         <translation>Doar strictul necesar în 17 ediții, iar instalatorul elimină și mai mult: debifează ce nu îți trebuie</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="937"/>
+        <location filename="../show.qml" line="938"/>
         <source>Installer</source>
         <translation>Instalator</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="937"/>
+        <location filename="../show.qml" line="938"/>
         <source>Calamares, and it picks the boot loader for you</source>
         <translation>Calamares, care alege bootloaderul în locul tău</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="937"/>
+        <location filename="../show.qml" line="938"/>
         <source>Its own Calamares: you pick GRUB, systemd-boot or Limine</source>
         <translation>Propriul Calamares: tu alegi GRUB, systemd-boot sau Limine</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="938"/>
+        <location filename="../show.qml" line="939"/>
         <source>Encryption</source>
         <translation>Criptare</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="938"/>
+        <location filename="../show.qml" line="939"/>
         <source>Turn it on first with the Calamares Tweak Tool</source>
         <translation>Activeaz-o mai întâi cu Calamares Tweak Tool</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="938"/>
+        <location filename="../show.qml" line="939"/>
         <source>Right there in the installer: tick the box</source>
         <translation>Chiar în instalator: bifează caseta</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="939"/>
+        <location filename="../show.qml" line="940"/>
         <source>Cost</source>
         <translation>Cost</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="939"/>
+        <location filename="../show.qml" line="940"/>
         <source>Free</source>
         <translation>Gratuit</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="939"/>
+        <location filename="../show.qml" line="940"/>
         <source>A donation, from €10: the ISO, the premium tool, all updates and all new ISOs of that edition</source>
         <translation>O donație, de la 10 €: imaginea ISO, instrumentul premium, toate actualizările și toate imaginile ISO noi ale acelei ediții</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1101"/>
+        <location filename="../show.qml" line="1056"/>
         <source>Six desktop layouts: a dock below or at the side, a taskbar with a start menu, or pure GNOME.</source>
         <translation>Șase aranjamente pentru desktop: un dock jos sau lateral, o bară de activități cu meniu Start sau GNOME simplu.</translation>
     </message>
@@ -883,57 +878,57 @@
         <translation>Fără fork, fără surprize — doar Arch, făcut accesibil.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="827"/>
+        <location filename="../show.qml" line="826"/>
         <source>Learn &amp; grow</source>
         <translation>Învață și evoluează</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="828"/>
+        <location filename="../show.qml" line="827"/>
         <source>Use Kiro today, master Linux for life.</source>
         <translation>Folosește Kiro azi, stăpânește Linux pe viață.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="833"/>
+        <location filename="../show.qml" line="832"/>
         <source>Real Arch underneath — what you learn here, you keep.</source>
         <translation>Arch autentic la bază — ce înveți aici rămâne cu tine.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="834"/>
+        <location filename="../show.qml" line="833"/>
         <source>Hundreds of video tutorials to level up at your own pace.</source>
         <translation>Sute de tutoriale video ca să progresezi în ritmul tău.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="835"/>
+        <location filename="../show.qml" line="834"/>
         <source>From your first install to building your own ISO.</source>
         <translation>De la prima instalare până la construirea propriului ISO.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1241"/>
+        <location filename="../show.qml" line="1262"/>
         <source>Curious about NixOS?</source>
         <translation>Curios în legătură cu NixOS?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1242"/>
+        <location filename="../show.qml" line="1263"/>
         <source>The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.</source>
         <translation>Kiro pe NixOS, cu versiuni mai vechi ale sistemului tău în meniul de boot. Un experiment alături de Kiro pe Arch.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1263"/>
+        <location filename="../show.qml" line="1253"/>
         <source>Paintings for your desktop.</source>
         <translation>Tablouri pentru desktopul tău.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1264"/>
+        <location filename="../show.qml" line="1254"/>
         <source>Find the wallpaper packs on Ko-fi.</source>
         <translation>Găsești pachetele de imagini de fundal pe Ko-fi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1287"/>
+        <location filename="../show.qml" line="1288"/>
         <source>Like what you see?</source>
         <translation>Îți place ce vezi?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1289"/>
+        <location filename="../show.qml" line="1290"/>
         <source>KiroTux ISOs, Premium apps and wallpaper packs. Your donation keeps Kiro going.</source>
         <translation>Imagini ISO KiroTux, aplicații Premium și pachete de imagini de fundal. Donația ta ajută Kiro să continue.</translation>
     </message>
@@ -993,27 +988,27 @@
         <translation>Folosești btrfs? ATT → Btrfs configurează Snapper cu Btrfs Assistant.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="840"/>
+        <location filename="../show.qml" line="839"/>
         <source>Learn as you go</source>
         <translation>Învață pe parcurs</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="841"/>
+        <location filename="../show.qml" line="840"/>
         <source>Stuck? There&apos;s already a video for that.</source>
         <translation>Ai rămas blocat? Există deja un video pentru asta.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="846"/>
+        <location filename="../show.qml" line="845"/>
         <source>Step-by-step video tutorials for nearly every task.</source>
         <translation>Tutoriale video pas cu pas pentru aproape orice sarcină.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="847"/>
+        <location filename="../show.qml" line="846"/>
         <source>Install, customize, troubleshoot — all on screen.</source>
         <translation>Instalare, personalizare, depanare — totul pe ecran.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="848"/>
+        <location filename="../show.qml" line="847"/>
         <source>The manual is a playlist.</source>
         <translation>Manualul este o listă de redare.</translation>
     </message>

@@ -818,7 +818,6 @@ Presentation
         ]
         lines: [
             qsTr("The distro you can watch being made — every step, on YouTube."),
-            qsTr("Fork it, rebuild it, ship your own ISO."),
             qsTr("Kiro: free and open, always. KiroTux: made possible by donations. No telemetry, no agenda.")
         ]
     }
