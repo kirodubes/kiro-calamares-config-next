@@ -4,6 +4,14 @@
 
 ---
 
+## 2026.12.26
+
+### What Changed
+- **Newer AMD microcode in the installer:** 20261224 instead of 20261124.
+
+### Files Modified
+- `etc/calamares/packages/` (`amd-ucode`, by `up.sh`)
+
 ## 2026.12.23
 
 ### What Changed
