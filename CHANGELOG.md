@@ -7,9 +7,17 @@
 ## 2026.12.26
 
 ### What Changed
+- **A new install slideshow with real pictures** (15 slides, was 26). It opens with the desktop being installed; the free Gaming
+  Tweak Tool, Gaming Tweak Tool Premium, the 230 themes, all 22 KiroTux desktops and the wallpaper packs follow. A QR code opens the Ko-fi shop on
+  a phone. In the 13 languages.
 - **Newer AMD microcode in the installer:** 20261224 instead of 20261124.
 
+### Technical Details
+- Pictures in `branding/kiro/slides/`, sizes follow the window. No `QtQuick.Effects`: it draws nothing on a live system without 3D (virtual machines).
+- A new KiroTux edition needs a line in `editions` in `show.qml` and a `mini-<id>.jpg`.
+
 ### Files Modified
+- `etc/calamares/branding/kiro/show.qml`, `slides/` (new), `lang/`, `CLAUDE.md`
 - `etc/calamares/packages/` (`amd-ucode`, by `up.sh`)
 
 ## 2026.12.23
