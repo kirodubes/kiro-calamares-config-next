@@ -45,10 +45,14 @@ Presentation
         presentation.goToPreviousSlide();
     }
 
+    // Paused with the button or the space bar; the arrows keep working.
+    property bool paused: false
+    keyShortcutsEnabled: false
+
     Timer {
         id: advanceTimer
         interval: 10000
-        running: presentation.activatedInCalamares
+        running: presentation.activatedInCalamares && !presentation.paused
         repeat: true
         onTriggered: nextSlide()
     }
@@ -263,39 +267,41 @@ Presentation
         id: editionCard
         property string name: ""
         property string price: ""
+        property string promise: ""
         property color accent: "#38BDF8"
         property var points: []
         property bool mine: false
         property string address: ""
         property string code: ""
 
-        width: 480 * presentation.unit; height: 446 * presentation.unit
+        width: 490 * presentation.unit; height: 474 * presentation.unit
         radius: 16 * presentation.unit
         color: "#14FFFFFF"
         border.color: mine ? accent : "#33FFFFFF"; border.width: mine ? 3 : 1
 
         Column {
             anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
-            anchors.margins: 28 * presentation.unit
-            spacing: 11 * presentation.unit
-            Headline { text: editionCard.name; width: parent.width; font.pixelSize: 38 * presentation.unit }
+            anchors.margins: 24 * presentation.unit
+            spacing: 8 * presentation.unit
+            Headline { text: editionCard.name; width: parent.width; font.pixelSize: 34 * presentation.unit }
             Text {
                 width: parent.width
                 text: editionCard.price
                 color: editionCard.accent
                 font.family: "Noto Sans"; font.bold: true
-                font.pixelSize: 24 * presentation.unit
+                font.pixelSize: 22 * presentation.unit
                 wrapMode: Text.WordWrap
             }
+            Headline { text: editionCard.promise; width: parent.width; font.pixelSize: 21 * presentation.unit }
             Repeater {
                 model: editionCard.points
-                Body { text: "\u2022  " + modelData; width: parent.width; font.pixelSize: 19 * presentation.unit }
+                Body { text: "\u2022  " + modelData.replace(/[.\u3002]$/, ""); width: parent.width; font.pixelSize: 17 * presentation.unit; lineHeight: 1.05 }
             }
         }
         ShopCode {
             anchors.left: parent.left; anchors.leftMargin: 28 * presentation.unit
-            anchors.bottom: parent.bottom; anchors.bottomMargin: 24 * presentation.unit
-            size: 84 * presentation.unit
+            anchors.bottom: parent.bottom; anchors.bottomMargin: 18 * presentation.unit
+            size: 76 * presentation.unit
             code: editionCard.code
             address: editionCard.address
         }
@@ -451,14 +457,14 @@ Presentation
     }
 
     PictureSlide {
-        picture: "slides/desktop-xfce.jpg"
+        picture: "slides/kiro-xfce.jpg"
         kicker: "Kiro · Xfce"
         headline: qsTr("This is your new desktop.")
         body: qsTr("Everything is set up, ready at your first login.")
     }
 
     PictureSlide {
-        picture: "slides/desktop-ohmychadwm.jpg"
+        picture: "slides/kiro-ohmychadwm.jpg"
         kicker: "Kiro · Ohmychadwm"
         headline: qsTr("Prefer the keyboard?")
         body: qsTr("Pick Ohmychadwm on the login screen: windows arrange themselves.")
@@ -472,13 +478,19 @@ Presentation
         }
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
-            y: 118 * presentation.unit
+            y: 104 * presentation.unit
             spacing: 36 * presentation.unit
             EditionCard {
                 name: "Kiro"
                 price: qsTr("Free, always.")
                 mine: true
-                points: ["Xfce + Ohmychadwm", qsTr("Our own tweak tools"), qsTr("Real Arch Linux")]
+                promise: qsTr("Everything on board. Explore it all.")
+                points: [
+                    "Xfce + Ohmychadwm",
+                    qsTr("The best Linux apps, ready to try"),
+                    qsTr("29 desktops to pick from in ATT"),
+                    qsTr("Our own tweak tools")
+                ]
                 code: "slides/qr-kiro.png"
                 address: "kiroproject.be"
             }
@@ -487,10 +499,12 @@ Presentation
                 price: qsTr("With a donation.")
                 accent: "#34D399"
                 mine: false
+                promise: qsTr("Leaner. One desktop, made yours.")
                 points: [
+                    qsTr("230 themes, one click each."),
+                    qsTr("Quick access to the most used settings"),
                     qsTr("22 desktops, each its own ISO"),
-                    qsTr("Each with its own Premium settings app"),
-                    qsTr("Real Arch Linux")
+                    qsTr("Untick the apps you don't need in the installer")
                 ]
                 code: "slides/qr-kofi.png"
                 address: "ko-fi.com/erikdubois/shop"
@@ -1155,13 +1169,59 @@ Presentation
         sign: "\u203A"
         onPressed: presentation.nextSlide()
     }
-    Text {
+    Row {
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom; anchors.bottomMargin: 7 * presentation.unit
-        text: (presentation.currentSlide + 1) + " / " + presentation.slides.length
-        color: "#94A3B8"
-        font.family: "Noto Sans"
-        font.pixelSize: 13 * presentation.unit
+        anchors.bottom: parent.bottom; anchors.bottomMargin: 3 * presentation.unit
+        spacing: 8 * presentation.unit
+        Rectangle {
+            width: 34 * presentation.unit; height: 20 * presentation.unit; radius: height / 2
+            color: pauseArea.containsMouse || presentation.paused ? "#0EA5E9" : "#66334155"
+            // Pause sign: two bars. Play sign: a triangle. Drawn, so no font has to have them.
+            Row {
+                anchors.centerIn: parent
+                visible: !presentation.paused
+                spacing: 3 * presentation.unit
+                Rectangle { width: 3 * presentation.unit; height: 10 * presentation.unit; color: "#F8FAFC" }
+                Rectangle { width: 3 * presentation.unit; height: 10 * presentation.unit; color: "#F8FAFC" }
+            }
+            Canvas {
+                anchors.centerIn: parent
+                visible: presentation.paused
+                width: 10 * presentation.unit; height: 12 * presentation.unit
+                onWidthChanged: requestPaint()
+                onPaint: {
+                    const c = getContext("2d");
+                    c.reset();
+                    c.fillStyle = "#F8FAFC";
+                    c.moveTo(0, 0); c.lineTo(width, height / 2); c.lineTo(0, height);
+                    c.fill();
+                }
+            }
+            MouseArea {
+                id: pauseArea
+                anchors.fill: parent
+                anchors.margins: -6 * presentation.unit
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                // The second click of a double click does not undo the first.
+                onClicked: mouse => { if (!mouse.wasHeld && !again.running) presentation.paused = !presentation.paused; again.restart(); }
+                Timer { id: again; interval: 350 }
+            }
+        }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: (presentation.currentSlide + 1) + " / " + presentation.slides.length
+            color: "#94A3B8"
+            font.family: "Noto Sans"
+            font.pixelSize: 13 * presentation.unit
+        }
+    }
+
+    Shortcut {
+        sequence: "Space"
+        autoRepeat: false
+        enabled: presentation.activatedInCalamares
+        onActivated: presentation.paused = !presentation.paused
     }
 
     // A click gives the new slide its full time.

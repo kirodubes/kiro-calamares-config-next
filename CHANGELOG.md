@@ -12,6 +12,7 @@
   a phone. In the 13 languages.
 - **Forward and back in the slideshow are visible now:** arrows at both sides and a counter. Before, only a right click went back. A click gives the
   new slide its full ten seconds.
+- **The slideshow can be paused**, with a button next to the counter or the space bar.
 - **Kiro and KiroTux side by side** on one slide: Kiro is free with Xfce and Ohmychadwm, KiroTux comes with a donation, 22 desktops and Premium apps.
 - **The comparison table of the website** (desktop, size, looks, apps, installer, encryption, cost) as a slide. Change both together.
 - **All 22 KiroTux desktops in full size**, a slide each; a click on a small picture in the overview jumps to it.
