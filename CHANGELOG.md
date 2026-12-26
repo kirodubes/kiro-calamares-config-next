@@ -7,9 +7,11 @@
 ## 2026.12.26
 
 ### What Changed
-- **A new install slideshow with real pictures** (15 slides, was 26). It opens with the desktop being installed; the free Gaming
+- **A new install slideshow with real pictures** (33 slides, was 26). It opens with the desktop being installed; the free Gaming
   Tweak Tool, Gaming Tweak Tool Premium, the 230 themes, all 22 KiroTux desktops and the wallpaper packs follow. A QR code opens the Ko-fi shop on
   a phone. In the 13 languages.
+- **Forward and back in the slideshow are visible now:** arrows at both sides and a counter. Before, only a right click went back. A click gives the
+  new slide its full ten seconds.
 - **Newer AMD microcode in the installer:** 20261224 instead of 20261124.
 
 ### Technical Details
