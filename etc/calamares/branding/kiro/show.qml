@@ -1236,17 +1236,6 @@ Presentation
 
     PictureSlide {
         tier: "paid"
-        picture: "slides/nixos.jpg"
-        kicker: "Kiro-NixOS"
-        headline: qsTr("Curious about NixOS?")
-        body: qsTr("The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.")
-        shop: true
-        code: "slides/qr-nixos.png"
-        address: "ko-fi.com/s/5b3d7b0d3e"
-    }
-
-    PictureSlide {
-        tier: "paid"
         product: "Gaming Tweak Tool Premium"
         picture: "slides/monitor.jpg"
         kicker: "Gaming Tweak Tool Premium"
@@ -1263,6 +1252,17 @@ Presentation
         headline: qsTr("Paintings for your desktop.")
         body: qsTr("Find the wallpaper packs on Ko-fi.")
         shop: true
+    }
+
+    PictureSlide {
+        tier: "paid"
+        picture: "slides/nixos.jpg"
+        kicker: "Kiro-NixOS"
+        headline: qsTr("Curious about NixOS?")
+        body: qsTr("The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.")
+        shop: true
+        code: "slides/qr-nixos.png"
+        address: "ko-fi.com/s/5b3d7b0d3e"
     }
 
     FullSlide {
