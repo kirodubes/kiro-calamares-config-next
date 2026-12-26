@@ -39,7 +39,7 @@ Presentation
     // install: only the slides with a `start` number, in that order: getting to know the new system.
     property bool tour: false
     readonly property var playlist: {
-        const shown = slides.filter(slide => kept(slide.pkg) && (tour || slide.start > 0));
+        const shown = slides.filter(slide => kept(slide.pkg) && (tour ? !slide.installOnly : slide.start > 0));
         return tour ? shown : shown.sort((a, b) => a.start - b.start);
     }
     property int expected: 0
@@ -205,6 +205,8 @@ Presentation
     }
 
     component FullSlide: Slide {
+        // Not in the Discover tour.
+        property bool installOnly: false
         property int start: 0
         property string tier: ""
         property string product: ""
@@ -1033,6 +1035,8 @@ Presentation
         start: 13
         tier: "paid"
         id: gridSlide
+        // Discover shows every desktop large anyway; during the install this is the way to them.
+        installOnly: true
         Headline {
             x: 40 * presentation.unit; y: 34 * presentation.unit
             width: parent.width - gridShop.width - 100 * presentation.unit
