@@ -850,6 +850,7 @@ Presentation
     }
 
     FullSlide {
+        tier: "paid"
         Headline {
             anchors.horizontalCenter: parent.horizontalCenter
             y: 34 * presentation.unit
@@ -893,6 +894,7 @@ Presentation
 
     // The comparison table of kiroproject.be/kirotux.html: change both together.
     FullSlide {
+        tier: "paid"
         id: tableSlide
         Headline {
             x: 48 * presentation.unit; y: 32 * presentation.unit
