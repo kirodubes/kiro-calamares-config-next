@@ -973,52 +973,6 @@ Presentation
 
     FullSlide {
         tier: "paid"
-        product: "KiroTux Premium"
-        Grid {
-            anchors.fill: parent
-            columns: 2; spacing: 4
-            Repeater {
-                model: 4
-                Picture {
-                    width: (presentation.width - 4) / 2; height: (presentation.height - 4) / 2
-                    source: "slides/look" + (index + 1) + ".jpg"
-                }
-            }
-        }
-        Rectangle {
-            anchors.centerIn: parent
-            width: parent.width * 0.62; height: themesText.height + 48 * presentation.unit
-            radius: 16 * presentation.unit
-            color: "#F2020617"; border.color: "#40FFFFFF"
-            Column {
-                id: themesText
-                anchors.centerIn: parent
-                width: parent.width - 48 * presentation.unit
-                spacing: 11 * presentation.unit
-                Accent { anchors.horizontalCenter: parent.horizontalCenter }
-                Kicker {
-                    text: "KiroTux Premium"
-                    width: parent.width; horizontalAlignment: Text.AlignHCenter
-                }
-                Headline {
-                    text: qsTr("230 themes, one click each.")
-                    width: parent.width; horizontalAlignment: Text.AlignHCenter
-                }
-                Body {
-                    text: qsTr("Theme, panel, dock, terminal colours and login screen change together.")
-                    width: parent.width; horizontalAlignment: Text.AlignHCenter
-                }
-                Body {
-                    text: "XFCE · Cinnamon · GNOME · MATE · Plasma · Awesome · Bspwm · Chadwm · Dusk · Herbstluftwm · i3 · Leftwm · Ohmychadwm · Qtile · Xmonad"
-                    color: "#94A3B8"; font.pixelSize: 16 * presentation.unit
-                    width: parent.width; horizontalAlignment: Text.AlignHCenter
-                }
-            }
-        }
-    }
-
-    FullSlide {
-        tier: "paid"
         id: gridSlide
         Headline {
             x: 40 * presentation.unit; y: 34 * presentation.unit
@@ -1234,6 +1188,52 @@ Presentation
         name: "Xmonad"
         kicker: qsTr("Classic tiling, ten ways.")
         body: qsTr("230 themes, one click each.")
+    }
+
+    FullSlide {
+        tier: "paid"
+        product: "KiroTux Premium"
+        Grid {
+            anchors.fill: parent
+            columns: 2; spacing: 4
+            Repeater {
+                model: 4
+                Picture {
+                    width: (presentation.width - 4) / 2; height: (presentation.height - 4) / 2
+                    source: "slides/look" + (index + 1) + ".jpg"
+                }
+            }
+        }
+        Rectangle {
+            anchors.centerIn: parent
+            width: parent.width * 0.62; height: themesText.height + 48 * presentation.unit
+            radius: 16 * presentation.unit
+            color: "#F2020617"; border.color: "#40FFFFFF"
+            Column {
+                id: themesText
+                anchors.centerIn: parent
+                width: parent.width - 48 * presentation.unit
+                spacing: 11 * presentation.unit
+                Accent { anchors.horizontalCenter: parent.horizontalCenter }
+                Kicker {
+                    text: "KiroTux Premium"
+                    width: parent.width; horizontalAlignment: Text.AlignHCenter
+                }
+                Headline {
+                    text: qsTr("230 themes, one click each.")
+                    width: parent.width; horizontalAlignment: Text.AlignHCenter
+                }
+                Body {
+                    text: qsTr("Theme, panel, dock, terminal colours and login screen change together.")
+                    width: parent.width; horizontalAlignment: Text.AlignHCenter
+                }
+                Body {
+                    text: "XFCE · Cinnamon · GNOME · MATE · Plasma · Awesome · Bspwm · Chadwm · Dusk · Herbstluftwm · i3 · Leftwm · Ohmychadwm · Qtile · Xmonad"
+                    color: "#94A3B8"; font.pixelSize: 16 * presentation.unit
+                    width: parent.width; horizontalAlignment: Text.AlignHCenter
+                }
+            }
+        }
     }
 
     PictureSlide {
