@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Discover Kiro
+Name[de]=Kiro entdecken
+Name[es]=Descubre Kiro
+Name[fr]=Découvrir Kiro
+Name[hu]=Fedezd fel Kiro
+Name[it]=Scopri Kiro
+Name[ja]=Kiroを知る
+Name[nl]=Ontdek Kiro
+Name[pl]=Odkryj Kiro
+Name[pt_BR]=Descubra Kiro
+Name[ro]=Descoperă Kiro
+Name[ru]=Узнайте о Kiro
+Name[tr]=Keşfedin Kiro
+Name[zh_CN]=了解 Kiro
+Comment=See what Kiro has to offer
+Exec=/usr/bin/kiro-discover
+Icon=/etc/calamares/branding/kiro/squid.png
+Terminal=false
+StartupNotify=true
+Categories=System;
+Keywords=kiro;kirotux;slideshow;tour;

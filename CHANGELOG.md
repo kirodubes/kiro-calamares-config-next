@@ -15,6 +15,8 @@
 - **A "Discover Kiro" button in the side menu** opens the slideshow in its own window, on every page, also before the install (Erik's idea).
   Escape closes it. In the 13 languages. The side menu is our own QML now (`sidebar: qml`), with the look of the old one.
 - **Newer AMD microcode in the installer:** 20261224 instead of 20261124.
+- **A "Discover Kiro" icon on the live desktop** and in the live menu shows the same slides without the installer (`/usr/bin/kiro-discover`, Erik's idea).
+  Gone after the install, with this package.
 
 ### Technical Details
 - `DiscoverWindow.qml` loads `show.qml` only while it is open. `show.qml` imports the slideshow parts by folder: the side menu's QML engine does not know

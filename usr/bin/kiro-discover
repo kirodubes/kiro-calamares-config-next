@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+# Live session only: shows the installer's slideshow without the installer (Discover icon on the desktop).
+# Goes away with the installer's config package after an install.
+branding=/etc/calamares/branding/kiro
+args=(-I /usr/share/kiro-discover)
+locale="${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}"
+locale="${locale%%.*}"
+for name in "${locale}" "${locale%%_*}"; do
+    file="${branding}/lang/calamares-kiro_${name}.qm"
+    if [[ -n "${name}" && -f "${file}" ]]; then
+        args+=(--translation "${file}")
+        break
+    fi
+done
+exec qml6 "${args[@]}" "${branding}/DiscoverApp.qml"
