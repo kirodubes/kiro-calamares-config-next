@@ -35,6 +35,12 @@ Presentation
         presentation.goToNextSlide();
     }
 
+    function showDesktop(id) {
+        for (let i = 0; i < presentation.slides.length; i++)
+            if (presentation.slides[i].desktopId === id)
+                presentation.currentSlide = i;
+    }
+
     function previousSlide() {
         presentation.goToPreviousSlide();
     }
@@ -123,13 +129,15 @@ Presentation
     component ShopCode: Row {
         id: shopCode
         property real size: 96 * presentation.unit
+        property string code: "slides/qr-kofi.png"
+        property string address: "ko-fi.com/erikdubois/shop"
         spacing: 14 * presentation.unit
         Rectangle {
             width: shopCode.size; height: width; radius: width * 0.06
             color: "white"
             Image {
                 anchors.fill: parent; anchors.margins: parent.width * 0.03
-                source: "slides/qr-kofi.png"
+                source: shopCode.code
                 smooth: false
             }
         }
@@ -143,7 +151,7 @@ Presentation
                 font.pixelSize: 17 * presentation.unit
             }
             Text {
-                text: "ko-fi.com/erikdubois/shop"
+                text: shopCode.address
                 color: "#38BDF8"
                 font.family: "Noto Sans"
                 font.pixelSize: 16 * presentation.unit
@@ -165,6 +173,8 @@ Presentation
         property string headline: ""
         property string body: ""
         property bool shop: false
+        property string code: "slides/qr-kofi.png"
+        property string address: "ko-fi.com/erikdubois/shop"
 
         Picture { anchors.fill: parent; horizontalAlignment: Image.AlignLeft; source: pictureSlide.picture }
         Rectangle {
@@ -190,8 +200,119 @@ Presentation
         ShopCode {
             id: shopCode
             visible: pictureSlide.shop
+            code: pictureSlide.code
+            address: pictureSlide.address
             anchors.right: parent.right; anchors.rightMargin: 40 * presentation.unit
             anchors.bottom: parent.bottom; anchors.bottomMargin: 40 * presentation.unit
+        }
+    }
+
+    // ── One desktop, whole and as large as fits, with a caption below it ───
+    component DesktopSlide: FullSlide {
+        id: desktopSlide
+        property string desktopId: ""
+        property string name: ""
+        property string kicker: ""
+        property string body: ""
+
+        Image {
+            anchors.top: parent.top; anchors.topMargin: 8 * presentation.unit
+            anchors.bottom: caption.top; anchors.bottomMargin: 8 * presentation.unit
+            anchors.left: parent.left; anchors.right: parent.right
+            source: "slides/desktop-" + desktopSlide.desktopId + ".jpg"
+            fillMode: Image.PreserveAspectFit
+            asynchronous: true
+            smooth: true; mipmap: true
+        }
+        Item {
+            id: caption
+            anchors.left: parent.left; anchors.leftMargin: 44 * presentation.unit
+            anchors.right: parent.right; anchors.rightMargin: 44 * presentation.unit
+            anchors.bottom: parent.bottom; anchors.bottomMargin: 22 * presentation.unit
+            height: 72 * presentation.unit
+            Column {
+                anchors.left: parent.left
+                anchors.right: captionShop.left; anchors.rightMargin: 24 * presentation.unit
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 1 * presentation.unit
+                Headline {
+                    width: parent.width
+                    text: "KiroTux " + desktopSlide.name + "<font color='#38BDF8' size='2'> &nbsp; " + desktopSlide.kicker + "</font>"
+                    textFormat: Text.StyledText
+                    font.pixelSize: 25 * presentation.unit
+                    maximumLineCount: 1; elide: Text.ElideRight
+                }
+                Body {
+                    width: parent.width
+                    text: desktopSlide.body
+                    font.pixelSize: 16 * presentation.unit; lineHeight: 1.05
+                    maximumLineCount: 2; elide: Text.ElideRight
+                }
+            }
+            ShopCode {
+                id: captionShop
+                size: 70 * presentation.unit
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+            }
+        }
+    }
+
+    // ── Kiro or KiroTux: one card of the two side by side ──────────────────
+    component EditionCard: Rectangle {
+        id: editionCard
+        property string name: ""
+        property string price: ""
+        property color accent: "#38BDF8"
+        property var points: []
+        property bool mine: false
+        property string address: ""
+        property string code: ""
+
+        width: 480 * presentation.unit; height: 446 * presentation.unit
+        radius: 16 * presentation.unit
+        color: "#14FFFFFF"
+        border.color: mine ? accent : "#33FFFFFF"; border.width: mine ? 3 : 1
+
+        Column {
+            anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
+            anchors.margins: 28 * presentation.unit
+            spacing: 11 * presentation.unit
+            Headline { text: editionCard.name; width: parent.width; font.pixelSize: 38 * presentation.unit }
+            Text {
+                width: parent.width
+                text: editionCard.price
+                color: editionCard.accent
+                font.family: "Noto Sans"; font.bold: true
+                font.pixelSize: 24 * presentation.unit
+                wrapMode: Text.WordWrap
+            }
+            Repeater {
+                model: editionCard.points
+                Body { text: "\u2022  " + modelData; width: parent.width; font.pixelSize: 19 * presentation.unit }
+            }
+        }
+        ShopCode {
+            anchors.left: parent.left; anchors.leftMargin: 28 * presentation.unit
+            anchors.bottom: parent.bottom; anchors.bottomMargin: 24 * presentation.unit
+            size: 84 * presentation.unit
+            code: editionCard.code
+            address: editionCard.address
+        }
+        Rectangle {
+            visible: editionCard.mine
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.verticalCenter: parent.top
+            width: mineText.implicitWidth + 28 * presentation.unit; height: 28 * presentation.unit; radius: height / 2
+            color: editionCard.accent
+            Text {
+                id: mineText
+                anchors.centerIn: parent
+                text: qsTr("This is the one you have now")
+                color: "#020617"
+                font.family: "Noto Sans"; font.bold: true
+                font.pixelSize: 14 * presentation.unit
+            }
         }
     }
 
@@ -322,18 +443,137 @@ Presentation
         }
     }
 
+    // Below the slides: a click that no slide uses goes forward, a right click back.
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => mouse.button === Qt.RightButton ? presentation.previousSlide() : presentation.nextSlide()
+    }
+
     PictureSlide {
         picture: "slides/desktop-xfce.jpg"
-        kicker: "Xfce"
+        kicker: "Kiro · Xfce"
         headline: qsTr("This is your new desktop.")
         body: qsTr("Everything is set up, ready at your first login.")
     }
 
     PictureSlide {
         picture: "slides/desktop-ohmychadwm.jpg"
-        kicker: "Ohmychadwm"
+        kicker: "Kiro · Ohmychadwm"
         headline: qsTr("Prefer the keyboard?")
         body: qsTr("Pick Ohmychadwm on the login screen: windows arrange themselves.")
+    }
+
+    FullSlide {
+        Headline {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: 34 * presentation.unit
+            text: qsTr("Kiro or KiroTux?")
+        }
+        Row {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: 118 * presentation.unit
+            spacing: 36 * presentation.unit
+            EditionCard {
+                name: "Kiro"
+                price: qsTr("Free, always.")
+                mine: true
+                points: ["Xfce + Ohmychadwm", qsTr("Our own tweak tools"), qsTr("Real Arch Linux")]
+                code: "slides/qr-kiro.png"
+                address: "kiroproject.be"
+            }
+            EditionCard {
+                name: "KiroTux"
+                price: qsTr("With a donation.")
+                accent: "#34D399"
+                mine: false
+                points: [
+                    qsTr("22 desktops, each its own ISO"),
+                    qsTr("Each with its own Premium settings app"),
+                    qsTr("Real Arch Linux")
+                ]
+                code: "slides/qr-kofi.png"
+                address: "ko-fi.com/erikdubois/shop"
+            }
+        }
+    }
+
+    // The comparison table of kiroproject.be/kirotux.html: change both together.
+    FullSlide {
+        id: tableSlide
+        Headline {
+            x: 48 * presentation.unit; y: 18 * presentation.unit
+            width: parent.width - tableShop.width - 120 * presentation.unit; height: 62 * presentation.unit
+            verticalAlignment: Text.AlignVCenter
+            text: qsTr("Every donation to KiroTux helps keep Kiro free.")
+            font.pixelSize: 25 * presentation.unit
+            fontSizeMode: Text.Fit; minimumPixelSize: 12
+        }
+        ShopCode {
+            id: tableShop
+            size: 66 * presentation.unit
+            anchors.right: parent.right; anchors.rightMargin: 48 * presentation.unit
+            y: 14 * presentation.unit
+        }
+        Rectangle {
+            id: tableBox
+            readonly property real room: parent.height - 122 * presentation.unit
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: 90 * presentation.unit
+            width: parent.width - 96 * presentation.unit; height: tableColumn.height
+            // Long translations: the whole table shrinks a little instead of running off the slide.
+            scale: Math.min(1, room / height); transformOrigin: Item.Top
+            color: "#0B1220"
+            border.color: "#1E293B"; border.width: 1
+            Rectangle {
+                anchors.right: parent.right; anchors.top: parent.top; anchors.bottom: parent.bottom
+                width: parent.width * 0.45
+                color: "#0B2239"
+            }
+            Column {
+                id: tableColumn
+                width: parent.width
+                Repeater {
+                    model: [
+                        ["", "Kiro", "KiroTux"],
+                        [qsTr("Desktop"), qsTr("Xfce and Ohmychadwm, with 29 desktops to pick from in ATT"), qsTr("The one you choose out of 22, on its own ISO")],
+                        [qsTr("ISO size"), "6.8 GB", qsTr("4.8 to 5.4 GB on 17 editions, 6.6 to 7.4 GB on XFCE, MATE, Cinnamon, Plasma and GNOME")],
+                        [qsTr("Looks"), qsTr("18 one-click themes on Ohmychadwm, 65 Celestial themes in ATT"), qsTr("One click each: 230 looks on 15 editions, 242 on Hyprland, Niri and Wayfire")],
+                        [qsTr("Settings app"), "Ohmychadwm Tweak Tool", qsTr("A premium app made for your desktop, on every edition")],
+                        [qsTr("Apps"), qsTr("A showcase of the best Linux apps: what you see is what you get"), qsTr("Just the basics on 17 editions, and the installer removes even more: untick what you don't need")],
+                        [qsTr("Installer"), qsTr("Calamares, and it picks the boot loader for you"), qsTr("Its own Calamares: you pick GRUB, systemd-boot or Limine")],
+                        [qsTr("Encryption"), qsTr("Turn it on first with the Calamares Tweak Tool"), qsTr("Right there in the installer: tick the box")],
+                        [qsTr("Cost"), qsTr("Free"), qsTr("A donation, from €10: the ISO, the premium tool, all updates and all new ISOs of that edition")]
+                    ]
+                    Item {
+                        id: tableRow
+                        readonly property bool head: index === 0
+                        readonly property var cells: modelData
+                        width: tableColumn.width
+                        height: Math.max(cellName.implicitHeight, cellKiro.implicitHeight, cellTux.implicitHeight) + 15 * presentation.unit
+                        Rectangle {
+                            visible: !tableRow.head
+                            width: parent.width; height: 1; color: "#1E293B"
+                        }
+                        component Cell: Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            color: "#CBD5E1"
+                            font.family: "Noto Sans"
+                            font.pixelSize: (tableRow.head ? 21 : 17) * presentation.unit
+                            wrapMode: Text.WordWrap
+                        }
+                        Cell { id: cellName; x: 16 * presentation.unit; width: parent.width * 0.16; text: tableRow.cells[0]; font.bold: true }
+                        Cell { id: cellKiro; x: parent.width * 0.19; width: parent.width * 0.34; text: tableRow.cells[1]; font.bold: tableRow.head }
+                        Cell {
+                            id: cellTux
+                            x: parent.width * 0.565; width: parent.width * 0.42
+                            text: tableRow.cells[2]; font.bold: tableRow.head
+                            color: tableRow.head ? "#7DD3FC" : "#F1F5F9"
+                        }
+                    }
+                }
+            }
+        }
     }
 
     AppSlide {
@@ -466,19 +706,6 @@ Presentation
         body: qsTr("Log out, lock, reboot, suspend or shut down — one clean screen.")
     }
 
-    KiroSlide {
-        kicker: qsTr("Design")
-        headline: qsTr("Eye candy, out of the box.")
-        logos: [
-            { name: "", image: "logo-design.png" }
-        ]
-        lines: [
-            qsTr("Curated themes, icons and wallpapers — already set up for you."),
-            qsTr("Consistent and polished from the very first login."),
-            qsTr("No ricing required.")
-        ]
-    }
-
     FullSlide {
         id: gridSlide
         Headline {
@@ -510,6 +737,18 @@ Presentation
                     Picture {
                         width: miniGrid.cell; height: width * 9 / 16
                         source: "slides/mini-" + modelData.id + ".jpg"
+                        Rectangle {
+                            anchors.fill: parent
+                            color: "transparent"
+                            border.color: "#38BDF8"; border.width: miniArea.containsMouse ? 3 : 0
+                        }
+                        MouseArea {
+                            id: miniArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: presentation.showDesktop(modelData.id)
+                        }
                     }
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
@@ -521,64 +760,168 @@ Presentation
                 }
             }
         }
+        Body {
+            anchors.right: miniGrid.right
+            anchors.bottom: miniGrid.bottom; anchors.bottomMargin: 34 * presentation.unit
+            width: miniGrid.cell * 2 - 10 * presentation.unit
+            text: qsTr("Click a desktop to see it full size.")
+            font.pixelSize: 16 * presentation.unit
+            horizontalAlignment: Text.AlignHCenter
+        }
     }
 
-    PictureSlide {
-        picture: "slides/desktop-hyprland-impasto.jpg"
-        kicker: "KiroTux Hyprland"
-        headline: qsTr("Tiling with style.")
-        body: qsTr("Rounded corners, blur and smooth animations, ready from the first login.") + " "
-              + qsTr("Four ISOs: with Caelestia, DankMaterialShell, Impasto or Noctalia.")
-        shop: true
+    DesktopSlide {
+        desktopId: "xfce"
+        name: "XFCE"
+        kicker: qsTr("230 themes, one click each.")
+        body: qsTr("The full XFCE desktop, with its own KiroTux Premium settings app.")
     }
 
-    PictureSlide {
-        picture: "slides/desktop-niri-dms.jpg"
-        kicker: "KiroTux Niri"
-        headline: qsTr("Scroll through your windows.")
-        body: qsTr("Windows open side by side on an endless strip; a new one never squeezes the others.") + " "
-              + qsTr("Two ISOs: with DankMaterialShell or with Noctalia.")
-        shop: true
-    }
-
-    PictureSlide {
-        picture: "slides/desktop-wayfire.jpg"
-        kicker: "KiroTux Wayfire"
-        headline: qsTr("Desktop effects that wow.")
-        body: qsTr("A 3D cube, wobbly windows and blur, all built in.")
-        shop: true
-    }
-
-    PictureSlide {
-        picture: "slides/desktop-qtile.jpg"
-        kicker: "KiroTux"
-        headline: qsTr("Classic tiling, ten ways.")
-        body: qsTr("Awesome, Bspwm, Chadwm, Dusk, Herbstluftwm, i3, Leftwm, Ohmychadwm, Qtile and Xmonad: each one its own ISO.")
-        shop: true
-    }
-
-    PictureSlide {
-        picture: "slides/desktop-cinnamon.jpg"
-        kicker: "KiroTux Cinnamon"
-        headline: qsTr("Pure Cinnamon, on Arch.")
+    DesktopSlide {
+        desktopId: "cinnamon"
+        name: "Cinnamon"
+        kicker: qsTr("Pure Cinnamon, on Arch.")
         body: qsTr("Cinnamon with its own apps: Nemo, Xed, Xreader, Xviewer, Pix, Warpinator, Hypnotix and more.")
-        shop: true
     }
 
-    PictureSlide {
-        picture: "slides/desktop-mate.jpg"
-        kicker: "KiroTux MATE"
-        headline: qsTr("MATE, classic or modern.")
-        body: qsTr("Nine desktop layouts: one bar with a searchable menu and a dock, a bar at the side, or MATE's own two bars.")
-        shop: true
-    }
-
-    PictureSlide {
-        picture: "slides/desktop-gnome.jpg"
-        kicker: "KiroTux GNOME"
-        headline: qsTr("GNOME, the way you like it.")
+    DesktopSlide {
+        desktopId: "gnome"
+        name: "GNOME"
+        kicker: qsTr("GNOME, the way you like it.")
         body: qsTr("Six desktop layouts: a dock below or at the side, a taskbar with a start menu, or pure GNOME.")
-        shop: true
+    }
+
+    DesktopSlide {
+        desktopId: "mate"
+        name: "MATE"
+        kicker: qsTr("MATE, classic or modern.")
+        body: qsTr("Nine desktop layouts: one bar with a searchable menu and a dock, a bar at the side, or MATE's own two bars.")
+    }
+
+    DesktopSlide {
+        desktopId: "plasma"
+        name: "Plasma"
+        kicker: qsTr("230 themes, one click each.")
+        body: qsTr("Theme, panel, dock, terminal colours and login screen change together.")
+    }
+
+    DesktopSlide {
+        desktopId: "hyprland-caelestia"
+        name: "Hyprland Caelestia"
+        kicker: qsTr("Tiling with style.")
+        body: qsTr("Rounded corners, blur and smooth animations, ready from the first login.")
+    }
+
+    DesktopSlide {
+        desktopId: "hyprland-dms"
+        name: "Hyprland DMS"
+        kicker: qsTr("Tiling with style.")
+        body: qsTr("Rounded corners, blur and smooth animations, ready from the first login.")
+    }
+
+    DesktopSlide {
+        desktopId: "hyprland-impasto"
+        name: "Hyprland Impasto"
+        kicker: qsTr("Tiling with style.")
+        body: qsTr("Rounded corners, blur and smooth animations, ready from the first login.")
+    }
+
+    DesktopSlide {
+        desktopId: "hyprland-noctalia"
+        name: "Hyprland Noctalia"
+        kicker: qsTr("Tiling with style.")
+        body: qsTr("Rounded corners, blur and smooth animations, ready from the first login.")
+    }
+
+    DesktopSlide {
+        desktopId: "niri-dms"
+        name: "Niri DMS"
+        kicker: qsTr("Scroll through your windows.")
+        body: qsTr("Windows open side by side on an endless strip; a new one never squeezes the others.")
+    }
+
+    DesktopSlide {
+        desktopId: "niri-noctalia"
+        name: "Niri Noctalia"
+        kicker: qsTr("Scroll through your windows.")
+        body: qsTr("Windows open side by side on an endless strip; a new one never squeezes the others.")
+    }
+
+    DesktopSlide {
+        desktopId: "wayfire"
+        name: "Wayfire"
+        kicker: qsTr("Desktop effects that wow.")
+        body: qsTr("A 3D cube, wobbly windows and blur, all built in.")
+    }
+
+    DesktopSlide {
+        desktopId: "awesome"
+        name: "Awesome"
+        kicker: qsTr("Classic tiling, ten ways.")
+        body: qsTr("230 themes, one click each.")
+    }
+
+    DesktopSlide {
+        desktopId: "bspwm"
+        name: "Bspwm"
+        kicker: qsTr("Classic tiling, ten ways.")
+        body: qsTr("230 themes, one click each.")
+    }
+
+    DesktopSlide {
+        desktopId: "chadwm"
+        name: "Chadwm"
+        kicker: qsTr("Classic tiling, ten ways.")
+        body: qsTr("230 themes, one click each.")
+    }
+
+    DesktopSlide {
+        desktopId: "dusk"
+        name: "Dusk"
+        kicker: qsTr("Classic tiling, ten ways.")
+        body: qsTr("230 themes, one click each.")
+    }
+
+    DesktopSlide {
+        desktopId: "herbstluftwm"
+        name: "Herbstluftwm"
+        kicker: qsTr("Classic tiling, ten ways.")
+        body: qsTr("230 themes, one click each.")
+    }
+
+    DesktopSlide {
+        desktopId: "i3"
+        name: "i3"
+        kicker: qsTr("Classic tiling, ten ways.")
+        body: qsTr("230 themes, one click each.")
+    }
+
+    DesktopSlide {
+        desktopId: "leftwm"
+        name: "Leftwm"
+        kicker: qsTr("Classic tiling, ten ways.")
+        body: qsTr("230 themes, one click each.")
+    }
+
+    DesktopSlide {
+        desktopId: "ohmychadwm"
+        name: "Ohmychadwm"
+        kicker: qsTr("Classic tiling, ten ways.")
+        body: qsTr("230 themes, one click each.")
+    }
+
+    DesktopSlide {
+        desktopId: "qtile"
+        name: "Qtile"
+        kicker: qsTr("Classic tiling, ten ways.")
+        body: qsTr("230 themes, one click each.")
+    }
+
+    DesktopSlide {
+        desktopId: "xmonad"
+        name: "Xmonad"
+        kicker: qsTr("Classic tiling, ten ways.")
+        body: qsTr("230 themes, one click each.")
     }
 
     KiroSlide {
@@ -591,6 +934,17 @@ Presentation
             qsTr("Chaotic-aur enabled by default — thousands of AUR packages as pre-built binaries."),
             qsTr("Yay, paru and the pamac-aur GUI built in."),
             qsTr("Erik's nemesis_repo enabled out of the box.")
+        ]
+    }
+
+    AppSlide {
+        picture: "slides/aur-check.jpg"
+        kicker: qsTr("AUR check")
+        headline: qsTr("The AUR, with a second pair of eyes.")
+        lines: [
+            qsTr("paru and yay check every AUR package before it is built."),
+            qsTr("Something dangerous found? You are asked first."),
+            qsTr("A reading aid, not a guarantee: you decide.")
         ]
     }
 
@@ -715,6 +1069,16 @@ Presentation
     }
 
     PictureSlide {
+        picture: "slides/nixos.jpg"
+        kicker: "Kiro-NixOS"
+        headline: qsTr("Curious about NixOS?")
+        body: qsTr("The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.")
+        shop: true
+        code: "slides/qr-nixos.png"
+        address: "kiroproject.be"
+    }
+
+    PictureSlide {
         picture: "slides/painting.jpg"
         kicker: "Kiro Atelier"
         headline: qsTr("Paintings for your desktop.")
@@ -781,11 +1145,6 @@ Presentation
         }
     }
 
-    MouseArea {
-        anchors.fill: parent
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        onClicked: mouse => mouse.button === Qt.RightButton ? presentation.previousSlide() : presentation.nextSlide()
-    }
     Arrow {
         anchors.left: parent.left; anchors.leftMargin: 5 * presentation.unit
         sign: "\u2039"

@@ -7,11 +7,15 @@
 ## 2026.12.26
 
 ### What Changed
-- **A new install slideshow with real pictures** (33 slides, was 26). It opens with the desktop being installed; the free Gaming
+- **A new install slideshow with real pictures** (51 slides, was 26). It opens with the desktop being installed; the free Gaming
   Tweak Tool, Gaming Tweak Tool Premium, the 230 themes, all 22 KiroTux desktops and the wallpaper packs follow. A QR code opens the Ko-fi shop on
   a phone. In the 13 languages.
 - **Forward and back in the slideshow are visible now:** arrows at both sides and a counter. Before, only a right click went back. A click gives the
   new slide its full ten seconds.
+- **Kiro and KiroTux side by side** on one slide: Kiro is free with Xfce and Ohmychadwm, KiroTux comes with a donation, 22 desktops and Premium apps.
+- **The comparison table of the website** (desktop, size, looks, apps, installer, encryption, cost) as a slide. Change both together.
+- **All 22 KiroTux desktops in full size**, a slide each; a click on a small picture in the overview jumps to it.
+- **A slide about the AUR check** (paru and yay look at every AUR package before it is built) with a real picture, and one about Kiro-NixOS.
 - **A "Discover Kiro" button in the side menu** opens the slideshow in its own window, on every page, also before the install (Erik's idea).
   Escape closes it. In the 13 languages. The side menu is our own QML now (`sidebar: qml`), with the look of the old one.
 - **Newer AMD microcode in the installer:** 20261224 instead of 20261124.
