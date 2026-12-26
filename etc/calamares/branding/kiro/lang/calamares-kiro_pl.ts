@@ -24,27 +24,27 @@
 <context>
     <name>show</name>
     <message>
-        <location filename="../show.qml" line="800"/>
+        <location filename="../show.qml" line="814"/>
         <source>Open &amp; teachable</source>
         <translation>Otwarte i stworzone do nauki</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="801"/>
+        <location filename="../show.qml" line="815"/>
         <source>Arch Linux, with a teacher in the box</source>
         <translation>Arch Linux z nauczycielem w zestawie</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="806"/>
+        <location filename="../show.qml" line="820"/>
         <source>The distro you can watch being made — every step, on YouTube.</source>
         <translation>Dystrybucja, którą możesz oglądać w trakcie powstawania: każdy krok na YouTube.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="807"/>
+        <location filename="../show.qml" line="821"/>
         <source>Fork it, rebuild it, ship your own ISO.</source>
         <translation>Stwórz fork, przebuduj system i wydaj własny obraz ISO.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="808"/>
+        <location filename="../show.qml" line="822"/>
         <source>Kiro: free and open, always. KiroTux: made possible by donations. No telemetry, no agenda.</source>
         <translation>Kiro: zawsze darmowe i otwarte. KiroTux: powstaje dzięki darowiznom. Bez telemetrii i ukrytych celów.</translation>
     </message>
@@ -64,33 +64,33 @@
         <translation>Przełączaj się między 29 pulpitami na żądanie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1021"/>
+        <location filename="../show.qml" line="1024"/>
         <source>22 desktops. Which one is next?</source>
         <translation>22 środowiska graficzne. Które wypróbujesz jako następne?</translation>
     </message>
     <message>
         <location filename="../show.qml" line="522"/>
-        <location filename="../show.qml" line="719"/>
+        <location filename="../show.qml" line="733"/>
         <source>Office</source>
         <translation>Biuro</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="720"/>
+        <location filename="../show.qml" line="734"/>
         <source>Office apps, one click away.</source>
         <translation>Aplikacje biurowe na jedno kliknięcie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="727"/>
+        <location filename="../show.qml" line="741"/>
         <source>Pick LibreOffice, OnlyOffice or WPS Office in ATT → Office.</source>
         <translation>Wybierz LibreOffice, OnlyOffice lub WPS Office w ATT → Biuro.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="728"/>
+        <location filename="../show.qml" line="742"/>
         <source>Mail, text editors and PDF tools are there too.</source>
         <translation>Znajdziesz tam też pocztę, edytory tekstu i narzędzia PDF.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="729"/>
+        <location filename="../show.qml" line="743"/>
         <source>Nothing on the ISO you don&apos;t need: install only what you use.</source>
         <translation>Na ISO nie ma nic zbędnego: instaluj tylko to, czego używasz.</translation>
     </message>
@@ -130,29 +130,29 @@
         <translation>Wybierz Ohmychadwm na ekranie logowania — okna ułożą się same.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="853"/>
+        <location filename="../show.qml" line="856"/>
         <source>Kiro or KiroTux?</source>
         <translation>Kiro czy KiroTux?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="861"/>
-        <location filename="../show.qml" line="1307"/>
+        <location filename="../show.qml" line="864"/>
+        <location filename="../show.qml" line="1321"/>
         <source>Free, always.</source>
         <translation>Za darmo. Zawsze.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="868"/>
+        <location filename="../show.qml" line="871"/>
         <source>Our own tweak tools</source>
         <translation>Nasze apki do konfiguracji</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="875"/>
-        <location filename="../show.qml" line="1308"/>
+        <location filename="../show.qml" line="878"/>
+        <location filename="../show.qml" line="1322"/>
         <source>With a donation.</source>
         <translation>W zamian za datek.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="882"/>
+        <location filename="../show.qml" line="885"/>
         <source>22 desktops, each its own ISO</source>
         <translation>22 środowiska graficzne, każde na własnym ISO</translation>
     </message>
@@ -177,48 +177,48 @@
         <translation>Aplikacja jest już w Twoim systemie, w menu.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1239"/>
+        <location filename="../show.qml" line="1253"/>
         <source>You play. The app does the rest.</source>
         <translation>Ty grasz. Aplikacja zajmie się resztą.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1240"/>
+        <location filename="../show.qml" line="1254"/>
         <source>Live monitor, game modes, clips of your best moments and safe save games.</source>
         <translation>Monitor na żywo, tryby gry, krótkie nagrania najlepszych momentów i bezpieczne zapisy stanu gry.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="880"/>
-        <location filename="../show.qml" line="999"/>
-        <location filename="../show.qml" line="1083"/>
-        <location filename="../show.qml" line="1111"/>
-        <location filename="../show.qml" line="1168"/>
-        <location filename="../show.qml" line="1175"/>
-        <location filename="../show.qml" line="1182"/>
-        <location filename="../show.qml" line="1189"/>
-        <location filename="../show.qml" line="1196"/>
-        <location filename="../show.qml" line="1203"/>
-        <location filename="../show.qml" line="1210"/>
-        <location filename="../show.qml" line="1217"/>
-        <location filename="../show.qml" line="1224"/>
-        <location filename="../show.qml" line="1231"/>
+        <location filename="../show.qml" line="883"/>
+        <location filename="../show.qml" line="1002"/>
+        <location filename="../show.qml" line="1086"/>
+        <location filename="../show.qml" line="1114"/>
+        <location filename="../show.qml" line="1171"/>
+        <location filename="../show.qml" line="1178"/>
+        <location filename="../show.qml" line="1185"/>
+        <location filename="../show.qml" line="1192"/>
+        <location filename="../show.qml" line="1199"/>
+        <location filename="../show.qml" line="1206"/>
+        <location filename="../show.qml" line="1213"/>
+        <location filename="../show.qml" line="1220"/>
+        <location filename="../show.qml" line="1227"/>
+        <location filename="../show.qml" line="1234"/>
         <source>230 themes, one click each.</source>
         <translation>230 motywów, każdy jednym kliknięciem.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1003"/>
-        <location filename="../show.qml" line="1112"/>
+        <location filename="../show.qml" line="1006"/>
+        <location filename="../show.qml" line="1115"/>
         <source>Theme, panel, dock, terminal colours and login screen change together.</source>
         <translation>Motyw, panel, dok, kolory terminala i ekran logowania zmieniają się razem.</translation>
     </message>
     <message>
         <location filename="../show.qml" line="522"/>
         <location filename="../show.qml" line="574"/>
-        <location filename="../show.qml" line="929"/>
+        <location filename="../show.qml" line="932"/>
         <source>Desktop</source>
         <translation>Pulpit</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="881"/>
+        <location filename="../show.qml" line="884"/>
         <source>Quick access to the most used settings</source>
         <translation>Szybki dostęp do najczęściej używanych ustawień</translation>
     </message>
@@ -293,89 +293,89 @@
         <translation>Wyloguj się, zablokuj ekran, uruchom ponownie komputer, uśpij go lub wyłącz — wszystko na jednym przejrzystym ekranie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1074"/>
+        <location filename="../show.qml" line="1077"/>
         <source>Click a desktop to see it full size.</source>
         <translation>Kliknij pulpit, aby zobaczyć go w pełnym rozmiarze.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1084"/>
+        <location filename="../show.qml" line="1087"/>
         <source>The full XFCE desktop, with its own KiroTux Premium settings app.</source>
         <translation>Pełny pulpit XFCE z własną aplikacją ustawień KiroTux Premium.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1118"/>
-        <location filename="../show.qml" line="1125"/>
-        <location filename="../show.qml" line="1132"/>
-        <location filename="../show.qml" line="1139"/>
+        <location filename="../show.qml" line="1121"/>
+        <location filename="../show.qml" line="1128"/>
+        <location filename="../show.qml" line="1135"/>
+        <location filename="../show.qml" line="1142"/>
         <source>Tiling with style.</source>
         <translation>Kafelkowanie ze stylem.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1119"/>
-        <location filename="../show.qml" line="1126"/>
-        <location filename="../show.qml" line="1133"/>
-        <location filename="../show.qml" line="1140"/>
+        <location filename="../show.qml" line="1122"/>
+        <location filename="../show.qml" line="1129"/>
+        <location filename="../show.qml" line="1136"/>
+        <location filename="../show.qml" line="1143"/>
         <source>Rounded corners, blur and smooth animations, ready from the first login.</source>
         <translation>Zaokrąglone rogi, rozmycie i płynne animacje, gotowe od pierwszego logowania.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1146"/>
-        <location filename="../show.qml" line="1153"/>
+        <location filename="../show.qml" line="1149"/>
+        <location filename="../show.qml" line="1156"/>
         <source>Scroll through your windows.</source>
         <translation>Przewijaj swoje okna.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1147"/>
-        <location filename="../show.qml" line="1154"/>
+        <location filename="../show.qml" line="1150"/>
+        <location filename="../show.qml" line="1157"/>
         <source>Windows open side by side on an endless strip; a new one never squeezes the others.</source>
         <translation>Okna otwierają się obok siebie na niekończącym się pasku; nowe okno nigdy nie zmniejsza pozostałych.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1160"/>
+        <location filename="../show.qml" line="1163"/>
         <source>Desktop effects that wow.</source>
         <translation>Efekty pulpitu, które robią wrażenie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1161"/>
+        <location filename="../show.qml" line="1164"/>
         <source>A 3D cube, wobbly windows and blur, all built in.</source>
         <translation>Sześcian 3D, falujące okna i rozmycie, wszystko wbudowane.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1167"/>
-        <location filename="../show.qml" line="1174"/>
-        <location filename="../show.qml" line="1181"/>
-        <location filename="../show.qml" line="1188"/>
-        <location filename="../show.qml" line="1195"/>
-        <location filename="../show.qml" line="1202"/>
-        <location filename="../show.qml" line="1209"/>
-        <location filename="../show.qml" line="1216"/>
-        <location filename="../show.qml" line="1223"/>
-        <location filename="../show.qml" line="1230"/>
+        <location filename="../show.qml" line="1170"/>
+        <location filename="../show.qml" line="1177"/>
+        <location filename="../show.qml" line="1184"/>
+        <location filename="../show.qml" line="1191"/>
+        <location filename="../show.qml" line="1198"/>
+        <location filename="../show.qml" line="1205"/>
+        <location filename="../show.qml" line="1212"/>
+        <location filename="../show.qml" line="1219"/>
+        <location filename="../show.qml" line="1226"/>
+        <location filename="../show.qml" line="1233"/>
         <source>Classic tiling, ten ways.</source>
         <translation>Klasyczne kafelkowanie na dziesięć sposobów.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1090"/>
+        <location filename="../show.qml" line="1093"/>
         <source>Pure Cinnamon, on Arch.</source>
         <translation>Czysty Cinnamon, na Archu.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1091"/>
+        <location filename="../show.qml" line="1094"/>
         <source>Cinnamon with its own apps: Nemo, Xed, Xreader, Xviewer, Pix, Warpinator, Hypnotix and more.</source>
         <translation>Cinnamon z własnymi aplikacjami: Nemo, Xed, Xreader, Xviewer, Pix, Warpinator, Hypnotix i nie tylko.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1104"/>
+        <location filename="../show.qml" line="1107"/>
         <source>MATE, classic or modern.</source>
         <translation>MATE, klasyczny lub nowoczesny.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1105"/>
+        <location filename="../show.qml" line="1108"/>
         <source>Nine desktop layouts: one bar with a searchable menu and a dock, a bar at the side, or MATE&apos;s own two bars.</source>
         <translation>Dziewięć układów pulpitu: jeden panel z menu z wyszukiwarką oraz dok, panel z boku lub dwa własne panele MATE.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1097"/>
+        <location filename="../show.qml" line="1100"/>
         <source>GNOME, the way you like it.</source>
         <translation>GNOME po twojemu.</translation>
     </message>
@@ -600,419 +600,419 @@
         <translation>Wiadomości o Archu i Kiro same pojawią się na pulpicie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="685"/>
+        <location filename="../show.qml" line="691"/>
         <source>The small things are done too.</source>
         <translation>Zadbaliśmy też o drobiazgi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="687"/>
+        <location filename="../show.qml" line="693"/>
         <source>200 dock themes and ready-made Rofi themes.</source>
         <translation>200 motywów Planka i gotowe motywy Rofi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="688"/>
+        <location filename="../show.qml" line="693"/>
         <source>Bash, Zsh and Fish, all three set up for you.</source>
         <translation>Bash, Zsh i Fish — wszystkie trzy gotowe do użycia.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="689"/>
+        <location filename="../show.qml" line="693"/>
         <source>A matching boot menu and login screen.</source>
         <translation>Dopasowane menu rozruchowe i ekran logowania.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="863"/>
+        <location filename="../show.qml" line="866"/>
         <source>Everything on board. Explore it all.</source>
         <translation>Wszystko w pakiecie. Odkryj je wszystkie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="866"/>
+        <location filename="../show.qml" line="869"/>
         <source>The best Linux apps, ready to try</source>
         <translation>Najlepsze aplikacje na Linuxa, gotowe do wypróbowania</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="867"/>
+        <location filename="../show.qml" line="870"/>
         <source>29 desktops to pick from in ATT</source>
         <translation>29 środowisk graficznych do wyboru w ATT</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="878"/>
+        <location filename="../show.qml" line="881"/>
         <source>Leaner. One desktop, made yours.</source>
         <translation>Lżej. Jeden pulpit, dopasowany do Ciebie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="883"/>
+        <location filename="../show.qml" line="886"/>
         <source>Untick the apps you don&apos;t need in the installer</source>
         <translation>Odznacz w instalatorze aplikacje, których nie potrzebujesz</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="898"/>
+        <location filename="../show.qml" line="901"/>
         <source>Every donation to KiroTux helps keep Kiro free.</source>
         <translation>Każda darowizna na KiroTux pomaga utrzymać Kiro za darmo.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="929"/>
+        <location filename="../show.qml" line="932"/>
         <source>Xfce and Ohmychadwm, with 29 desktops to pick from in ATT</source>
         <translation>Xfce i Ohmychadwm, a w ATT do wyboru 29 pulpitów</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="929"/>
+        <location filename="../show.qml" line="932"/>
         <source>The one you choose out of 22, on its own ISO</source>
         <translation>Ten, który wybierzesz spośród 22, na własnym ISO</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="930"/>
+        <location filename="../show.qml" line="933"/>
         <source>ISO size</source>
         <translation>Rozmiar ISO</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="930"/>
+        <location filename="../show.qml" line="933"/>
         <source>4.8 to 5.4 GB on 17 editions, 6.6 to 7.4 GB on XFCE, MATE, Cinnamon, Plasma and GNOME</source>
         <translation>4,8–5,4 GB w przypadku 17 edycji, 6,6–7,4 GB w przypadku XFCE, MATE, Cinnamon, Plasma i GNOME</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="931"/>
+        <location filename="../show.qml" line="934"/>
         <source>Looks</source>
         <translation>Wyglądy</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="931"/>
+        <location filename="../show.qml" line="934"/>
         <source>18 one-click themes on Ohmychadwm, 65 Celestial themes in ATT</source>
         <translation>18 motywów jednym kliknięciem w Ohmychadwm, 65 motywów Celestial w ATT</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="931"/>
+        <location filename="../show.qml" line="934"/>
         <source>One click each: 230 looks on 15 editions, 242 on Hyprland, Niri and Wayfire</source>
         <translation>Każdy jednym kliknięciem: 230 wyglądów w 15 edycjach, 242 w Hyprland, Niri i Wayfire</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="932"/>
+        <location filename="../show.qml" line="935"/>
         <source>Settings app</source>
         <translation>Aplikacja ustawień</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="932"/>
+        <location filename="../show.qml" line="935"/>
         <source>A premium app made for your desktop, on every edition</source>
         <translation>Aplikacja premium stworzona dla Twojego pulpitu, w każdej edycji</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="933"/>
+        <location filename="../show.qml" line="936"/>
         <source>Apps</source>
         <translation>Aplikacje</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="933"/>
+        <location filename="../show.qml" line="936"/>
         <source>A showcase of the best Linux apps: what you see is what you get</source>
         <translation>Przegląd najlepszych aplikacji dla Linuksa: dostajesz to, co widzisz</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="933"/>
+        <location filename="../show.qml" line="936"/>
         <source>Just the basics on 17 editions, and the installer removes even more: untick what you don&apos;t need</source>
         <translation>Same podstawy w 17 edycjach, a instalator usuwa jeszcze więcej: odznacz to, czego nie potrzebujesz</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="934"/>
+        <location filename="../show.qml" line="937"/>
         <source>Installer</source>
         <translation>Instalator</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="934"/>
+        <location filename="../show.qml" line="937"/>
         <source>Calamares, and it picks the boot loader for you</source>
         <translation>Calamares, który wybiera program rozruchowy za Ciebie</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="934"/>
+        <location filename="../show.qml" line="937"/>
         <source>Its own Calamares: you pick GRUB, systemd-boot or Limine</source>
         <translation>Własny Calamares: wybierasz GRUB, systemd-boot lub Limine</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="935"/>
+        <location filename="../show.qml" line="938"/>
         <source>Encryption</source>
         <translation>Szyfrowanie</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="935"/>
+        <location filename="../show.qml" line="938"/>
         <source>Turn it on first with the Calamares Tweak Tool</source>
         <translation>Najpierw włącz je w Calamares Tweak Tool</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="935"/>
+        <location filename="../show.qml" line="938"/>
         <source>Right there in the installer: tick the box</source>
         <translation>Od razu w instalatorze: zaznacz pole</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="936"/>
+        <location filename="../show.qml" line="939"/>
         <source>Cost</source>
         <translation>Koszt</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="936"/>
+        <location filename="../show.qml" line="939"/>
         <source>Free</source>
         <translation>Bezpłatnie</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="936"/>
+        <location filename="../show.qml" line="939"/>
         <source>A donation, from €10: the ISO, the premium tool, all updates and all new ISOs of that edition</source>
         <translation>Darowizna, od 10 €: ISO, narzędzie premium, wszystkie aktualizacje i wszystkie nowe ISO tej edycji</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1098"/>
+        <location filename="../show.qml" line="1101"/>
         <source>Six desktop layouts: a dock below or at the side, a taskbar with a start menu, or pure GNOME.</source>
         <translation>Sześć układów pulpitu: dock na dole lub z boku, pasek zadań z menu Start albo czysty GNOME.</translation>
     </message>
     <message>
         <location filename="../show.qml" line="522"/>
-        <location filename="../show.qml" line="694"/>
+        <location filename="../show.qml" line="711"/>
         <source>Software</source>
         <translation>Oprogramowanie</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="695"/>
+        <location filename="../show.qml" line="712"/>
         <source>Everything ready to install</source>
         <translation>Wszystko gotowe do instalacji</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="700"/>
+        <location filename="../show.qml" line="714"/>
         <source>Chaotic-aur enabled by default — thousands of AUR packages as pre-built binaries.</source>
         <translation>Chaotic-aur włączone domyślnie: tysiące pakietów AUR w postaci gotowych pakietów binarnych.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="701"/>
+        <location filename="../show.qml" line="715"/>
         <source>Yay, paru and the pamac-aur GUI built in.</source>
         <translation>Yay, paru i graficzny pamac-aur wbudowane.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="702"/>
+        <location filename="../show.qml" line="716"/>
         <source>Erik&apos;s nemesis_repo enabled out of the box.</source>
         <translation>nemesis_repo Erika włączone od razu po instalacji.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="709"/>
+        <location filename="../show.qml" line="723"/>
         <source>AUR check</source>
         <translation>Sprawdzanie AUR</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="710"/>
+        <location filename="../show.qml" line="724"/>
         <source>The AUR, with a second pair of eyes.</source>
         <translation>AUR pod dodatkową kontrolą.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="712"/>
+        <location filename="../show.qml" line="726"/>
         <source>paru and yay check every AUR package before it is built.</source>
         <translation>paru i yay sprawdzają każdy pakiet AUR przed zbudowaniem go.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="713"/>
+        <location filename="../show.qml" line="727"/>
         <source>Something dangerous found? You are asked first.</source>
         <translation>Znaleziono coś niebezpiecznego? Najpierw zapytamy cię o zgodę.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="714"/>
+        <location filename="../show.qml" line="728"/>
         <source>A reading aid, not a guarantee: you decide.</source>
         <translation>To pomoc w czytaniu, nie gwarancja — decyzja należy do ciebie.</translation>
     </message>
     <message>
         <location filename="../show.qml" line="522"/>
-        <location filename="../show.qml" line="747"/>
+        <location filename="../show.qml" line="761"/>
         <source>Performance</source>
         <translation>Wydajność</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="748"/>
+        <location filename="../show.qml" line="762"/>
         <source>Tuned for speed</source>
         <translation>Dostrojony pod kątem szybkości</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="753"/>
+        <location filename="../show.qml" line="767"/>
         <source>Faster boot, snappier apps, smoother under heavy load.</source>
         <translation>Szybszy start, żwawsze aplikacje, płynniejsza praca pod dużym obciążeniem.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="754"/>
+        <location filename="../show.qml" line="768"/>
         <source>The speed tuning is done before you ever log in.</source>
         <translation>System jest optymalizowany pod kątem szybkości, zanim się zalogujesz.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="755"/>
+        <location filename="../show.qml" line="769"/>
         <source>Prefer a different kernel later? Swap it anytime.</source>
         <translation>Wolisz inne jądro? Zmienisz je w każdej chwili.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="760"/>
+        <location filename="../show.qml" line="774"/>
         <source>Security</source>
         <translation>Bezpieczeństwo</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="761"/>
+        <location filename="../show.qml" line="775"/>
         <source>Secure and resilient</source>
         <translation>Bezpieczny i odporny</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="766"/>
+        <location filename="../show.qml" line="780"/>
         <source>Firewalld enabled by default.</source>
         <translation>Firewalld włączony domyślnie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="767"/>
+        <location filename="../show.qml" line="781"/>
         <source>A sysctl hardening layer, already applied.</source>
         <translation>Warstwa utwardzania sysctl jest już zastosowana.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="768"/>
+        <location filename="../show.qml" line="782"/>
         <source>No telemetry — your data stays on your machine.</source>
         <translation>Bez telemetrii: twoje dane zostają na twoim komputerze.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="788"/>
+        <location filename="../show.qml" line="802"/>
         <source>Pure Arch</source>
         <translation>Czysty Arch</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="789"/>
+        <location filename="../show.qml" line="803"/>
         <source>Arch underneath, curated above</source>
         <translation>Arch u podstaw, starannie dobrana warstwa na wierzchu</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="794"/>
+        <location filename="../show.qml" line="808"/>
         <source>Full pacman, rolling release, complete AUR access.</source>
         <translation>Pełny pacman, rolling release, pełny dostęp do AUR.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="795"/>
+        <location filename="../show.qml" line="809"/>
         <source>No fork, no surprises — just Arch, made approachable.</source>
         <translation>Bez forka i niespodzianek: po prostu Arch, który jest przystępny.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="813"/>
+        <location filename="../show.qml" line="827"/>
         <source>Learn &amp; grow</source>
         <translation>Ucz się i rozwijaj</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="814"/>
+        <location filename="../show.qml" line="828"/>
         <source>Use Kiro today, master Linux for life.</source>
         <translation>Używaj Kiro dziś, opanuj Linuksa na całe życie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="819"/>
+        <location filename="../show.qml" line="833"/>
         <source>Real Arch underneath — what you learn here, you keep.</source>
         <translation>Pod spodem prawdziwy Arch: to, czego się tu nauczysz, zostaje z tobą.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="820"/>
+        <location filename="../show.qml" line="834"/>
         <source>Hundreds of video tutorials to level up at your own pace.</source>
         <translation>Setki lekcji wideo, by rozwijać się we własnym tempie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="821"/>
+        <location filename="../show.qml" line="835"/>
         <source>From your first install to building your own ISO.</source>
         <translation>Od pierwszej instalacji do zbudowania własnego ISO.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="842"/>
+        <location filename="../show.qml" line="1241"/>
         <source>Curious about NixOS?</source>
         <translation>Ciekawi cię NixOS?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="843"/>
+        <location filename="../show.qml" line="1242"/>
         <source>The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.</source>
         <translation>Kiro na NixOS, z wcześniejszymi wersjami systemu w menu startowym. Eksperyment obok Kiro na Arch.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1249"/>
+        <location filename="../show.qml" line="1263"/>
         <source>Paintings for your desktop.</source>
         <translation>Obrazy na pulpit.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1250"/>
+        <location filename="../show.qml" line="1264"/>
         <source>Find the wallpaper packs on Ko-fi.</source>
         <translation>Znajdź zestawy tapet na Ko-fi.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1273"/>
+        <location filename="../show.qml" line="1287"/>
         <source>Like what you see?</source>
         <translation>Podoba Ci się?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1275"/>
+        <location filename="../show.qml" line="1289"/>
         <source>KiroTux ISOs, Premium apps and wallpaper packs. Your donation keeps Kiro going.</source>
         <translation>Pliki ISO KiroTux, aplikacje Premium i zestawy tapet. Twoja darowizna pomaga rozwijać Kiro.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="734"/>
+        <location filename="../show.qml" line="748"/>
         <source>Hardware</source>
         <translation>Sprzęt</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="735"/>
+        <location filename="../show.qml" line="749"/>
         <source>Detects your hardware. Sorts the rest.</source>
         <translation>Wykrywa twój sprzęt. Resztą zajmuje się sam.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="740"/>
+        <location filename="../show.qml" line="754"/>
         <source>The right CPU microcode, installed automatically.</source>
         <translation>Odpowiedni mikrokod procesora instaluje się automatycznie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="741"/>
+        <location filename="../show.qml" line="755"/>
         <source>NVIDIA drivers if you need them.</source>
         <translation>Sterowniki NVIDIA, jeśli ich potrzebujesz.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="742"/>
+        <location filename="../show.qml" line="756"/>
         <source>Running in a VM? The guest tools sort themselves out.</source>
         <translation>Działasz w VM? Narzędzia gościa konfigurują się same.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="773"/>
+        <location filename="../show.qml" line="787"/>
         <source>Rollback</source>
         <translation>Przywracanie</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="774"/>
+        <location filename="../show.qml" line="788"/>
         <source>Break something? Roll back in minutes.</source>
         <translation>Coś się zepsuło? Przywróć poprzedni stan w kilka minut.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="780"/>
+        <location filename="../show.qml" line="794"/>
         <source>Timeshift snapshots, ready from day one.</source>
         <translation>Migawki Timeshift gotowe od pierwszego dnia.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="781"/>
+        <location filename="../show.qml" line="795"/>
         <source>A bad update or a wrong move — just undo it.</source>
         <translation>Zła aktualizacja lub błędny ruch: po prostu to cofnij.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="782"/>
+        <location filename="../show.qml" line="796"/>
         <source>Experiment freely. You can always go back.</source>
         <translation>Eksperymentuj swobodnie. Zawsze możesz wrócić.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="783"/>
+        <location filename="../show.qml" line="797"/>
         <source>On btrfs? ATT → Btrfs sets up Snapper with Btrfs Assistant.</source>
         <translation>Używasz btrfs? ATT → Btrfs skonfiguruje Snappera z Btrfs Assistant.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="826"/>
+        <location filename="../show.qml" line="840"/>
         <source>Learn as you go</source>
         <translation>Ucz się w trakcie</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="827"/>
+        <location filename="../show.qml" line="841"/>
         <source>Stuck? There&apos;s already a video for that.</source>
         <translation>Utknąłeś? Jest już na to wideo.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="832"/>
+        <location filename="../show.qml" line="846"/>
         <source>Step-by-step video tutorials for nearly every task.</source>
         <translation>Lekcje wideo krok po kroku do prawie każdego zadania.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="833"/>
+        <location filename="../show.qml" line="847"/>
         <source>Install, customize, troubleshoot — all on screen.</source>
         <translation>Instalacja, personalizacja, rozwiązywanie problemów: wszystko na ekranie.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="834"/>
+        <location filename="../show.qml" line="848"/>
         <source>The manual is a playlist.</source>
         <translation>Podręcznik to playlista.</translation>
     </message>

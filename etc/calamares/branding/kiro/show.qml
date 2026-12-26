@@ -680,22 +680,36 @@ Presentation
         ]
     }
 
-    KiroSlide {
-        kicker: "Kiro"
-        headline: qsTr("The small things are done too.")
-        lines: [
-            qsTr("200 dock themes and ready-made Rofi themes."),
-            qsTr("Bash, Zsh and Fish, all three set up for you."),
-            qsTr("A matching boot menu and login screen.")
-        ]
+    FullSlide {
+        tier: "free"
+        Column {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: parent.height * 0.17
+            width: parent.width * 0.8
+            spacing: 13 * presentation.unit
+            Accent { anchors.horizontalCenter: parent.horizontalCenter }
+            Headline { text: qsTr("The small things are done too."); width: parent.width; horizontalAlignment: Text.AlignHCenter }
+            Repeater {
+                model: [qsTr("200 dock themes and ready-made Rofi themes."), qsTr("Bash, Zsh and Fish, all three set up for you."), qsTr("A matching boot menu and login screen.")]
+                Body { text: modelData; width: parent.width; horizontalAlignment: Text.AlignHCenter }
+            }
+        }
+        Image {
+            // A real Plank dock with one of our themes, where a dock belongs.
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom; anchors.bottomMargin: 38 * presentation.unit
+            width: Math.min(parent.width * 0.78, 860 * presentation.unit)
+            source: "slides/dock.png"
+            fillMode: Image.PreserveAspectFit
+            smooth: true; mipmap: true
+        }
     }
 
-    KiroSlide {
+    AppSlide {
+        tier: "free"
+        picture: "slides/pamac.jpg"
         kicker: qsTr("Software")
         headline: qsTr("Everything ready to install")
-        logos: [
-            { name: "Chaotic-AUR", image: "logo-chaotic-aur.png" }
-        ]
         lines: [
             qsTr("Chaotic-aur enabled by default — thousands of AUR packages as pre-built binaries."),
             qsTr("Yay, paru and the pamac-aur GUI built in."),
@@ -833,17 +847,6 @@ Presentation
             qsTr("Install, customize, troubleshoot — all on screen."),
             qsTr("The manual is a playlist.")
         ]
-    }
-
-    PictureSlide {
-        tier: "free"
-        picture: "slides/nixos.jpg"
-        kicker: "Kiro-NixOS"
-        headline: qsTr("Curious about NixOS?")
-        body: qsTr("The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.")
-        shop: true
-        code: "slides/qr-nixos.png"
-        address: "kiroproject.be"
     }
 
     FullSlide {
@@ -1233,6 +1236,17 @@ Presentation
 
     PictureSlide {
         tier: "paid"
+        picture: "slides/nixos.jpg"
+        kicker: "Kiro-NixOS"
+        headline: qsTr("Curious about NixOS?")
+        body: qsTr("The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.")
+        shop: true
+        code: "slides/qr-nixos.png"
+        address: "ko-fi.com/s/5b3d7b0d3e"
+    }
+
+    PictureSlide {
+        tier: "paid"
         product: "Gaming Tweak Tool Premium"
         picture: "slides/monitor.jpg"
         kicker: "Gaming Tweak Tool Premium"
@@ -1305,7 +1319,7 @@ Presentation
         Repeater {
             model: [
                 { tier: "free", name: "Kiro", price: qsTr("Free, always."), accent: "#38BDF8" },
-                { tier: "paid", name: "KiroTux", price: qsTr("With a donation."), accent: "#34D399" }
+                { tier: "paid", name: "KiroTux + Premium", price: qsTr("With a donation."), accent: "#34D399" }
             ]
             Rectangle {
                 readonly property bool active: presentation.tier === modelData.tier
