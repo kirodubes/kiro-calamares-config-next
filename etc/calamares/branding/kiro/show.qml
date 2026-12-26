@@ -806,7 +806,8 @@ Presentation
         ]
         lines: [
             qsTr("Full pacman, rolling release, complete AUR access."),
-            qsTr("No fork, no surprises — just Arch, made approachable.")
+            qsTr("No fork, no surprises — just Arch, made approachable."),
+            qsTr("We catch bugs before they reach you, whenever we can.")
         ]
     }
 

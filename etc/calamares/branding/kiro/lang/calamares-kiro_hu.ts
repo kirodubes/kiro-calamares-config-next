@@ -24,22 +24,22 @@
 <context>
     <name>show</name>
     <message>
-        <location filename="../show.qml" line="814"/>
+        <location filename="../show.qml" line="815"/>
         <source>Open &amp; teachable</source>
         <translation>Nyílt és tanulható</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="815"/>
+        <location filename="../show.qml" line="816"/>
         <source>Arch Linux, with a teacher in the box</source>
         <translation>Arch Linux, beépített oktatóval</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="820"/>
+        <location filename="../show.qml" line="821"/>
         <source>The distro you can watch being made — every step, on YouTube.</source>
         <translation>A disztribúció, amelynek születését végignézheted: minden lépés a YouTube-on.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="821"/>
+        <location filename="../show.qml" line="822"/>
         <source>Kiro: free and open, always. KiroTux: made possible by donations. No telemetry, no agenda.</source>
         <translation>Kiro: mindig ingyenes és nyílt. KiroTux: adományokból jön létre. Telemetria és hátsó szándék nélkül.</translation>
     </message>
@@ -59,7 +59,7 @@
         <translation>Válts 29 asztali környezet között igény szerint.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="979"/>
+        <location filename="../show.qml" line="980"/>
         <source>22 desktops. Which one is next?</source>
         <translation>22 asztali környezet. Melyiket próbálod ki legközelebb?</translation>
     </message>
@@ -125,29 +125,29 @@
         <translation>Válaszd az Ohmychadwm-et a bejelentkezési képernyőn: az ablakok maguktól elrendeződnek.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="856"/>
+        <location filename="../show.qml" line="857"/>
         <source>Kiro or KiroTux?</source>
         <translation>Kiro vagy KiroTux?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="864"/>
-        <location filename="../show.qml" line="1322"/>
+        <location filename="../show.qml" line="865"/>
+        <location filename="../show.qml" line="1323"/>
         <source>Free, always.</source>
         <translation>Mindig ingyenes.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="871"/>
+        <location filename="../show.qml" line="872"/>
         <source>Our own tweak tools</source>
         <translation>Saját rendszerhangoló eszközeink</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="878"/>
-        <location filename="../show.qml" line="1323"/>
+        <location filename="../show.qml" line="879"/>
+        <location filename="../show.qml" line="1324"/>
         <source>With a donation.</source>
         <translation>Adományért cserébe.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="885"/>
+        <location filename="../show.qml" line="886"/>
         <source>22 desktops, each its own ISO</source>
         <translation>22 asztali környezet, mindegyik saját ISO-val</translation>
     </message>
@@ -172,48 +172,48 @@
         <translation>Az alkalmazás már a rendszereden van, a menüben.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1243"/>
+        <location filename="../show.qml" line="1244"/>
         <source>You play. The app does the rest.</source>
         <translation>Te játszol, az alkalmazás pedig elintézi a többit.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1244"/>
+        <location filename="../show.qml" line="1245"/>
         <source>Live monitor, game modes, clips of your best moments and safe save games.</source>
         <translation>Élő monitorozás, játékmódok, videók a legjobb pillanataidról és biztonságos mentések.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="883"/>
-        <location filename="../show.qml" line="1041"/>
-        <location filename="../show.qml" line="1069"/>
-        <location filename="../show.qml" line="1126"/>
-        <location filename="../show.qml" line="1133"/>
-        <location filename="../show.qml" line="1140"/>
-        <location filename="../show.qml" line="1147"/>
-        <location filename="../show.qml" line="1154"/>
-        <location filename="../show.qml" line="1161"/>
-        <location filename="../show.qml" line="1168"/>
-        <location filename="../show.qml" line="1175"/>
-        <location filename="../show.qml" line="1182"/>
-        <location filename="../show.qml" line="1189"/>
-        <location filename="../show.qml" line="1222"/>
+        <location filename="../show.qml" line="884"/>
+        <location filename="../show.qml" line="1042"/>
+        <location filename="../show.qml" line="1070"/>
+        <location filename="../show.qml" line="1127"/>
+        <location filename="../show.qml" line="1134"/>
+        <location filename="../show.qml" line="1141"/>
+        <location filename="../show.qml" line="1148"/>
+        <location filename="../show.qml" line="1155"/>
+        <location filename="../show.qml" line="1162"/>
+        <location filename="../show.qml" line="1169"/>
+        <location filename="../show.qml" line="1176"/>
+        <location filename="../show.qml" line="1183"/>
+        <location filename="../show.qml" line="1190"/>
+        <location filename="../show.qml" line="1223"/>
         <source>230 themes, one click each.</source>
         <translation>230 téma, mindegyik egy kattintásra.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1070"/>
-        <location filename="../show.qml" line="1226"/>
+        <location filename="../show.qml" line="1071"/>
+        <location filename="../show.qml" line="1227"/>
         <source>Theme, panel, dock, terminal colours and login screen change together.</source>
         <translation>A téma, a panel, a dokk, a terminál színei és a bejelentkezési képernyő együtt változnak.</translation>
     </message>
     <message>
         <location filename="../show.qml" line="522"/>
         <location filename="../show.qml" line="574"/>
-        <location filename="../show.qml" line="933"/>
+        <location filename="../show.qml" line="934"/>
         <source>Desktop</source>
         <translation>Asztal</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="884"/>
+        <location filename="../show.qml" line="885"/>
         <source>Quick access to the most used settings</source>
         <translation>Gyors hozzáférés a leggyakrabban használt beállításokhoz</translation>
     </message>
@@ -288,89 +288,89 @@
         <translation>Kijelentkezés, zárolás, újraindítás, felfüggesztés vagy leállítás: egyetlen letisztult képernyőn.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1032"/>
+        <location filename="../show.qml" line="1033"/>
         <source>Click a desktop to see it full size.</source>
         <translation>Kattints egy asztalra, hogy teljes méretben lásd.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1042"/>
+        <location filename="../show.qml" line="1043"/>
         <source>The full XFCE desktop, with its own KiroTux Premium settings app.</source>
         <translation>A teljes XFCE asztal, saját KiroTux Premium beállítóalkalmazással.</translation>
-    </message>
-    <message>
-        <location filename="../show.qml" line="1076"/>
-        <location filename="../show.qml" line="1083"/>
-        <location filename="../show.qml" line="1090"/>
-        <location filename="../show.qml" line="1097"/>
-        <source>Tiling with style.</source>
-        <translation>Csempézés stílusosan.</translation>
     </message>
     <message>
         <location filename="../show.qml" line="1077"/>
         <location filename="../show.qml" line="1084"/>
         <location filename="../show.qml" line="1091"/>
         <location filename="../show.qml" line="1098"/>
+        <source>Tiling with style.</source>
+        <translation>Csempézés stílusosan.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="1078"/>
+        <location filename="../show.qml" line="1085"/>
+        <location filename="../show.qml" line="1092"/>
+        <location filename="../show.qml" line="1099"/>
         <source>Rounded corners, blur and smooth animations, ready from the first login.</source>
         <translation>Lekerekített sarkok, elmosás és gördülékeny animációk, már az első bejelentkezéstől.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1104"/>
-        <location filename="../show.qml" line="1111"/>
+        <location filename="../show.qml" line="1105"/>
+        <location filename="../show.qml" line="1112"/>
         <source>Scroll through your windows.</source>
         <translation>Görgess az ablakaid között.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1105"/>
-        <location filename="../show.qml" line="1112"/>
+        <location filename="../show.qml" line="1106"/>
+        <location filename="../show.qml" line="1113"/>
         <source>Windows open side by side on an endless strip; a new one never squeezes the others.</source>
         <translation>Az ablakok egymás mellett nyílnak egy végtelen sávon; egy új ablak sosem nyomja össze a többit.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1118"/>
+        <location filename="../show.qml" line="1119"/>
         <source>Desktop effects that wow.</source>
         <translation>Lenyűgöző asztali effektek.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1119"/>
+        <location filename="../show.qml" line="1120"/>
         <source>A 3D cube, wobbly windows and blur, all built in.</source>
         <translation>3D kocka, imbolygó ablakok és elmosás, mind beépítve.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1125"/>
-        <location filename="../show.qml" line="1132"/>
-        <location filename="../show.qml" line="1139"/>
-        <location filename="../show.qml" line="1146"/>
-        <location filename="../show.qml" line="1153"/>
-        <location filename="../show.qml" line="1160"/>
-        <location filename="../show.qml" line="1167"/>
-        <location filename="../show.qml" line="1174"/>
-        <location filename="../show.qml" line="1181"/>
-        <location filename="../show.qml" line="1188"/>
+        <location filename="../show.qml" line="1126"/>
+        <location filename="../show.qml" line="1133"/>
+        <location filename="../show.qml" line="1140"/>
+        <location filename="../show.qml" line="1147"/>
+        <location filename="../show.qml" line="1154"/>
+        <location filename="../show.qml" line="1161"/>
+        <location filename="../show.qml" line="1168"/>
+        <location filename="../show.qml" line="1175"/>
+        <location filename="../show.qml" line="1182"/>
+        <location filename="../show.qml" line="1189"/>
         <source>Classic tiling, ten ways.</source>
         <translation>Klasszikus csempézés, tízféleképpen.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1048"/>
+        <location filename="../show.qml" line="1049"/>
         <source>Pure Cinnamon, on Arch.</source>
         <translation>Tiszta Cinnamon, Archon.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1049"/>
+        <location filename="../show.qml" line="1050"/>
         <source>Cinnamon with its own apps: Nemo, Xed, Xreader, Xviewer, Pix, Warpinator, Hypnotix and more.</source>
         <translation>Cinnamon a saját alkalmazásaival: Nemo, Xed, Xreader, Xviewer, Pix, Warpinator, Hypnotix és még sok más.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1062"/>
+        <location filename="../show.qml" line="1063"/>
         <source>MATE, classic or modern.</source>
         <translation>MATE, klasszikus vagy modern.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1063"/>
+        <location filename="../show.qml" line="1064"/>
         <source>Nine desktop layouts: one bar with a searchable menu and a dock, a bar at the side, or MATE&apos;s own two bars.</source>
         <translation>Kilenc asztali elrendezés: egy panel kereshető menüvel és dokkal, oldalsó panel vagy a MATE saját két panelje.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1055"/>
+        <location filename="../show.qml" line="1056"/>
         <source>GNOME, the way you like it.</source>
         <translation>GNOME, ahogy te szereted.</translation>
     </message>
@@ -615,142 +615,147 @@
         <translation>Összeillő rendszerindító menü és bejelentkezőképernyő.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="866"/>
+        <location filename="../show.qml" line="810"/>
+        <source>We catch bugs before they reach you, whenever we can.</source>
+        <translation>Igyekszünk elkapni a hibákat, mielőtt eljutnak hozzád.</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="867"/>
         <source>Everything on board. Explore it all.</source>
         <translation>Minden benne van. Fedezd fel mindet.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="869"/>
+        <location filename="../show.qml" line="870"/>
         <source>The best Linux apps, ready to try</source>
         <translation>A legjobb Linux-alkalmazások, kipróbálásra készen</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="870"/>
+        <location filename="../show.qml" line="871"/>
         <source>29 desktops to pick from in ATT</source>
         <translation>Az ATT-ben 29 asztali környezet közül választhatsz</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="881"/>
+        <location filename="../show.qml" line="882"/>
         <source>Leaner. One desktop, made yours.</source>
         <translation>Könnyedebb kiadás. Egy asztali környezet, a te ízlésedre szabva.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="886"/>
+        <location filename="../show.qml" line="887"/>
         <source>Untick the apps you don&apos;t need in the installer</source>
         <translation>A telepítőben vedd ki a pipát a fölösleges alkalmazások mellől</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="902"/>
+        <location filename="../show.qml" line="903"/>
         <source>Every donation to KiroTux helps keep Kiro free.</source>
         <translation>Minden KiroTux-adomány segít, hogy a Kiro ingyenes maradjon.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="933"/>
+        <location filename="../show.qml" line="934"/>
         <source>Xfce and Ohmychadwm, with 29 desktops to pick from in ATT</source>
         <translation>Xfce és Ohmychadwm, az ATT-ben 29 választható asztali környezettel</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="933"/>
+        <location filename="../show.qml" line="934"/>
         <source>The one you choose out of 22, on its own ISO</source>
         <translation>Amelyiket a 22 közül választod, saját ISO-n</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="934"/>
+        <location filename="../show.qml" line="935"/>
         <source>ISO size</source>
         <translation>ISO-méret</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="934"/>
+        <location filename="../show.qml" line="935"/>
         <source>4.8 to 5.4 GB on 17 editions, 6.6 to 7.4 GB on XFCE, MATE, Cinnamon, Plasma and GNOME</source>
         <translation>4,8–5,4 GB 17 kiadásnál, 6,6–7,4 GB XFCE, MATE, Cinnamon, Plasma és GNOME esetén</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="935"/>
+        <location filename="../show.qml" line="936"/>
         <source>Looks</source>
         <translation>Kinézetek</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="935"/>
+        <location filename="../show.qml" line="936"/>
         <source>18 one-click themes on Ohmychadwm, 65 Celestial themes in ATT</source>
         <translation>18 egykattintásos téma az Ohmychadwmen, 65 Celestial téma az ATT-ben</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="935"/>
+        <location filename="../show.qml" line="936"/>
         <source>One click each: 230 looks on 15 editions, 242 on Hyprland, Niri and Wayfire</source>
         <translation>Mindegyik egy kattintásra: 230 kinézet 15 kiadásban, 242 a Hyprland, a Niri és a Wayfire esetén</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="936"/>
+        <location filename="../show.qml" line="937"/>
         <source>Settings app</source>
         <translation>Beállítóalkalmazás</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="936"/>
+        <location filename="../show.qml" line="937"/>
         <source>A premium app made for your desktop, on every edition</source>
         <translation>Az asztali környezetedhez készült prémium alkalmazás, minden kiadásban</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="937"/>
+        <location filename="../show.qml" line="938"/>
         <source>Apps</source>
         <translation>Alkalmazások</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="937"/>
+        <location filename="../show.qml" line="938"/>
         <source>A showcase of the best Linux apps: what you see is what you get</source>
         <translation>A legjobb linuxos alkalmazások bemutatója: azt kapod, amit látsz</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="937"/>
+        <location filename="../show.qml" line="938"/>
         <source>Just the basics on 17 editions, and the installer removes even more: untick what you don&apos;t need</source>
         <translation>17 kiadásban csak az alapok, és a telepítő még többet eltávolít: vedd ki a pipát abból, amire nincs szükséged</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="938"/>
+        <location filename="../show.qml" line="939"/>
         <source>Installer</source>
         <translation>Telepítő</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="938"/>
+        <location filename="../show.qml" line="939"/>
         <source>Calamares, and it picks the boot loader for you</source>
         <translation>Calamares, amely kiválasztja helyetted a rendszerbetöltőt</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="938"/>
+        <location filename="../show.qml" line="939"/>
         <source>Its own Calamares: you pick GRUB, systemd-boot or Limine</source>
         <translation>Saját Calamares: te választasz a GRUB, a systemd-boot és a Limine közül</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="939"/>
+        <location filename="../show.qml" line="940"/>
         <source>Encryption</source>
         <translation>Titkosítás</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="939"/>
+        <location filename="../show.qml" line="940"/>
         <source>Turn it on first with the Calamares Tweak Tool</source>
         <translation>Előbb kapcsold be a Calamares Tweak Toollal</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="939"/>
+        <location filename="../show.qml" line="940"/>
         <source>Right there in the installer: tick the box</source>
         <translation>Ott van a telepítőben: csak pipáld ki</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="940"/>
+        <location filename="../show.qml" line="941"/>
         <source>Cost</source>
         <translation>Költség</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="940"/>
+        <location filename="../show.qml" line="941"/>
         <source>Free</source>
         <translation>Ingyenes</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="940"/>
+        <location filename="../show.qml" line="941"/>
         <source>A donation, from €10: the ISO, the premium tool, all updates and all new ISOs of that edition</source>
         <translation>Adomány, 10 €-tól: az ISO, a prémium eszköz, a kiadás minden frissítése és minden új ISO-ja</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1056"/>
+        <location filename="../show.qml" line="1057"/>
         <source>Six desktop layouts: a dock below or at the side, a taskbar with a start menu, or pure GNOME.</source>
         <translation>Hat asztalelrendezés: dokk alul vagy oldalt, tálca Start menüvel, vagy a letisztult GNOME.</translation>
     </message>
@@ -877,57 +882,57 @@
         <translation>Fork és meglepetések nélkül: csak Arch, barátságosabban.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="826"/>
+        <location filename="../show.qml" line="827"/>
         <source>Learn &amp; grow</source>
         <translation>Tanulj és fejlődj</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="827"/>
+        <location filename="../show.qml" line="828"/>
         <source>Use Kiro today, master Linux for life.</source>
         <translation>Használd ma a Kirót, és tanulj meg Linuxot egy életre.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="832"/>
+        <location filename="../show.qml" line="833"/>
         <source>Real Arch underneath — what you learn here, you keep.</source>
         <translation>Valódi Arch alatta: amit itt megtanulsz, megmarad.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="833"/>
+        <location filename="../show.qml" line="834"/>
         <source>Hundreds of video tutorials to level up at your own pace.</source>
         <translation>Videós oktatóanyagok százai, hogy a saját tempódban fejlődj.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="834"/>
+        <location filename="../show.qml" line="835"/>
         <source>From your first install to building your own ISO.</source>
         <translation>Az első telepítéstől a saját ISO-d elkészítéséig.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1262"/>
+        <location filename="../show.qml" line="1263"/>
         <source>Curious about NixOS?</source>
         <translation>Érdekel a NixOS?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1263"/>
+        <location filename="../show.qml" line="1264"/>
         <source>The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.</source>
         <translation>A Kiro megjelenése NixOS-on, a rendszer korábbi verzióival az indítómenüben. Kísérlet az Arch-alapú Kiro mellett.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1253"/>
+        <location filename="../show.qml" line="1254"/>
         <source>Paintings for your desktop.</source>
         <translation>Művészi háttérképek az asztalodra.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1254"/>
+        <location filename="../show.qml" line="1255"/>
         <source>Find the wallpaper packs on Ko-fi.</source>
         <translation>Keresd a háttérkép-csomagokat a Ko-fi oldalán.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1288"/>
+        <location filename="../show.qml" line="1289"/>
         <source>Like what you see?</source>
         <translation>Tetszik, amit látsz?</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1290"/>
+        <location filename="../show.qml" line="1291"/>
         <source>KiroTux ISOs, Premium apps and wallpaper packs. Your donation keeps Kiro going.</source>
         <translation>KiroTux ISO-k, Premium alkalmazások és háttérkép-csomagok. Adományoddal tovább működhet a Kiro.</translation>
     </message>
@@ -987,27 +992,27 @@
         <translation>Btrfs-t használsz? Az ATT → Btrfs beállítja a Snappert a Btrfs Assistanttal.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="839"/>
+        <location filename="../show.qml" line="840"/>
         <source>Learn as you go</source>
         <translation>Tanulj menet közben</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="840"/>
+        <location filename="../show.qml" line="841"/>
         <source>Stuck? There&apos;s already a video for that.</source>
         <translation>Elakadtál? Erre már van videó.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="845"/>
+        <location filename="../show.qml" line="846"/>
         <source>Step-by-step video tutorials for nearly every task.</source>
         <translation>Lépésről lépésre videós oktatóanyagok szinte minden feladathoz.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="846"/>
+        <location filename="../show.qml" line="847"/>
         <source>Install, customize, troubleshoot — all on screen.</source>
         <translation>Telepítés, testreszabás, hibaelhárítás: minden a képernyőn.</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="847"/>
+        <location filename="../show.qml" line="848"/>
         <source>The manual is a playlist.</source>
         <translation>A kézikönyv egy lejátszási lista.</translation>
     </message>

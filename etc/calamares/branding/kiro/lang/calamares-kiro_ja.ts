@@ -24,22 +24,22 @@
 <context>
     <name>show</name>
     <message>
-        <location filename="../show.qml" line="814"/>
+        <location filename="../show.qml" line="815"/>
         <source>Open &amp; teachable</source>
         <translation>オープンで学べる</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="815"/>
+        <location filename="../show.qml" line="816"/>
         <source>Arch Linux, with a teacher in the box</source>
         <translation>Arch Linux に、先生がついてくる</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="820"/>
+        <location filename="../show.qml" line="821"/>
         <source>The distro you can watch being made — every step, on YouTube.</source>
         <translation>作られる過程を見られるディストリビューション。すべての手順を YouTube で。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="821"/>
+        <location filename="../show.qml" line="822"/>
         <source>Kiro: free and open, always. KiroTux: made possible by donations. No telemetry, no agenda.</source>
         <translation>Kiro は常に無料でオープン。KiroTux は寄付で成り立っています。テレメトリーも、特定の主義主張の押し付けもありません。</translation>
     </message>
@@ -59,7 +59,7 @@
         <translation>29 のデスクトップをいつでも切り替え。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="979"/>
+        <location filename="../show.qml" line="980"/>
         <source>22 desktops. Which one is next?</source>
         <translation>デスクトップ環境は22種類。次はどれを試しますか？</translation>
     </message>
@@ -125,29 +125,29 @@
         <translation>ログイン画面でOhmychadwmを選べば、ウィンドウが自動で整列します。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="856"/>
+        <location filename="../show.qml" line="857"/>
         <source>Kiro or KiroTux?</source>
         <translation>KiroとKiroTux、どちらにしますか？</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="864"/>
-        <location filename="../show.qml" line="1322"/>
+        <location filename="../show.qml" line="865"/>
+        <location filename="../show.qml" line="1323"/>
         <source>Free, always.</source>
         <translation>ずっと無料です。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="871"/>
+        <location filename="../show.qml" line="872"/>
         <source>Our own tweak tools</source>
         <translation>独自のシステム調整ツール</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="878"/>
-        <location filename="../show.qml" line="1323"/>
+        <location filename="../show.qml" line="879"/>
+        <location filename="../show.qml" line="1324"/>
         <source>With a donation.</source>
         <translation>ご寄付で入手できます。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="885"/>
+        <location filename="../show.qml" line="886"/>
         <source>22 desktops, each its own ISO</source>
         <translation>22種類のデスクトップ環境。それぞれに専用のISO</translation>
     </message>
@@ -172,48 +172,48 @@
         <translation>アプリはシステムに導入済み。メニューからすぐ使えます。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1243"/>
+        <location filename="../show.qml" line="1244"/>
         <source>You play. The app does the rest.</source>
         <translation>プレイに集中。あとはアプリにおまかせ。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1244"/>
+        <location filename="../show.qml" line="1245"/>
         <source>Live monitor, game modes, clips of your best moments and safe save games.</source>
         <translation>リアルタイムモニター、ゲームモード、ベストシーンのクリップ、セーブデータの安全な保護。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="883"/>
-        <location filename="../show.qml" line="1041"/>
-        <location filename="../show.qml" line="1069"/>
-        <location filename="../show.qml" line="1126"/>
-        <location filename="../show.qml" line="1133"/>
-        <location filename="../show.qml" line="1140"/>
-        <location filename="../show.qml" line="1147"/>
-        <location filename="../show.qml" line="1154"/>
-        <location filename="../show.qml" line="1161"/>
-        <location filename="../show.qml" line="1168"/>
-        <location filename="../show.qml" line="1175"/>
-        <location filename="../show.qml" line="1182"/>
-        <location filename="../show.qml" line="1189"/>
-        <location filename="../show.qml" line="1222"/>
+        <location filename="../show.qml" line="884"/>
+        <location filename="../show.qml" line="1042"/>
+        <location filename="../show.qml" line="1070"/>
+        <location filename="../show.qml" line="1127"/>
+        <location filename="../show.qml" line="1134"/>
+        <location filename="../show.qml" line="1141"/>
+        <location filename="../show.qml" line="1148"/>
+        <location filename="../show.qml" line="1155"/>
+        <location filename="../show.qml" line="1162"/>
+        <location filename="../show.qml" line="1169"/>
+        <location filename="../show.qml" line="1176"/>
+        <location filename="../show.qml" line="1183"/>
+        <location filename="../show.qml" line="1190"/>
+        <location filename="../show.qml" line="1223"/>
         <source>230 themes, one click each.</source>
         <translation>230 のテーマを、それぞれワンクリックで。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1070"/>
-        <location filename="../show.qml" line="1226"/>
+        <location filename="../show.qml" line="1071"/>
+        <location filename="../show.qml" line="1227"/>
         <source>Theme, panel, dock, terminal colours and login screen change together.</source>
         <translation>テーマ、パネル、ドック、ターミナルの配色、ログイン画面がまとめて変わります。</translation>
     </message>
     <message>
         <location filename="../show.qml" line="522"/>
         <location filename="../show.qml" line="574"/>
-        <location filename="../show.qml" line="933"/>
+        <location filename="../show.qml" line="934"/>
         <source>Desktop</source>
         <translation>デスクトップ</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="884"/>
+        <location filename="../show.qml" line="885"/>
         <source>Quick access to the most used settings</source>
         <translation>よく使う設定にすばやくアクセス</translation>
     </message>
@@ -288,89 +288,89 @@
         <translation>ログアウト、ロック、再起動、サスペンド、シャットダウンを、すっきりした画面ひとつで。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1032"/>
+        <location filename="../show.qml" line="1033"/>
         <source>Click a desktop to see it full size.</source>
         <translation>デスクトップをクリックすると、全体を表示できます。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1042"/>
+        <location filename="../show.qml" line="1043"/>
         <source>The full XFCE desktop, with its own KiroTux Premium settings app.</source>
         <translation>XFCE デスクトップのすべてに、専用の KiroTux Premium 設定アプリ。</translation>
-    </message>
-    <message>
-        <location filename="../show.qml" line="1076"/>
-        <location filename="../show.qml" line="1083"/>
-        <location filename="../show.qml" line="1090"/>
-        <location filename="../show.qml" line="1097"/>
-        <source>Tiling with style.</source>
-        <translation>スタイリッシュなタイリング。</translation>
     </message>
     <message>
         <location filename="../show.qml" line="1077"/>
         <location filename="../show.qml" line="1084"/>
         <location filename="../show.qml" line="1091"/>
         <location filename="../show.qml" line="1098"/>
+        <source>Tiling with style.</source>
+        <translation>スタイリッシュなタイリング。</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="1078"/>
+        <location filename="../show.qml" line="1085"/>
+        <location filename="../show.qml" line="1092"/>
+        <location filename="../show.qml" line="1099"/>
         <source>Rounded corners, blur and smooth animations, ready from the first login.</source>
         <translation>角丸、ぼかし、なめらかなアニメーションを、最初のログインから。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1104"/>
-        <location filename="../show.qml" line="1111"/>
+        <location filename="../show.qml" line="1105"/>
+        <location filename="../show.qml" line="1112"/>
         <source>Scroll through your windows.</source>
         <translation>ウィンドウをスクロールで切り替え。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1105"/>
-        <location filename="../show.qml" line="1112"/>
+        <location filename="../show.qml" line="1106"/>
+        <location filename="../show.qml" line="1113"/>
         <source>Windows open side by side on an endless strip; a new one never squeezes the others.</source>
         <translation>ウィンドウは果てしなく続く帯の上に横並びで開き、新しいウィンドウがほかを押しつぶすことはありません。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1118"/>
+        <location filename="../show.qml" line="1119"/>
         <source>Desktop effects that wow.</source>
         <translation>目を引くデスクトップエフェクト。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1119"/>
+        <location filename="../show.qml" line="1120"/>
         <source>A 3D cube, wobbly windows and blur, all built in.</source>
         <translation>3D キューブ、ぷるぷる揺れるウィンドウ、ぼかし。すべて標準搭載。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1125"/>
-        <location filename="../show.qml" line="1132"/>
-        <location filename="../show.qml" line="1139"/>
-        <location filename="../show.qml" line="1146"/>
-        <location filename="../show.qml" line="1153"/>
-        <location filename="../show.qml" line="1160"/>
-        <location filename="../show.qml" line="1167"/>
-        <location filename="../show.qml" line="1174"/>
-        <location filename="../show.qml" line="1181"/>
-        <location filename="../show.qml" line="1188"/>
+        <location filename="../show.qml" line="1126"/>
+        <location filename="../show.qml" line="1133"/>
+        <location filename="../show.qml" line="1140"/>
+        <location filename="../show.qml" line="1147"/>
+        <location filename="../show.qml" line="1154"/>
+        <location filename="../show.qml" line="1161"/>
+        <location filename="../show.qml" line="1168"/>
+        <location filename="../show.qml" line="1175"/>
+        <location filename="../show.qml" line="1182"/>
+        <location filename="../show.qml" line="1189"/>
         <source>Classic tiling, ten ways.</source>
         <translation>クラシックなタイリングを 10 通りで。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1048"/>
+        <location filename="../show.qml" line="1049"/>
         <source>Pure Cinnamon, on Arch.</source>
         <translation>純粋な Cinnamon を Arch で。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1049"/>
+        <location filename="../show.qml" line="1050"/>
         <source>Cinnamon with its own apps: Nemo, Xed, Xreader, Xviewer, Pix, Warpinator, Hypnotix and more.</source>
         <translation>Cinnamon 純正アプリ付き：Nemo, Xed, Xreader, Xviewer, Pix, Warpinator, Hypnotix など。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1062"/>
+        <location filename="../show.qml" line="1063"/>
         <source>MATE, classic or modern.</source>
         <translation>MATE、クラシックにもモダンにも。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1063"/>
+        <location filename="../show.qml" line="1064"/>
         <source>Nine desktop layouts: one bar with a searchable menu and a dock, a bar at the side, or MATE&apos;s own two bars.</source>
         <translation>デスクトップレイアウトは9種類。検索できるメニュー付きのパネルとドック、サイドパネル、またはMATE独自の2つのパネルから選べます。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1055"/>
+        <location filename="../show.qml" line="1056"/>
         <source>GNOME, the way you like it.</source>
         <translation>お好みの GNOME を。</translation>
     </message>
@@ -615,142 +615,147 @@
         <translation>ブートメニューとログイン画面も、統一感のあるデザインに。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="866"/>
+        <location filename="../show.qml" line="810"/>
+        <source>We catch bugs before they reach you, whenever we can.</source>
+        <translation>できる限り、バグが皆さんのもとに届く前に見つけます。</translation>
+    </message>
+    <message>
+        <location filename="../show.qml" line="867"/>
         <source>Everything on board. Explore it all.</source>
         <translation>必要なものはすべて揃っています。あれこれ試してみましょう。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="869"/>
+        <location filename="../show.qml" line="870"/>
         <source>The best Linux apps, ready to try</source>
         <translation>Linuxの人気アプリを、すぐにお試しいただけます</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="870"/>
+        <location filename="../show.qml" line="871"/>
         <source>29 desktops to pick from in ATT</source>
         <translation>ATTで選べる29種類のデスクトップ環境</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="881"/>
+        <location filename="../show.qml" line="882"/>
         <source>Leaner. One desktop, made yours.</source>
         <translation>軽やかに。デスクトップ環境はひとつ、お好みに合わせて設定できます。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="886"/>
+        <location filename="../show.qml" line="887"/>
         <source>Untick the apps you don&apos;t need in the installer</source>
         <translation>インストーラーで、不要なアプリのチェックを外せます</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="902"/>
+        <location filename="../show.qml" line="903"/>
         <source>Every donation to KiroTux helps keep Kiro free.</source>
         <translation>KiroTux への寄付はすべて、Kiro を無料で提供し続ける支えになります。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="933"/>
+        <location filename="../show.qml" line="934"/>
         <source>Xfce and Ohmychadwm, with 29 desktops to pick from in ATT</source>
         <translation>Xfce と Ohmychadwm。ATT では 29 のデスクトップから選べます</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="933"/>
+        <location filename="../show.qml" line="934"/>
         <source>The one you choose out of 22, on its own ISO</source>
         <translation>22 の中から選んだデスクトップを、専用の ISO で</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="934"/>
+        <location filename="../show.qml" line="935"/>
         <source>ISO size</source>
         <translation>ISO のサイズ</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="934"/>
+        <location filename="../show.qml" line="935"/>
         <source>4.8 to 5.4 GB on 17 editions, 6.6 to 7.4 GB on XFCE, MATE, Cinnamon, Plasma and GNOME</source>
         <translation>17エディションでは4.8～5.4 GB、XFCE、MATE、Cinnamon、Plasma、GNOMEでは6.6～7.4 GB</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="935"/>
+        <location filename="../show.qml" line="936"/>
         <source>Looks</source>
         <translation>見た目</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="935"/>
+        <location filename="../show.qml" line="936"/>
         <source>18 one-click themes on Ohmychadwm, 65 Celestial themes in ATT</source>
         <translation>Ohmychadwm にワンクリックのテーマ 18 種、ATT に Celestial テーマ 65 種</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="935"/>
+        <location filename="../show.qml" line="936"/>
         <source>One click each: 230 looks on 15 editions, 242 on Hyprland, Niri and Wayfire</source>
         <translation>それぞれワンクリックで：15 のエディションで 230 の見た目、Hyprland、Niri、Wayfire では 242</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="936"/>
+        <location filename="../show.qml" line="937"/>
         <source>Settings app</source>
         <translation>設定アプリ</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="936"/>
+        <location filename="../show.qml" line="937"/>
         <source>A premium app made for your desktop, on every edition</source>
         <translation>すべてのエディションに、そのデスクトップ専用のプレミアムアプリ</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="937"/>
+        <location filename="../show.qml" line="938"/>
         <source>Apps</source>
         <translation>アプリ</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="937"/>
+        <location filename="../show.qml" line="938"/>
         <source>A showcase of the best Linux apps: what you see is what you get</source>
         <translation>優れた Linux アプリのショーケース。見たままの環境がそのまま手に入ります</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="937"/>
+        <location filename="../show.qml" line="938"/>
         <source>Just the basics on 17 editions, and the installer removes even more: untick what you don&apos;t need</source>
         <translation>17 のエディションは基本的なアプリだけ。インストーラーでさらに減らせます。不要なもののチェックを外すだけです</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="938"/>
+        <location filename="../show.qml" line="939"/>
         <source>Installer</source>
         <translation>インストーラー</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="938"/>
+        <location filename="../show.qml" line="939"/>
         <source>Calamares, and it picks the boot loader for you</source>
         <translation>Calamares がブートローダーを自動で選びます</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="938"/>
+        <location filename="../show.qml" line="939"/>
         <source>Its own Calamares: you pick GRUB, systemd-boot or Limine</source>
         <translation>専用の Calamares で、GRUB、systemd-boot、Limine から選べます</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="939"/>
+        <location filename="../show.qml" line="940"/>
         <source>Encryption</source>
         <translation>暗号化</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="939"/>
+        <location filename="../show.qml" line="940"/>
         <source>Turn it on first with the Calamares Tweak Tool</source>
         <translation>先に Calamares Tweak Tool で有効にします</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="939"/>
+        <location filename="../show.qml" line="940"/>
         <source>Right there in the installer: tick the box</source>
         <translation>インストーラーの中でチェックを入れるだけ</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="940"/>
+        <location filename="../show.qml" line="941"/>
         <source>Cost</source>
         <translation>費用</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="940"/>
+        <location filename="../show.qml" line="941"/>
         <source>Free</source>
         <translation>無料</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="940"/>
+        <location filename="../show.qml" line="941"/>
         <source>A donation, from €10: the ISO, the premium tool, all updates and all new ISOs of that edition</source>
         <translation>10 ユーロからの寄付：ISO、プレミアムツール、そのエディションのすべてのアップデートと新しい ISO</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1056"/>
+        <location filename="../show.qml" line="1057"/>
         <source>Six desktop layouts: a dock below or at the side, a taskbar with a start menu, or pure GNOME.</source>
         <translation>デスクトップのレイアウトは6種類。下または横にドックを配置したスタイル、スタートメニュー付きのタスクバー、またはシンプルな GNOME から選べます。</translation>
     </message>
@@ -877,57 +882,57 @@
         <translation>フォークなし、驚きなし。使いやすくなった Arch そのものです。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="826"/>
+        <location filename="../show.qml" line="827"/>
         <source>Learn &amp; grow</source>
         <translation>学んで成長</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="827"/>
+        <location filename="../show.qml" line="828"/>
         <source>Use Kiro today, master Linux for life.</source>
         <translation>今日から Kiro、一生使える Linux のスキルを。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="832"/>
+        <location filename="../show.qml" line="833"/>
         <source>Real Arch underneath — what you learn here, you keep.</source>
         <translation>中身は本物の Arch。ここで学んだことは、これからも役立ちます。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="833"/>
+        <location filename="../show.qml" line="834"/>
         <source>Hundreds of video tutorials to level up at your own pace.</source>
         <translation>数百本のビデオチュートリアルで、自分のペースでレベルアップ。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="834"/>
+        <location filename="../show.qml" line="835"/>
         <source>From your first install to building your own ISO.</source>
         <translation>最初のインストールから、自分の ISO 作りまで。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1262"/>
+        <location filename="../show.qml" line="1263"/>
         <source>Curious about NixOS?</source>
         <translation>NixOSに興味がありますか？</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1263"/>
+        <location filename="../show.qml" line="1264"/>
         <source>The Kiro look on NixOS, with earlier versions of your system in the boot menu. An experiment next to Kiro on Arch.</source>
         <translation>Kiroの見た目をNixOSで。起動メニューからシステムの以前のバージョンを選べます。Arch上のKiroに並ぶ、実験的な取り組みです。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1253"/>
+        <location filename="../show.qml" line="1254"/>
         <source>Paintings for your desktop.</source>
         <translation>デスクトップを彩る壁紙。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1254"/>
+        <location filename="../show.qml" line="1255"/>
         <source>Find the wallpaper packs on Ko-fi.</source>
         <translation>Ko-fiで壁紙パックをチェック。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1288"/>
+        <location filename="../show.qml" line="1289"/>
         <source>Like what you see?</source>
         <translation>気に入りましたか？</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="1290"/>
+        <location filename="../show.qml" line="1291"/>
         <source>KiroTux ISOs, Premium apps and wallpaper packs. Your donation keeps Kiro going.</source>
         <translation>KiroTuxのISO、Premiumアプリ、壁紙パック。寄付でKiroを応援できます。</translation>
     </message>
@@ -987,27 +992,27 @@
         <translation>btrfs をお使いですか？ ATT → Btrfs で Snapper と Btrfs Assistant をセットアップできます。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="839"/>
+        <location filename="../show.qml" line="840"/>
         <source>Learn as you go</source>
         <translation>使いながら学ぶ</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="840"/>
+        <location filename="../show.qml" line="841"/>
         <source>Stuck? There&apos;s already a video for that.</source>
         <translation>困ったら？そのための動画がもうあります。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="845"/>
+        <location filename="../show.qml" line="846"/>
         <source>Step-by-step video tutorials for nearly every task.</source>
         <translation>ほぼすべての作業にステップバイステップの動画チュートリアル。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="846"/>
+        <location filename="../show.qml" line="847"/>
         <source>Install, customize, troubleshoot — all on screen.</source>
         <translation>インストール、カスタマイズ、トラブルシューティングまで、すべて画面で解説。</translation>
     </message>
     <message>
-        <location filename="../show.qml" line="847"/>
+        <location filename="../show.qml" line="848"/>
         <source>The manual is a playlist.</source>
         <translation>マニュアルは、プレイリスト。</translation>
     </message>
