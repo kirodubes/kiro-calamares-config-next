@@ -4,6 +4,13 @@
 
 ---
 
+## 2026.12.28
+
+### What Changed
+- **Windows is in the boot menu straight after the installation.** New step in `kiro_final`: it runs `kiro-windows-menu --auto` in the new system, so a Windows with its own EFI partition gets
+  its line in systemd-boot (and Limine) before the first start. Skipped when the ISO's kiro-system-files is older than 26.12-37; never stops an installation (60 s limit, no keyboard input).
+  Tested from the live system on an installed Kiro with a pretend Windows; a full installation follows with the next ISO. File: `usr/lib/calamares/modules/kiro_final/main.py`.
+
 ## 2026.12.26
 
 ### What Changed

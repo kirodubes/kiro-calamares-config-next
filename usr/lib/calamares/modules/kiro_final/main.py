@@ -437,6 +437,17 @@ def disable_hibernation_if_unchosen(target_root):
     return "SUCCESS"
 
 
+def add_windows_to_boot_menu(target_root):
+    """Give a Windows on this computer its line in the boot menu (kiro-windows-menu, kiro-system-files 26.12-37)."""
+    if not os.path.exists(os.path.join(target_root, "usr/local/bin/kiro-windows-menu")):
+        return "SKIPPED (kiro-windows-menu not installed)"
+    # stdin closed and a time limit: nothing here may ever hold up an installation that is nearly done.
+    done = subprocess.run(["chroot", target_root, "/usr/local/bin/kiro-windows-menu", "--auto"],
+                          stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+    libcalamares.utils.debug(f"kiro-windows-menu --auto: exit {done.returncode} {done.stdout.strip()}")
+    return "SUCCESS" if done.returncode == 0 else "FAILED"
+
+
 def run():
     """Execute final system configuration and cleanup."""
     libcalamares.utils.debug("##############################################")
@@ -600,6 +611,17 @@ def run():
     except Exception as e:
         libcalamares.utils.warning(f"Failed to configure audio services: {e}")
         results["Configure Bluetooth and PulseAudio"] = "FAILED"
+
+    # ========================
+    # Windows in the Boot Menu
+    # ========================
+
+    libcalamares.utils.debug("Looking for Windows for the boot menu")
+    try:
+        results["Windows in the boot menu"] = add_windows_to_boot_menu(target_root)
+    except Exception as e:
+        libcalamares.utils.warning(f"Failed to add Windows to the boot menu: {e}")
+        results["Windows in the boot menu"] = "FAILED"
 
     # ========================
     # Power Profile Pinning
