@@ -580,6 +580,9 @@ def install_systemd_boot(efi_directory):
     bootctl_command = ["bootctl",
                        "--path={!s}".format(install_efi_directory),
                        "install"]
+    # bootctl makes two entries, the second is a fallback
+    for label in ("Linux Boot Manager", "Fallback Linux Boot Manager"):
+        clean_dead_firmware_entries(install_efi_directory, label, "\\EFI\\systemd\\systemd-boot")
     bootctl_result = subprocess.run(bootctl_command, check=False, capture_output=True, text=True)
 
     if bootctl_result.stdout:
@@ -607,6 +610,81 @@ def install_systemd_boot(efi_directory):
                                  kernel_version)
 
     create_loader(loader_path, installation_root_path)
+
+
+# ── Firmware boot entries of GRUB and systemd-boot (the same block in kiro- and kirotux-calamares-config) ──────────
+FIRMWARE_ENTRY = re.compile(r"^Boot(?P<num>[0-9A-Fa-f]{4})\*?\s+(?P<label>[^\t]*)\t(?P<path>.*)$")
+FIRMWARE_GPT_PART = re.compile(r"HD\((?P<num>\d+),GPT,(?P<partuuid>[0-9A-Fa-f-]{36}),(?P<start>0x[0-9A-Fa-f]+),"
+                               r"(?P<size>0x[0-9A-Fa-f]+)\)")
+
+
+def firmware_entries(efibootmgr_output, loader):
+    """Return (number, label, PARTUUID, (partition number, start, size)) of every entry that starts loader."""
+    found = []
+    for line in efibootmgr_output.splitlines():
+        entry = FIRMWARE_ENTRY.match(line)
+        part = entry and FIRMWARE_GPT_PART.search(entry["path"])
+        if part and loader.lower() in entry["path"].lower().replace("/", "\\"):
+            found.append((entry["num"].upper(), entry["label"].strip(), part["partuuid"].lower(),
+                          (int(part["num"]), int(part["start"], 16), int(part["size"], 16))))
+    return found
+
+
+def dead_firmware_entries(efibootmgr_output, label, loader, present_partuuids, geometry):
+    """Return the numbers of our own entries from before a reinstall.
+
+    Only with our label and loader, on a partition no disk has any more, at the very place and size of our ESP. The entry
+    of an unplugged disk, of Windows or of another system never matches all of that.
+    """
+    present = {p.lower() for p in present_partuuids if p}
+    return [num for num, name, partuuid, place in firmware_entries(efibootmgr_output, loader)
+            if name == label and partuuid not in present and place == tuple(geometry)]
+
+
+def _esp_partition(esp):
+    """Return (disk, PARTUUID, (partition number, start, size in sectors of the disk)) of the mounted ESP."""
+    source = subprocess.run(["findmnt", "-n", "-o", "SOURCE", esp], capture_output=True, text=True, check=True).stdout.strip()
+    values = subprocess.run(["lsblk", "-n", "-r", "-b", "-o", "PKNAME,PARTUUID,PARTN,START,SIZE,LOG-SEC", source],
+                            capture_output=True, text=True, check=True).stdout.split()
+    disk, partuuid, number, start, size, sector = values
+    # START counts sectors of 512 bytes, the firmware counts the disk's own sectors
+    return f"/dev/{disk}", partuuid.lower(), (int(number), int(start) * 512 // int(sector), int(size) // int(sector))
+
+
+def _firmware_listing():
+    boot_mgr = libcalamares.job.configuration.get("efiBootMgr", "efibootmgr")
+    return boot_mgr, subprocess.run([boot_mgr], capture_output=True, text=True, check=True).stdout
+
+
+def clean_dead_firmware_entries(esp, label, loader):
+    """Remove our own entries of an erased installation before a boot loader is installed. Never fails the install.
+
+    GRUB finds such an entry, says "already registered with EFI" and makes none for the new system (picard, 2026-12-25).
+    """
+    try:
+        _disk, _partuuid, geometry = _esp_partition(esp)
+        present = subprocess.run(["lsblk", "-r", "-n", "-o", "PARTUUID"],
+                                 capture_output=True, text=True, check=True).stdout.split()
+        boot_mgr, listing = _firmware_listing()
+        for num in dead_firmware_entries(listing, label, loader, present, geometry):
+            subprocess.run([boot_mgr, "-b", num, "-B"], capture_output=True, text=True, check=True)
+            libcalamares.utils.debug(f"Removed the dead firmware boot entry Boot{num} ({label})")
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        libcalamares.utils.warning(f"Old firmware boot entries were not cleaned: {e}")
+
+
+def ensure_firmware_entry(esp, label, loader):
+    """Make a firmware boot entry for loader on our ESP when the boot loader left none. Never fails the install."""
+    try:
+        disk, partuuid, geometry = _esp_partition(esp)
+        boot_mgr, listing = _firmware_listing()
+        if any(entry[2] == partuuid for entry in firmware_entries(listing, loader)):
+            return
+        subprocess.run([boot_mgr, "-c", "-d", disk, "-p", str(geometry[0]), "-L", label, "-l", loader],
+                       capture_output=True, text=True, check=True)
+        libcalamares.utils.debug(f"Made the missing firmware boot entry for {label}")
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        libcalamares.utils.warning(f"The firmware boot entry could not be checked: {e}")
 
 
 def get_grub_efi_parameters():
@@ -867,7 +945,12 @@ def install_grub(efi_directory, fw_type, install_hybrid_grub):
 
         efi_target, efi_grub_file, efi_boot_file = get_grub_efi_parameters()
 
+        # hybrid installs may go to a removable disk: its entry would point other computers' firmware at nothing
+        grub_loader = f"\\EFI\\{efi_bootloader_id}\\{efi_grub_file}"
+        clean_dead_firmware_entries(install_efi_directory, efi_bootloader_id, grub_loader)
         run_grub_install("efi", partitions, efi_directory, install_hybrid_grub)
+        if not install_hybrid_grub:
+            ensure_firmware_entry(install_efi_directory, efi_bootloader_id, grub_loader)
 
         # VFAT is weird, see issue CAL-385
         install_efi_directory_firmware = (vfat_correct_case(

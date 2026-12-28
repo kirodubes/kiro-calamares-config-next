@@ -7,9 +7,23 @@
 ## 2026.12.28
 
 ### What Changed
+- **After a reinstall the computer has a boot entry of its own again.** The entry of the erased installation stayed in the firmware, so GRUB said "already
+  registered" and made none for the new one; the computer then started through its fallback "UEFI OS". systemd-boot left its two old entries behind.
 - **Windows is in the boot menu straight after the installation.** New step in `kiro_final`: it runs `kiro-windows-menu --auto` in the new system, so a Windows with its own EFI partition gets
   its line in systemd-boot (and Limine) before the first start. Skipped when the ISO's kiro-system-files is older than 26.12-37; never stops an installation (60 s limit, no keyboard input).
   Tested from the live system on an installed Kiro with a pretend Windows; a full installation follows with the next ISO. File: `usr/lib/calamares/modules/kiro_final/main.py`.
+
+### Technical Details
+
+- `clean_dead_firmware_entries()` before `grub-install` and `bootctl install`: an entry goes only with our label and loader, on a partition no disk has any
+  more, at the very number, start and size of our boot partition. Entries of Windows, other systems and unplugged disks stay.
+- `ensure_firmware_entry()` after `grub-install`: makes the entry when GRUB made none (not on hybrid installs).
+- Tested on real UEFI firmware in a VM: erase + reinstall with both boot loaders, another partition layout, and a kept boot partition. No full install yet.
+
+### Files Modified
+
+- `usr/lib/calamares/modules/kiro_bootloader/main.py`, `tests/test-firmware-entries.py`
+
 
 ## 2026.12.26
 
