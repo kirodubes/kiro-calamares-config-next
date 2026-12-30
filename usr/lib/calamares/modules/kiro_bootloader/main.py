@@ -610,6 +610,35 @@ def install_systemd_boot(efi_directory):
                                  kernel_version)
 
     create_loader(loader_path, installation_root_path)
+    forget_windows_default()
+
+
+SYSTEMD_BOOT_DEFAULT = "/sys/firmware/efi/efivars/LoaderEntryDefault-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"
+
+
+def is_windows_default(data):
+    """Tell whether the raw efivarfs content (4 bytes of attributes, then UTF-16) names a Windows entry."""
+    return data[4:].decode("utf-16-le", "ignore").rstrip("\0") in ("windows.conf", "auto-windows")
+
+
+def forget_windows_default():
+    """Let the new system start first when Windows was the default before. Never fails the install.
+
+    systemd-boot keeps that choice in the computer, not on the disk, so it outlives a reinstall (picard, 2026-12-30).
+    A Linux entry somebody chose stays, as in kiro-windows-menu --linux-first.
+    """
+    try:
+        with open(SYSTEMD_BOOT_DEFAULT, "rb") as f:
+            if not is_windows_default(f.read()):
+                return
+        # efivarfs protects this variable with the immutable flag; bootctl refuses when the live system started with GRUB
+        subprocess.run(["chattr", "-i", SYSTEMD_BOOT_DEFAULT], capture_output=True, text=True, check=True)
+        os.remove(SYSTEMD_BOOT_DEFAULT)
+        libcalamares.utils.debug("Removed Windows as the stored default of systemd-boot")
+    except FileNotFoundError:
+        return
+    except (OSError, subprocess.SubprocessError) as e:
+        libcalamares.utils.warning(f"The stored default of systemd-boot could not be cleared: {e}")
 
 
 # ── Firmware boot entries of GRUB and systemd-boot (the same block in kiro- and kirotux-calamares-config) ──────────

@@ -6,6 +6,14 @@
 
 ## 2026.12.30
 
+### Windows no longer starts first after a new installation (systemd-boot)
+
+- **What Changed:** whoever once let Windows start by itself and then installed Kiro again, still got Windows first. The installer now forgets that choice. A Linux entry somebody chose stays.
+- **Technical Details:** systemd-boot keeps the choice in the computer (EFI variable `LoaderEntryDefault`), so it outlives the disk. `forget_windows_default()` in `kiro_bootloader` removes it when it names Windows (`windows.conf`, `auto-windows`), after
+  `chattr -i`; it never fails the installation. Tested on the EFI variables of a VM: both Windows values go, a Linux value stays.
+  Complete test in two UEFI VMs (install, Windows first, erase, install again): with the change the choice is gone, without it it is still there.
+- **Files Modified:** `usr/lib/calamares/modules/kiro_bootloader/main.py`
+
 ### What Changed
 - **F2FS is back in the list of file systems**, after ext4 (default), btrfs and xfs. It left on 2026-10-11 because "Swap to file" could hold up the first start for 90 seconds; calamares-next now
   pins that file (patch 0022). **Needs calamares-next with patch 0022**: build and publish both together.
