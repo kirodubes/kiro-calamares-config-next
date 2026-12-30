@@ -4,6 +4,21 @@
 
 ---
 
+## 2026.12.30
+
+### What Changed
+- **F2FS is back in the list of file systems**, after ext4 (default), btrfs and xfs. It left on 2026-10-11 because "Swap to file" could hold up the first start for 90 seconds; calamares-next now
+  pins that file (patch 0022). **Needs calamares-next with patch 0022**: build and publish both together.
+- **Hibernation with a swap file works on F2FS on BIOS computers too:** `kiro_bootloader` notes `resume=` and `resume_offset=` for f2fs as well.
+
+### Technical Details
+- `partition.conf`: f2fs in `availableFileSystemTypes` and allowed for `/` in `directoryFilesystemRestrictions`.
+- The offset stays right only because the file is pinned; the kernel moves an unpinned one.
+- Tested in QEMU, complete installations: UEFI, BIOS, UEFI encrypted, and F2FS picked by hand in the window. Same session after hibernate each time.
+
+### Files Modified
+- `etc/calamares/modules/partition.conf`, `usr/lib/calamares/modules/kiro_bootloader/main.py`
+
 ## 2026.12.28
 
 ### What Changed

@@ -738,14 +738,15 @@ def _filefrag_first_page(lines):
 
 @functools.lru_cache(maxsize=None)
 def _swapfile_resume_params():
-    # "Swap to file": the fstab step created /swapfile (ext4/xfs) or /swap/swapfile (btrfs, @swap subvolume). Without
+    # "Swap to file": the fstab step created /swapfile (ext4/xfs/f2fs) or /swap/swapfile (btrfs, @swap subvolume). Without
     # resume= + resume_offset= BIOS refuses hibernation and UEFI depends on systemd's HibernateLocation variable.
     # Never fatal: without an offset the install goes on without hibernation.
     if (libcalamares.globalstorage.value("partitionChoices") or {}).get("swap") != "file":
         return ()
     root = next((p for p in libcalamares.globalstorage.value("partitions") if p["mountPoint"] == "/"), {})
     fs = root.get("fs", "").lower()
-    if fs not in ("ext4", "xfs", "btrfs"):
+    # f2fs only since calamares-next pins the file (patch 0022): an unpinned one moves at its first swapon.
+    if fs not in ("ext4", "xfs", "btrfs", "f2fs"):
         libcalamares.utils.warning(f"Swap file on '{fs}': no resume offset, hibernation not set up")
         return ()
     swapfile = "/swap/swapfile" if fs == "btrfs" else "/swapfile"
