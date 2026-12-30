@@ -155,7 +155,7 @@ When updating microcode: download the new package into `etc/calamares/packages/`
 
 ## PKGBUILD Notes
 
-[etc/calamares/pkgbuild/PKGBUILD](etc/calamares/pkgbuild/PKGBUILD) tracks a git snapshot of a Calamares fork on Codeberg (`https://codeberg.org/erikdubois/calamares`). It:
+[etc/calamares/pkgbuild/PKGBUILD](etc/calamares/pkgbuild/PKGBUILD) tracks a git snapshot of our Calamares copy on GitHub (`https://github.com/kirodubes/calamares`). It:
 - conflicts with `calamares` and `calamares-git`
 - provides `calamares-next`
 - applies two patches in `prepare()`: enables config file installation (`"Install configuration files" OFF` → `ON`), increases fstab `desired_size` to 8589MiB (512×1024×1024×16)
