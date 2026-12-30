@@ -6,6 +6,13 @@
 
 ## 2026.12.30
 
+### GRUB is removed again when you choose systemd-boot
+
+- **What Changed:** on the Kiro-next ISO of 2026-12-30 GRUB stayed on a systemd-boot installation, half removed: `kiro-audit` reported 95 missing files of `kiro-grub-theme`.
+- **Technical Details:** the ISO went back from `kiro-bootloader-grub-nemesis` to `kiro-bootloader-grub` that day, `kiro_final` still named the old package, so `pacman -R` refused. Now the same line as the normal Kiro installer. Tried in the installed VM:
+  refused with the old name, all four packages gone with the right one.
+- **Files Modified:** `usr/lib/calamares/modules/kiro_final/main.py`
+
 ### Windows no longer starts first after a new installation (systemd-boot)
 
 - **What Changed:** whoever once let Windows start by itself and then installed Kiro again, still got Windows first. The installer now forgets that choice. A Linux entry somebody chose stays.
