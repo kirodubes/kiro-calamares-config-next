@@ -17,6 +17,13 @@
   and its kernels went; the new Kiro starts by itself, `kiro-audit` 146 / 0 / 0. 13 cases of the rule in a unit test, encrypted ones included.
 - **Files Modified:** `usr/lib/calamares/modules/kiro_bootloader/main.py`, `usr/lib/calamares/modules/kiro_ntfscheck/main.py`
 
+### Two slides show the apps as they are now
+
+- **What Changed:** the slides of the ArchLinux Tweak Tool and the Ohmychadwm Tweak Tool have new pictures. The old ones showed an ATT without search and
+  language menu, and an Ohmychadwm Tweak Tool from before some pages moved to Premium.
+- **Technical Details:** same file names, about 4:3 like the frame of the slide, so nothing important is cut off. ATT shows the page Desktop - Wayland.
+- **Files Modified:** `etc/calamares/branding/kiro/slides/att.jpg`, `slides/ohmychadwm-tool.jpg`
+
 ## 2026.12.30
 
 ### GRUB is removed again when you choose systemd-boot
