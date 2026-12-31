@@ -602,6 +602,7 @@ def install_systemd_boot(efi_directory):
                                                 stderr=bootctl_result.stderr)
         libcalamares.utils.debug("ESP layout is present regardless; continuing.")
 
+    remove_replaced_entries(install_efi_directory, installation_root_path)
     for (kernel, kernel_type, kernel_version) in get_kernels(installation_root_path):
         create_systemd_boot_conf(installation_root_path,
                                  efi_directory,
@@ -611,6 +612,64 @@ def install_systemd_boot(efi_directory):
 
     create_loader(loader_path, installation_root_path)
     forget_windows_default()
+
+
+ENTRY_DISK = re.compile(r"(?:^|\s)(?:root=UUID=|rd\.luks\.(?:uuid|name)=(?:luks-)?|cryptdevice=UUID=)([0-9A-Fa-f-]{36})")
+MACHINE_ID = re.compile(r"[0-9a-f]{32}")
+
+
+def replaced_entries(entries, before, present):
+    """Return the names of the systemd-boot entries whose system this installation replaced.
+
+    :param entries: dict of file name to content
+    :param before: UUIDs from before partitioning
+    :param present: UUIDs now
+    An entry goes only when every disk it names that was there before is gone. A disk that was not there (unplugged,
+    or inside a locked LUKS container) proves nothing, so on its own it never removes an entry.
+    """
+    dead = []
+    for name, content in entries.items():
+        options = " ".join(line.split(None, 1)[1] for line in content.splitlines() if re.match(r"options\s+\S", line))
+        known = {uuid.lower() for uuid in ENTRY_DISK.findall(options)} & set(before)
+        if known and not known & set(present):
+            dead.append(name)
+    return dead
+
+
+def remove_replaced_entries(esp, installation_root_path):
+    """Remove the boot entries and kernels of the system that "Replace a partition" replaced. Never fails the install.
+
+    The EFI partition is kept then, so they stayed in the menu and no longer started (2026-12-31).
+    """
+    folder = os.path.join(esp, "loader", "entries")
+    before = libcalamares.globalstorage.value("kiroFilesystemsBefore")
+    if not before or not os.path.isdir(folder):
+        return
+    try:
+        # Two sources: a filesystem that either of them still sees is not gone.
+        present = set()
+        for command in (["lsblk", "-rno", "UUID"], ["blkid", "-c", "/dev/null", "-o", "value", "-s", "UUID"]):
+            out = subprocess.run(command, capture_output=True, text=True, check=True, timeout=60).stdout
+            present.update(out.lower().split())
+        entries = {}
+        for name in sorted(os.listdir(folder)):
+            if name.endswith(".conf"):
+                with open(os.path.join(folder, name), errors="replace") as f:
+                    entries[name] = f.read()
+        dead = replaced_entries(entries, before, present)
+        for name in dead:
+            os.remove(os.path.join(folder, name))
+            libcalamares.utils.debug(f"Removed the boot entry of the replaced system: {name}")
+
+        # The kernels are in a folder named after the machine id; it goes when no entry that stays mentions it.
+        with open(os.path.join(installation_root_path, "etc", "machine-id")) as f:
+            keep = f.read() + "".join(name + content for name, content in entries.items() if name not in dead)
+        for machine_id in {found for name in dead for found in MACHINE_ID.findall(name[:32])}:
+            if machine_id not in keep and os.path.isdir(os.path.join(esp, machine_id)):
+                shutil.rmtree(os.path.join(esp, machine_id))
+                libcalamares.utils.debug(f"Removed the kernels of the replaced system: {machine_id}")
+    except (OSError, subprocess.SubprocessError) as e:
+        libcalamares.utils.warning(f"The boot entries of the replaced system were not cleaned: {e}")
 
 
 SYSTEMD_BOOT_DEFAULT = "/sys/firmware/efi/efivars/LoaderEntryDefault-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"

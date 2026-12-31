@@ -4,6 +4,19 @@
 
 ---
 
+## 2026.12.31
+
+### No dead lines in the boot menu after "Replace a partition" (systemd-boot)
+
+- **What Changed:** "Replace a partition" keeps the EFI partition, so the boot lines and kernels (70 MB) of the replaced Kiro stayed there, and choosing one waited for a disk that no longer exists.
+  The installer now removes them. Other systems keep their lines.
+- **Technical Details:** `kiro_ntfscheck` runs before partitioning and notes the UUIDs of all filesystems. `remove_replaced_entries()` in `kiro_bootloader` removes an entry only when every disk it
+  names that was there before is gone afterwards, according to both `lsblk` and `blkid`. A disk that was not connected proves nothing, so its entry stays; the same for a locked LUKS container.
+  The kernel folder goes when no entry that stays mentions its machine id. It never fails the installation.
+  Tested in QEMU: a complete "Replace a partition" over Kiro v27.01.01, with a second system, a disk that is not connected and Windows in the same menu. Only the two lines of the old Kiro
+  and its kernels went; the new Kiro starts by itself, `kiro-audit` 146 / 0 / 0. 13 cases of the rule in a unit test, encrypted ones included.
+- **Files Modified:** `usr/lib/calamares/modules/kiro_bootloader/main.py`, `usr/lib/calamares/modules/kiro_ntfscheck/main.py`
+
 ## 2026.12.30
 
 ### GRUB is removed again when you choose systemd-boot

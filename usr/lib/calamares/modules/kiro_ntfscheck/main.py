@@ -11,6 +11,9 @@ of the layout). Idea from MainstreamOS's ntfscheck; our own code.
 Also the earliest exec step, so it first runs `btrfs device scan --forget` (idea from BigLinux): the live kernel can
 still list btrfs devices of an earlier (failed) install, and a stale entry makes the new mkfs.btrfs or mount pick the
 wrong device. Harmless without btrfs, never fatal.
+
+For the same reason it notes the UUID of every filesystem here: kiro_bootloader compares them after partitioning, to
+know which systems this installation replaced.
 """
 
 import json
@@ -169,8 +172,19 @@ def _forget_btrfs_devices():
                                  f"{result.stderr.strip()}")
 
 
+def _remember_filesystems():
+    """Store the UUIDs from before partitioning in GlobalStorage; kiro_bootloader reads them. Never fatal."""
+    try:
+        out = subprocess.run(["lsblk", "-rno", "UUID"], capture_output=True, text=True, check=True, timeout=30).stdout
+    except (OSError, subprocess.SubprocessError) as e:
+        libcalamares.utils.warning(f"kiro_ntfscheck: filesystems not noted: {e}")
+        return
+    libcalamares.globalstorage.insert("kiroFilesystemsBefore", sorted(set(out.lower().split())))
+
+
 def run():
     _forget_btrfs_devices()
+    _remember_filesystems()
     choice = (libcalamares.globalstorage.value("partitionChoices") or {}).get("install")
     if choice not in ("alongside", "manual"):
         libcalamares.utils.debug(f"kiro_ntfscheck: install choice '{choice}', nothing to check")
