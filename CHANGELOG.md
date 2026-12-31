@@ -15,6 +15,7 @@
   The kernel folder goes when no entry that stays mentions its machine id. It never fails the installation.
   Tested in QEMU: a complete "Replace a partition" over Kiro v27.01.01, with a second system, a disk that is not connected and Windows in the same menu. Only the two lines of the old Kiro
   and its kernels went; the new Kiro starts by itself, `kiro-audit` 146 / 0 / 0. 13 cases of the rule in a unit test, encrypted ones included.
+  On a real computer (Yoga, 2026-12-31): Kiro over NixOS left the six NixOS entries alone, Kiro over that Kiro removed its two entries and its kernels. `kiro-audit` 146 / 0 / 0.
 - **Files Modified:** `usr/lib/calamares/modules/kiro_bootloader/main.py`, `usr/lib/calamares/modules/kiro_ntfscheck/main.py`
 
 ### Two slides show the apps as they are now
