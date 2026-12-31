@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Calamares job: drop the busybox resume and openswap hooks from a systemd initramfs.
+"""Calamares job: drop the hooks that do not work in a systemd initramfs.
 
 Upstream initcpiocfg adds `openswap` (encrypted swap) and `resume` to HOOKS whenever there is a swap partition, also
 when it builds a systemd initramfs. There both are busybox-only: sd-encrypt opens the encrypted swap from the
 rd.luks.uuid on the kernel line (kiro_bootloader) and systemd-hibernate-resume resumes from resume=, so mkinitcpio
-only warns about them. Runs between initcpiocfg and initcpio, so the initramfs is built once, from the cleaned line.
-A busybox initramfs (no `systemd` hook) is left as it is: there the two hooks do the work. Never fatal.
+only warns about them. On an XFS root `fsck` goes too: fsck.xfs is a shell script, there is no shell in the initramfs,
+and every boot logged "fsck failed with exit status 8". XFS repairs itself when it is mounted.
+Runs between initcpiocfg and initcpio, so the initramfs is built once, from the cleaned line.
+A busybox initramfs (no `systemd` hook) is left as it is: there the hooks do the work. Never fatal.
 """
 
 import os
@@ -47,28 +49,34 @@ def _pick(table):
     return table["en"]
 
 
-def clean_hooks(text):
-    """Return text with the busybox-only hooks removed when HOOKS holds systemd, plus the names removed."""
+def root_is_xfs():
+    partitions = libcalamares.globalstorage.value("partitions") or []
+    return any(p.get("mountPoint") == "/" and p.get("fs", "").lower() == "xfs" for p in partitions)
+
+
+def clean_hooks(text, unwanted=BUSYBOX_ONLY):
+    """Return text with the unwanted hooks removed when HOOKS holds systemd, plus the names removed."""
     match = HOOKS_LINE.search(text)
     if not match:
         return text, []
     hooks = match.group("hooks").split()
     if "systemd" not in hooks:
         return text, []
-    removed = [h for h in hooks if h in BUSYBOX_ONLY]
+    removed = [h for h in hooks if h in unwanted]
     if not removed:
         return text, []
-    kept = [h for h in hooks if h not in BUSYBOX_ONLY]
+    kept = [h for h in hooks if h not in unwanted]
     return text[:match.start()] + f"HOOKS=({' '.join(kept)})" + text[match.end():], removed
 
 
 def run():
     root = libcalamares.globalstorage.value("rootMountPoint")
     path = os.path.join(root, "etc/mkinitcpio.conf")
+    unwanted = BUSYBOX_ONLY + (("fsck",) if root_is_xfs() else ())
     try:
         with open(path) as f:
             text = f.read()
-        new, removed = clean_hooks(text)
+        new, removed = clean_hooks(text, unwanted)
         if not removed:
             libcalamares.utils.debug("kiro_initcpio_hooks: nothing to remove")
             return None

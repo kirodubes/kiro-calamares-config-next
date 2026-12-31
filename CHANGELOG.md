@@ -6,6 +6,14 @@
 
 ## 2026.12.31
 
+### No "fsck failed" message at boot on XFS
+
+- **What Changed:** a new installation on XFS no longer logs `fsck failed with exit status 8` at every boot. It was harmless: the disk was never checked and nothing was wrong with it.
+- **Technical Details:** the `fsck` hook puts `fsck.xfs` in the initramfs. That is a shell script and a systemd initramfs has no shell. `kiro_initcpio_hooks` now drops the hook when the root is XFS;
+  XFS repairs itself when it is mounted. Upstream leaves the hook out for btrfs already. ext4 and F2FS keep it. Tested on riker (XFS) with a temporary image: no warning, no `fsck.xfs` in it.
+  A complete installation is still to do.
+- **Files Modified:** `usr/lib/calamares/modules/kiro_initcpio_hooks/main.py`
+
 ### No dead lines in the boot menu after "Replace a partition" (systemd-boot)
 
 - **What Changed:** "Replace a partition" keeps the EFI partition, so the boot lines and kernels (70 MB) of the replaced Kiro stayed there, and choosing one waited for a disk that no longer exists.
