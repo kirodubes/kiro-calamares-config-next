@@ -76,6 +76,18 @@ class ConsoleKeymap(unittest.TestCase):
             SPACE["fix_keymap"](root)
             self.assertEqual(conf.read_text(encoding="utf-8"), "KEYMAP=us\nFONT=ter-116n\n")
 
+    def test_layout_switch(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(f"{root}/etc/X11/xorg.conf.d")
+            conf = Path(root, "etc/X11/xorg.conf.d/00-keyboard.conf")
+            conf.write_text('Option "XkbLayout" "us,gr"\nOption "XkbOptions" "grp:alt_shift_toggle"\n', encoding="utf-8")
+            SPACE["fix_layout_switch"](root)
+            self.assertEqual(conf.read_text(encoding="utf-8"), 'Option "XkbLayout" "us,gr"\nOption "XkbOptions" '
+                             '"terminate:ctrl_alt_bksp,grp:alt_caps_toggle"\n')
+            conf.write_text('Option "XkbLayout" "be"\n', encoding="utf-8")
+            SPACE["fix_layout_switch"](root)
+            self.assertEqual(conf.read_text(encoding="utf-8"), 'Option "XkbLayout" "be"\n')
+
 
 if __name__ == "__main__":
     unittest.main()

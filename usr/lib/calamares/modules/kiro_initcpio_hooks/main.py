@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Calamares job: last repairs before the initramfs is built: a console keymap that exists, and hooks that work.
+"""Calamares job: last repairs before the initramfs is built: a working keyboard, and hooks that work.
 
 Upstream initcpiocfg adds `openswap` (encrypted swap) and `resume` to HOOKS whenever there is a swap partition, also
 when it builds a systemd initramfs. There both are busybox-only: sd-encrypt opens the encrypted swap from the
@@ -8,6 +8,8 @@ only warns about them. On an XFS root `fsck` goes too: fsck.xfs is a shell scrip
 and every boot logged "fsck failed with exit status 8". XFS repairs itself when it is mounted.
 The keyboard module writes the name of the layout as KEYMAP when it knows no console keymap for it, also when there is
 none: "au" gave "Failed to start Virtual Console Setup" at every boot and US keys. 54 of the 99 layouts have that.
+Non-Latin keyboards get US as a second layout with Alt+Shift as the switch. That switch takes Shift or Alt away from
+every shortcut that has both, so it becomes Alt+Caps Lock, as in ArchLinux Tweak Tool.
 Runs between initcpiocfg and initcpio, so the initramfs is built once, from the cleaned files.
 A busybox initramfs (no `systemd` hook) is left as it is: there the hooks do the work. Never fatal.
 """
@@ -41,6 +43,9 @@ KEYMAPS = {
     "tg": {None: "fr"},
     "vn": {"fr": "fr"},
 }
+LAYOUT_SWITCH_FILES = ("etc/X11/xorg.conf.d/00-keyboard.conf", "etc/vconsole.conf", "etc/default/keyboard")
+# The saved options replace the ones of kiro-system-files' 00-a-killX.conf, so Ctrl+Alt+Backspace goes along.
+LAYOUT_SWITCH = ("grp:alt_shift_toggle", "terminate:ctrl_alt_bksp,grp:alt_caps_toggle")
 HOOKS_LINE = re.compile(r"^HOOKS=\((?P<hooks>[^)]*)\)", re.MULTILINE)
 
 
@@ -126,12 +131,27 @@ def fix_keymap(root):
     libcalamares.utils.debug(f"kiro_initcpio_hooks: console keymap '{old}' does not exist, using '{new}'")
 
 
+def fix_layout_switch(root):
+    """Switch between two keyboard layouts with Alt+Caps Lock in every file the keyboard module wrote."""
+    for name in LAYOUT_SWITCH_FILES:
+        path = os.path.join(root, name)
+        if not os.path.isfile(path):
+            continue
+        with open(path) as f:
+            text = f.read()
+        if LAYOUT_SWITCH[0] in text:
+            with open(path, "w") as f:
+                f.write(text.replace(*LAYOUT_SWITCH))
+            libcalamares.utils.debug(f"kiro_initcpio_hooks: layout switch is Alt+Caps Lock in /{name}")
+
+
 def run():
     root = libcalamares.globalstorage.value("rootMountPoint")
-    try:
-        fix_keymap(root)
-    except OSError as e:
-        libcalamares.utils.warning(f"kiro_initcpio_hooks: console keymap: {e}")
+    for repair in (fix_keymap, fix_layout_switch):
+        try:
+            repair(root)
+        except OSError as e:
+            libcalamares.utils.warning(f"kiro_initcpio_hooks: {repair.__name__}: {e}")
     path = os.path.join(root, "etc/mkinitcpio.conf")
     unwanted = BUSYBOX_ONLY + (("fsck",) if root_is_xfs() else ())
     try:

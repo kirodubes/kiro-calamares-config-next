@@ -6,6 +6,14 @@
 
 ## 2027.01.01
 
+### Russian, Greek, Arabic and other non-Latin keyboards: Alt+Shift shortcuts work
+
+- **What Changed:** these keyboards get US as a second layout. You now switch between the two with Alt+Caps Lock. Alt+Shift, the old switch, blocked every shortcut with Alt and Shift in it, and
+  Ctrl+Alt+Backspace no longer worked.
+- **Technical Details:** Calamares writes `grp:alt_shift_toggle` for the layouts in its `non-ascii-layouts`. `fix_layout_switch()` in `kiro_initcpio_hooks` turns it into
+  `terminate:ctrl_alt_bksp,grp:alt_caps_toggle` in the files the keyboard module wrote. Needs kiro-system-files 27.01-01, where the saved options are no longer overruled.
+- **Files Modified:** `usr/lib/calamares/modules/kiro_initcpio_hooks/main.py`, `usr/lib/calamares/modules/kiro_initcpio_hooks/tests/test-console-keymap.py`
+
 ### The text console gets a keyboard that exists
 
 - **What Changed:** with 54 of the 99 keyboard layouts, such as English (Australia), Bosnian or Wolof, the text console got a keymap that does not exist: an error at every start and US keys.
