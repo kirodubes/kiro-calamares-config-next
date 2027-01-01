@@ -423,9 +423,18 @@ def preselect_sddm_session(target_root):
     return "SUCCESS"
 
 
+def _swap_choice():
+    """Return the swap choice of the partition page, or None when a swap partition made by hand decides."""
+    # Calamares also stores one for manual partitioning: its default "none", or what was picked before under "Erase disk".
+    # "file" stays: the fstab step makes that swap file in every case.
+    choices = libcalamares.globalstorage.value("partitionChoices") or {}
+    swap = choices.get("swap")
+    return None if choices.get("install") == "manual" and swap != "file" else swap
+
+
 def disable_hibernation_if_unchosen(target_root):
     """With 'Swap (no Hibernate)', switch hibernation off so the login screen and logout menu don't offer it."""
-    swap_choice = (libcalamares.globalstorage.value("partitionChoices") or {}).get("swap")
+    swap_choice = _swap_choice()
     if swap_choice != "small":
         return f"SKIPPED (swap choice {swap_choice})"
     dropin_dir = os.path.join(target_root, "etc/systemd/sleep.conf.d")

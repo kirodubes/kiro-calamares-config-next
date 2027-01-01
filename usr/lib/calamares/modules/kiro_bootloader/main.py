@@ -807,11 +807,18 @@ def get_grub_efi_parameters():
     return None
 
 
+def _swap_choice():
+    """Return the swap choice of the partition page, or None when a swap partition made by hand decides."""
+    # Calamares also stores one for manual partitioning: its default "none", or what was picked before under "Erase disk".
+    # "file" stays: the fstab step makes that swap file in every case.
+    choices = libcalamares.globalstorage.value("partitionChoices") or {}
+    swap = choices.get("swap")
+    return None if choices.get("install") == "manual" and swap != "file" else swap
+
+
 def _want_resume():
-    # "Swap (no Hibernate)" (small) gets no resume=: the user said no hibernation. Manual partitioning stores no swap
-    # choice, so it keeps resume= for any swap partition, as before.
-    swap_choice = (libcalamares.globalstorage.value("partitionChoices") or {}).get("swap")
-    return swap_choice in (None, "suspend")
+    # "Swap (no Hibernate)" (small) gets no resume=: the user said no hibernation. A swap partition made by hand gets it.
+    return _swap_choice() in (None, "suspend")
 
 
 def _filefrag_first_page(lines):
@@ -829,7 +836,7 @@ def _swapfile_resume_params():
     # "Swap to file": the fstab step created /swapfile (ext4/xfs/f2fs) or /swap/swapfile (btrfs, @swap subvolume). Without
     # resume= + resume_offset= BIOS refuses hibernation and UEFI depends on systemd's HibernateLocation variable.
     # Never fatal: without an offset the install goes on without hibernation.
-    if (libcalamares.globalstorage.value("partitionChoices") or {}).get("swap") != "file":
+    if _swap_choice() != "file":
         return ()
     root = next((p for p in libcalamares.globalstorage.value("partitions") if p["mountPoint"] == "/"), {})
     fs = root.get("fs", "").lower()

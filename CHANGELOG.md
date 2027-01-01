@@ -4,6 +4,18 @@
 
 ---
 
+## 2027.01.01
+
+### Hibernate works with a swap partition you make by hand
+
+- **What Changed:** with manual partitioning and your own swap partition, the new system did not get the boot option it needs to come back from hibernation (`resume=`). It gets it now.
+  Also, "Swap (no Hibernate)" picked under "Erase disk" no longer switches hibernation off when you then go to manual partitioning.
+- **Technical Details:** Calamares always stores a swap choice, `none` by default, also for manual partitioning; the modules expected nothing there. `_swap_choice()` returns None when
+  `partitionChoices["install"]` is `manual`, except for `file`, because the fstab step then makes that swap file. The same helper is in both modules, and a unit test keeps them equal.
+  Tested with a complete installation in QEMU from Kiro-next v27.01.01 with the two changed files: BIOS, GRUB, ext4 and a 6 GB swap partition by hand. `resume=` is in GRUB's menu, and after
+  hibernating the same session came back (same boot id, a file in memory and a running program were still there).
+- **Files Modified:** `usr/lib/calamares/modules/kiro_bootloader/main.py`, `usr/lib/calamares/modules/kiro_final/main.py`, `usr/lib/calamares/modules/kiro_bootloader/tests/test-swap-choice.py`
+
 ## 2026.12.31
 
 ### No "fsck failed" message at boot on XFS
