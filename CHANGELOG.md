@@ -20,7 +20,7 @@
   The installer now picks the console keymap with the same letters: AZERTY stays AZERTY, and QWERTZ stays QWERTZ. The desktop and the login screen were always right.
 - **Technical Details:** Calamares writes the layout's own name as `KEYMAP` when it knows nothing better, without looking whether that file is there. `kiro_initcpio_hooks` repairs `vconsole.conf`
   before the initramfs is built. A keymap that exists is never changed. The `KEYMAPS` table comes from a comparison of all keys with libxkbcommon; what is not in it gets `us`. Also Romanian
-  `ro-std`, an old spelling of `ro_std`. Unit test over every layout and variant of xkeyboard-config. Not yet tested in a complete installation.
+  `ro-std`, an old spelling of `ro_std`. Unit test over every layout and variant of xkeyboard-config. Tested with a complete installation from kiro-next-v27.01.02 (English (Australia), BIOS).
 - **Files Modified:** `usr/lib/calamares/modules/kiro_initcpio_hooks/main.py`, `usr/lib/calamares/modules/kiro_initcpio_hooks/tests/test-console-keymap.py`
 
 ### Hibernate works with a swap partition you make by hand
