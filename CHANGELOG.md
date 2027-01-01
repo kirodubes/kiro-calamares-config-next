@@ -6,6 +6,12 @@
 
 ## 2027.01.01
 
+### Manual partitioning next to a hibernated Windows that you delete
+
+- **What Changed:** who deletes or formats a Windows that was not shut down completely can install now. Keeping or resizing it is still refused, and so is "Install alongside".
+- **Technical Details:** `kiro_ntfscheck` skips the partitions in GlobalStorage `kiroReleasedWindows`, written by the Partitions page (calamares-next patch 0024). Without that key everything is checked as before.
+- **Files Modified:** `usr/lib/calamares/modules/kiro_ntfscheck/main.py`
+
 ### Russian, Greek, Arabic and other non-Latin keyboards: Alt+Shift shortcuts work
 
 - **What Changed:** these keyboards get US as a second layout. You now switch between the two with Alt+Caps Lock. Alt+Shift, the old switch, blocked every shortcut with Alt and Shift in it, and

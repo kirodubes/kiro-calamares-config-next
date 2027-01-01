@@ -4,9 +4,9 @@
 Runs first in the exec phase, so nothing on the disk has changed yet. ntfsresize itself does not stop it: tested
 2026-12-11, it shrinks a volume with a hibernation file without a word (Windows then resumes into a changed disk),
 and its --info only reports a volume scheduled for check. ntfs-3g.probe --readwrite sees hibernation (exit 14). Only for the "alongside" and "manual" choices: erase and replace wipe the partition or leave
-it alone. Which partitions a manual layout touches is not in GlobalStorage before the partition job, so manual checks
-every NTFS partition except those on removable or USB drives (an unplugged USB disk is often dirty, and rarely part
-of the layout). Idea from MainstreamOS's ntfscheck; our own code.
+it alone. Manual checks every NTFS partition except those on removable or USB drives (an unplugged USB disk is often
+dirty, and rarely part of the layout) and those the user deletes or formats: the Partitions page lists them in
+kiroReleasedWindows (our patch 0024). Idea from MainstreamOS's ntfscheck; our own code.
 
 Also the earliest exec step, so it first runs `btrfs device scan --forget` (idea from BigLinux): the live kernel can
 still list btrfs devices of an earlier (failed) install, and a stale entry makes the new mkfs.btrfs or mount pick the
@@ -189,7 +189,11 @@ def run():
     if choice not in ("alongside", "manual"):
         libcalamares.utils.debug(f"kiro_ntfscheck: install choice '{choice}', nothing to check")
         return None
+    released = (libcalamares.globalstorage.value("kiroReleasedWindows") or []) if choice == "manual" else []
     for device in _ntfs_partitions(skip_removable=choice == "manual"):
+        if device in released:
+            libcalamares.utils.debug(f"kiro_ntfscheck: {device} is deleted or formatted in the manual layout")
+            continue
         if _refused(device):
             libcalamares.utils.warning(f"kiro_ntfscheck: {device} is hibernated or dirty, install stopped ({choice})")
             title, body = _texts()
