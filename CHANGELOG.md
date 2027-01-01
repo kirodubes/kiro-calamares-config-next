@@ -6,6 +6,15 @@
 
 ## 2027.01.01
 
+### The text console gets a keyboard that exists
+
+- **What Changed:** with 54 of the 99 keyboard layouts, such as English (Australia), Bosnian or Wolof, the text console got a keymap that does not exist: an error at every start and US keys.
+  The installer now picks the console keymap with the same letters: AZERTY stays AZERTY, and QWERTZ stays QWERTZ. The desktop and the login screen were always right.
+- **Technical Details:** Calamares writes the layout's own name as `KEYMAP` when it knows nothing better, without looking whether that file is there. `kiro_initcpio_hooks` repairs `vconsole.conf`
+  before the initramfs is built. A keymap that exists is never changed. The `KEYMAPS` table comes from a comparison of all keys with libxkbcommon; what is not in it gets `us`. Also Romanian
+  `ro-std`, an old spelling of `ro_std`. Unit test over every layout and variant of xkeyboard-config. Not yet tested in a complete installation.
+- **Files Modified:** `usr/lib/calamares/modules/kiro_initcpio_hooks/main.py`, `usr/lib/calamares/modules/kiro_initcpio_hooks/tests/test-console-keymap.py`
+
 ### Hibernate works with a swap partition you make by hand
 
 - **What Changed:** with manual partitioning and your own swap partition, the new system did not get the boot option it needs to come back from hibernation (`resume=`). It gets it now.

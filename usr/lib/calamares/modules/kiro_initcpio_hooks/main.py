@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Calamares job: drop the hooks that do not work in a systemd initramfs.
+"""Calamares job: last repairs before the initramfs is built: a console keymap that exists, and hooks that work.
 
 Upstream initcpiocfg adds `openswap` (encrypted swap) and `resume` to HOOKS whenever there is a swap partition, also
 when it builds a systemd initramfs. There both are busybox-only: sd-encrypt opens the encrypted swap from the
 rd.luks.uuid on the kernel line (kiro_bootloader) and systemd-hibernate-resume resumes from resume=, so mkinitcpio
 only warns about them. On an XFS root `fsck` goes too: fsck.xfs is a shell script, there is no shell in the initramfs,
 and every boot logged "fsck failed with exit status 8". XFS repairs itself when it is mounted.
-Runs between initcpiocfg and initcpio, so the initramfs is built once, from the cleaned line.
+The keyboard module writes the name of the layout as KEYMAP when it knows no console keymap for it, also when there is
+none: "au" gave "Failed to start Virtual Console Setup" at every boot and US keys. 54 of the 99 layouts have that.
+Runs between initcpiocfg and initcpio, so the initramfs is built once, from the cleaned files.
 A busybox initramfs (no `systemd` hook) is left as it is: there the hooks do the work. Never fatal.
 """
 
@@ -16,6 +18,29 @@ import re
 import libcalamares
 
 BUSYBOX_ONLY = ("resume", "openswap")
+KEYMAP_LINE = re.compile(r"^KEYMAP=(?P<keymap>.*)$", re.MULTILINE)
+# The console keymap with the same letters, for layouts without one of their own; every other layout gets "us".
+# Worked out by comparing all keys with libxkbcommon (2027-01-01). None = the layout itself, without a variant.
+KEYMAPS = {
+    "al": {None: "slovene", "plisi": "us", "veqilharxhi": "us"},
+    "ba": {None: "croat", "us": "us", "unicodeus": "us"},
+    "cd": {None: "fr"},
+    "cm": {"french": "fr", "azerty": "fr", "dvorak": "dvorak"},
+    "dz": {None: "fr", "ber": "us", "ar": "us", "qwerty-gb-deadkeys": "uk", "qwerty-us-deadkeys": "us"},
+    "fo": {None: "dk-latin1"},  # codespell:ignore fo
+    "iq": {"ku": "trq", "ku_f": "trf"},
+    "ir": {"ku": "trq", "ku_f": "trf"},
+    "ma": {"french": "fr"},
+    "md": {None: "ro", "gag": "us"},
+    "me": {None: "croat", "cyrillic": "us", "cyrillicyz": "us", "cyrillicalternatequotes": "us", "latinyz": "us",
+           "latinunicodeyz": "us"},
+    "ml": {None: "fr", "us-mac": "us", "us-intl": "us"},
+    "mt": {None: "uk", "us": "us", "alt-us": "us"},
+    "sn": {None: "fr"},
+    "sy": {"ku": "trq", "ku_f": "trf"},
+    "tg": {None: "fr"},
+    "vn": {"fr": "fr"},
+}
 HOOKS_LINE = re.compile(r"^HOOKS=\((?P<hooks>[^)]*)\)", re.MULTILINE)
 
 
@@ -69,8 +94,44 @@ def clean_hooks(text, unwanted=BUSYBOX_ONLY):
     return text[:match.start()] + f"HOOKS=({' '.join(kept)})" + text[match.end():], removed
 
 
+def console_keymap(keymap, layout, variant, exists):
+    """Return keymap when it exists, otherwise the console keymap that is closest to the chosen layout."""
+    table = KEYMAPS.get(layout, {})
+    # ro-std: the keyboard module's list still has the old spelling of ro_std
+    for name in (keymap, keymap.replace("-", "_"), table.get(variant or None, table.get(None))):
+        if name and exists(name):
+            return name
+    return "us"
+
+
+def fix_keymap(root):
+    """Replace a KEYMAP in vconsole.conf that has no keymap file."""
+    path = os.path.join(root, "etc/vconsole.conf")
+    with open(path) as f:
+        text = f.read()
+    match = KEYMAP_LINE.search(text)
+    if not match:
+        return
+    files = {name for _dir, _dirs, names in os.walk(os.path.join(root, "usr/share/kbd/keymaps")) for name in names}
+    if not files:  # no keymaps found at all: nothing to compare with
+        return
+    old = match.group("keymap").strip().strip("\"'")
+    value = libcalamares.globalstorage.value
+    new = console_keymap(old, value("keyboardLayout") or "", value("keyboardVariant") or "",
+                         lambda name: f"{name}.map.gz" in files or f"{name}.map" in files)
+    if new == old:
+        return
+    with open(path, "w") as f:
+        f.write(text[:match.start()] + f"KEYMAP={new}" + text[match.end():])
+    libcalamares.utils.debug(f"kiro_initcpio_hooks: console keymap '{old}' does not exist, using '{new}'")
+
+
 def run():
     root = libcalamares.globalstorage.value("rootMountPoint")
+    try:
+        fix_keymap(root)
+    except OSError as e:
+        libcalamares.utils.warning(f"kiro_initcpio_hooks: console keymap: {e}")
     path = os.path.join(root, "etc/mkinitcpio.conf")
     unwanted = BUSYBOX_ONLY + (("fsck",) if root_is_xfs() else ())
     try:
