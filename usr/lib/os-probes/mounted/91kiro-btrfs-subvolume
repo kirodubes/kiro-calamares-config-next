@@ -1,0 +1,28 @@
+#!/bin/sh
+# os-prober test, only on the live ISO: name a Linux whose root is the btrfs subvolume "@" (Kiro, KiroTux, Ubuntu,
+# CachyOS, ...). os-prober itself looks at the top of the partition only, so the installer's disk list stayed empty there.
+set -e
+. /usr/share/os-prober/common.sh
+
+partition="$1"
+dir="$2"
+type="$3"
+
+[ "$type" = btrfs ] || exit 1
+release=""
+for file in "$dir/@/etc/os-release" "$dir/@/usr/lib/os-release"; do
+    # a link to the other file is absolute on some systems: that one would be the live system's
+    if [ -f "$file" ] && [ ! -L "$file" ]; then
+        release="$file"
+        break
+    fi
+done
+[ -n "$release" ] || exit 1
+
+# ":" separates the fields of the result
+long="$(sed -n 's/^PRETTY_NAME=//p' "$release" | head -n 1 | tr -d "\"'" | tr ':' ' ')"
+[ -n "$long" ] || long="$(sed -n 's/^NAME=//p' "$release" | head -n 1 | tr -d "\"'" | tr ':' ' ')"
+[ -n "$long" ] || exit 1
+short="$(printf '%s' "$long" | sed 's/[^A-Za-z].*//')"
+result "$partition:$long:$(count_next_label "${short:-Linux}"):linux"
+exit 0

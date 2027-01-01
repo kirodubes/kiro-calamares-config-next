@@ -6,6 +6,13 @@
 
 ## 2027.01.01
 
+### The disk list names a Linux on btrfs
+
+- **What Changed:** on the Partitions page a Kiro on btrfs showed as "sda2"; now it shows as "Arch Linux", like one on ext4, XFS or F2FS.
+- **Technical Details:** `os-prober` looks only at the top of a partition, and the system is in the subvolume `@`. A small extra test, `91kiro-btrfs-subvolume`, reads `os-release` in there. Only on the live ISO. Tested in
+  QEMU: btrfs with the file itself and with a link, ext4 next to it, an empty btrfs.
+- **Files Modified:** `usr/lib/os-probes/mounted/91kiro-btrfs-subvolume`
+
 ### Manual partitioning next to a hibernated Windows that you delete
 
 - **What Changed:** who deletes or formats a Windows that was not shut down completely can install now. Keeping or resizing it is still refused, and so is "Install alongside".
